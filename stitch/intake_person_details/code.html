@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aegis AI - Person Intake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ccd4ee",
+                    "error": "#9e3f4e",
+                    "inverse-primary": "#dae2fd",
+                    "surface-container": "#e8eff3",
+                    "error-dim": "#4f0116",
+                    "primary": "#565e74",
+                    "surface-container-low": "#f0f4f7",
+                    "secondary-dim": "#465468",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "on-tertiary-fixed": "#000000",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "on-background": "#2a3439",
+                    "on-surface-variant": "#566166",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "on-primary-container": "#4a5167",
+                    "primary-container": "#dae2fd",
+                    "on-primary": "#f7f7ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container-highest": "#d9e4ea",
+                    "on-primary-fixed": "#373f54",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-container": "#000000",
+                    "on-primary-fixed-variant": "#535b71",
+                    "outline": "#717c82",
+                    "on-surface": "#2a3439",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "outline-variant": "#a9b4b9",
+                    "primary-dim": "#4a5268",
+                    "inverse-surface": "#0b0f10",
+                    "surface-tint": "#565e74",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e1e9ee",
+                    "on-secondary-container": "#455367",
+                    "on-tertiary": "#fbf7ff",
+                    "tertiary-container": "#7073ff",
+                    "secondary": "#526074",
+                    "inverse-on-surface": "#9a9d9f",
+                    "error-container": "#ff8b9a",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "tertiary": "#4a4bd7",
+                    "surface-variant": "#d9e4ea",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e3fc",
+                    "surface-dim": "#cfdce3",
+                    "surface": "#f7f9fb",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-secondary-fixed": "#324053"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 bg-[#f0f4f7] dark:bg-slate-950 transition-all duration-200 ease-in-out">
+<div class="px-4 py-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="shield_with_heart" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#2a3439] dark:text-slate-100 leading-none">Aegis Intelligence</h1>
+<p class="text-[0.65rem] uppercase tracking-widest text-on-surface-variant font-bold mt-1">Live Agent Console</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active: Intake -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-900 text-[#4a4bd7] shadow-sm rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>Intake</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Team</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/15 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span>Archive</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_4px_32px_rgba(42,52,57,0.04)] md:relative md:bg-transparent md:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#2a3439] dark:text-slate-100 tracking-tight md:hidden">Aegis AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-[#4a4bd7] font-semibold border-b-2 border-[#4a4bd7] pb-1 text-sm" href="#">Claims</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors text-sm font-medium" href="#">Policy</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors text-sm font-medium" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#565e74] dark:text-slate-300 hover:bg-[#f0f4f7] dark:hover:bg-slate-800 rounded-md transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#565e74] dark:text-slate-300 hover:bg-[#f0f4f7] dark:hover:bg-slate-800 rounded-md transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border-2 border-surface-container-highest">
+<img alt="User profile" data-alt="professional portrait of a confident insurance analyst in a minimalist office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFBlZ92t5QH4ExUBbfOh7YpzH_KxmDhbRmiWzQWPFlRCfSifDfBORHf2rEgzHYtbkOiUUEWHrh7NXagB8tCQKqjTwSNEO3PDvptPq4Q5b4JoHijCVMGQb88zPMRGn66rpq9BX43qrdTgJrSJB-2TNDEcpx8xBWHikodCrq0r2GkBqi_Q7bIBOtREJeioZP6wKvwvEBHNooMHLA6cpGFerPd6Cv2hFVFqXmO71k4ZdsM6J-H_QpP8XyflLCuznwVGDBuQ2Xg6epjew"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 pt-20 md:pt-8 bg-surface">
+<div class="max-w-5xl mx-auto">
+<!-- Progress Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="text-[0.7rem] font-bold tracking-[0.2em] text-tertiary uppercase block mb-2">Patient Enrollment</span>
+<h2 class="text-3xl md:text-4xl font-bold text-on-surface tracking-tight">Person Intake Assessment</h2>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs font-semibold text-on-surface-variant mb-2">Step 2 of 4</span>
+<div class="w-48 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Intake Form Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: Form Canvas -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-lg p-8 shadow-[0_32px_64px_rgba(42,52,57,0.04)]">
+<form class="space-y-8">
+<!-- Personal Identity Section -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<h3 class="text-sm font-bold uppercase tracking-wider">Identity Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-on-surface-variant ml-1" for="name">Full Name</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-tertiary focus:ring-4 focus:ring-tertiary-container/30 transition-all outline-none" id="name" placeholder="E.g. Sarah Jenkins" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-on-surface-variant ml-1" for="age">Age</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-tertiary focus:ring-4 focus:ring-tertiary-container/30 transition-all outline-none" id="age" placeholder="Years" type="number"/>
+</div>
+<div class="md:col-span-2 space-y-1.5">
+<label class="text-xs font-semibold text-on-surface-variant ml-1" for="occupation">Occupation</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline-variant focus:border-tertiary focus:ring-4 focus:ring-tertiary-container/30 transition-all outline-none" id="occupation" placeholder="Current profession or role" type="text"/>
+</div>
+</div>
+</section>
+<!-- Clinical & Policy Selection -->
+<section>
+<div class="flex items-center gap-2 mb-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+<h3 class="text-sm font-bold uppercase tracking-wider">Medical &amp; Coverage</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-on-surface-variant ml-1" for="health_history">Health History</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:ring-4 focus:ring-tertiary-container/30 transition-all outline-none appearance-none cursor-pointer" id="health_history">
+<option disabled="" selected="" value="">Select status</option>
+<option value="none">No Pre-existing Conditions</option>
+<option value="chronic">Chronic Condition Management</option>
+<option value="critical">Critical History (Last 5 Years)</option>
+<option value="routine">Routine Preventive Care</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-on-surface-variant ml-1" for="policy_type">Policy Type</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface focus:border-tertiary focus:ring-4 focus:ring-tertiary-container/30 transition-all outline-none appearance-none cursor-pointer" id="policy_type">
+<option disabled="" selected="" value="">Select plan</option>
+<option value="life_term">Term Life Assurance</option>
+<option value="life_whole">Whole Life Protection</option>
+<option value="health_premium">Comprehensive Health PPO</option>
+<option value="health_basic">Essential Health HSA</option>
+</select>
+</div>
+</div>
+</section>
+<div class="pt-8 flex items-center justify-between">
+<button class="px-6 py-3 rounded-lg text-sm font-bold text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+                                    Save Draft
+                                </button>
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-lg text-sm font-bold bg-surface-container-highest text-on-surface-variant hover:opacity-90 transition-opacity" type="button">
+                                        Back
+                                    </button>
+<button class="px-10 py-3 rounded-lg text-sm font-bold text-on-primary bg-gradient-to-br from-primary to-primary-dim shadow-md active:scale-95 transition-all" type="submit">
+                                        Continue to Step 3
+                                    </button>
+</div>
+</div>
+</form>
+</div>
+<!-- Right: Contextual Info (Asymmetric Bento) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-secondary-container p-6 rounded-lg">
+<span class="material-symbols-outlined text-tertiary mb-3" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+<h4 class="text-sm font-bold text-on-secondary-container mb-2">Why we need this?</h4>
+<p class="text-xs text-on-secondary-container/80 leading-relaxed">
+                                Aegis AI uses biometric and occupational data to tailor your risk profile. This ensures you receive the most accurate premium calculations without manual auditing delays.
+                            </p>
+</div>
+<div class="bg-surface-container-low rounded-lg overflow-hidden group">
+<div class="h-32 bg-slate-200">
+<img alt="Medical lab" class="w-full h-full object-cover" data-alt="clean bright medical laboratory interior with modern equipment and soft blue tones reflecting reliability and hygiene" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOO6YhBd42gFd4nEqdOuC1OFKtgeteGfalm9DHegsBHFNqYyw4Zz8bu6XranslN52U4Xa_mEs3etAaeW3KjmfjnIX3eMNsCFkzTe0d6HhH4zFq5OnFX-LGKhlvJdSEjJkcwbkpA_NUI2vqx95HhTgJlN6SRa8tGCZg1spu7ynZLxbzehRT5G8QsXAuzMQXRGs5UcJn-fKPn8ViD1GeXvxY1L6StJ0PZRgnbq2zAj-1w7dF21CBZyhyx4f2AjcnY46Slk9myAd5I4s"/>
+</div>
+<div class="p-6">
+<h4 class="text-sm font-bold mb-2">Clinical Data Security</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+                                    Your medical data is encrypted using AES-256 and stored in HIPAA-compliant clusters.
+                                </p>
+<a class="text-xs font-bold text-tertiary flex items-center gap-1 hover:underline" href="#">
+                                    Privacy Shield Details <span class="material-symbols-outlined text-[14px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="border border-outline-variant/15 p-6 rounded-lg">
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Assessment Status</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-xs font-medium">Risk Modeling: Calculating</span>
+</div>
+<div class="flex items-center gap-3 opacity-40">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="text-xs font-medium">Quote Generation: Pending</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (Authority: JSON) -->
+<footer class="w-full py-8 mt-auto bg-[#f7f9fb] dark:bg-slate-950 border-t border-[#a9b4b9]/15 flex flex-col items-center space-y-4">
+<div class="flex flex-wrap justify-center gap-8 px-4">
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">AI Disclosure</a>
+</div>
+<p class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70">© 2024 Aegis AI Insurance. High-End Editorial Systems.</p>
+</footer>
+</main>
+<!-- FAB Suppression Rule Applied (Not rendered for Intake screen) -->
+</body></html>

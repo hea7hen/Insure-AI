@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aegis AI - Vehicle Intake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ccd4ee",
+                    "error": "#9e3f4e",
+                    "inverse-primary": "#dae2fd",
+                    "surface-container": "#e8eff3",
+                    "error-dim": "#4f0116",
+                    "primary": "#565e74",
+                    "surface-container-low": "#f0f4f7",
+                    "secondary-dim": "#465468",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "on-tertiary-fixed": "#000000",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "on-background": "#2a3439",
+                    "on-surface-variant": "#566166",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "on-primary-container": "#4a5167",
+                    "primary-container": "#dae2fd",
+                    "on-primary": "#f7f7ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container-highest": "#d9e4ea",
+                    "on-primary-fixed": "#373f54",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-container": "#000000",
+                    "on-primary-fixed-variant": "#535b71",
+                    "outline": "#717c82",
+                    "on-surface": "#2a3439",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "outline-variant": "#a9b4b9",
+                    "primary-dim": "#4a5268",
+                    "inverse-surface": "#0b0f10",
+                    "surface-tint": "#565e74",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e1e9ee",
+                    "on-secondary-container": "#455367",
+                    "on-tertiary": "#fbf7ff",
+                    "tertiary-container": "#7073ff",
+                    "secondary": "#526074",
+                    "inverse-on-surface": "#9a9d9f",
+                    "error-container": "#ff8b9a",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "tertiary": "#4a4bd7",
+                    "surface-variant": "#d9e4ea",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e3fc",
+                    "surface-dim": "#cfdce3",
+                    "surface": "#f7f9fb",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-secondary-fixed": "#324053"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 bg-[#f0f4f7] dark:bg-slate-950 h-screen w-64 border-r border-transparent">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-[#2a3439] dark:text-slate-100">Aegis Intelligence</h1>
+<p class="text-[10px] uppercase tracking-widest text-[#565e74] opacity-70">Live Agent Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Navigation: Intake -->
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium bg-[#ffffff] dark:bg-slate-900 text-[#4a4bd7] shadow-sm rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                Intake
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analysis
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Assets
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Team
+            </a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Help
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#565e74] dark:text-slate-400 hover:bg-[#e8eff3] dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+                Archive
+            </a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_4px_32px_rgba(42,52,57,0.04)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#2a3439] dark:text-slate-100 font-['Inter'] tracking-tight">Aegis AI</span>
+<nav class="hidden lg:flex items-center gap-6 text-[#565e74] dark:text-slate-300 font-['Inter'] tracking-tight">
+<a class="text-[#4a4bd7] font-semibold border-b-2 border-[#4a4bd7] pb-1 transition-all duration-200 active:scale-95" href="#">Dashboard</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors transition-all duration-200 active:scale-95" href="#">Claims</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors transition-all duration-200 active:scale-95" href="#">Policy</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors transition-all duration-200 active:scale-95" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#f0f4f7] dark:hover:bg-slate-800 rounded-md transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f0f4f7] dark:hover:bg-slate-800 rounded-md transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User profile" data-alt="professional headshot of a claims adjuster in a modern office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAkPzJnYIk9_t3bMuF7501CjPlXagGjI9Xcw9zT3xtAGQhDI-xltm2I83-jJdaTPB4MBXAqmRkAeyOY4ngCEfLp1uBQuIqwpafCl6VFVaStW9FQCfprWPCMI09QIt38UnAIzxf-WmIPqh_2loZg8nKPvWBi_WYHGsFTXkVe1u44CB6UMstBs0azjme135nEXe_Jks3l2HYQ5ZDS98BQdYEk_u2vzVJZddoyx0Fte-6itDRU6oHkOe7StX-nQT-LnCNVTujff6OBjI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="mt-16 p-8 overflow-y-auto">
+<div class="max-w-5xl mx-auto">
+<!-- Progress Header -->
+<div class="mb-10 flex items-end justify-between">
+<div>
+<span class="text-[0.75rem] tracking-widest uppercase font-bold text-tertiary mb-2 block">New Vehicle Claim</span>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Vehicle Intake Screen</h2>
+</div>
+<div class="text-right">
+<span class="text-sm font-medium text-on-surface-variant">Step 2 of 4</span>
+<div class="w-32 h-1.5 bg-surface-container rounded-full mt-2 overflow-hidden">
+<div class="w-1/2 h-full bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Asymmetric Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: AI Photo Intake -->
+<div class="lg:col-span-7 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+                                    AI Auto-fill Discovery
+                                </h3>
+<span class="bg-tertiary-container/30 text-tertiary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Recommended</span>
+</div>
+<label class="group relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-outline-variant/30 rounded-xl hover:bg-surface-container-low transition-all cursor-pointer overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col items-center justify-center pt-5 pb-6">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="add_a_photo">add_a_photo</span>
+</div>
+<p class="mb-2 text-sm text-on-surface font-semibold">Upload photo for AI identification</p>
+<p class="text-xs text-on-surface-variant">PNG, JPG or HEIC (MAX. 800x400px)</p>
+</div>
+<input class="hidden" type="file"/>
+</label>
+<div class="mt-6 flex items-start gap-4 p-4 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary mt-0.5" data-icon="info">info</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                    Our vision engine will automatically extract the vehicle make, model, year, and trim level directly from the image metadata and visual signatures.
+                                </p>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<h3 class="text-lg font-semibold mb-6">Location &amp; Context</h3>
+<div class="h-48 rounded-lg overflow-hidden relative mb-4">
+<img class="w-full h-full object-cover" data-alt="clean minimal digital map interface showing a suburban street layout with a single blue pin marker" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgPpzolpDBqPnfoXQo2nGCVSTE7hfhRrFct9y7bOdjFVmKxPoy8SOXZ4Wm0Z1Fe_XwUPinpoe4ZC1IYTwcsSWLcQg8O-rjyntjH0Zg2BbypDodTMZPXTXS7g4wbh2zkfJ3TRMnwntgn9V__Z0BHKm4wdCAWcBzLw3R4sTweS2numMqdeiG6X4TKbp-8eEkCpNncwWL-a5aZX1cQCOA1-UjzpKjJrPH6f7fkPLLs9f_Lz2LCmynfpBSD5cydtGTHwgwfZmJGv4gvVU"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="location_on">location_on</span>
+                                    Detected: 24th Street, Noe Valley
+                                </div>
+</div>
+<p class="text-sm text-on-surface-variant italic">Incident location verified via GPS metadata.</p>
+</div>
+</div>
+<!-- Right Column: Form Data -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm sticky top-24">
+<h3 class="text-lg font-semibold mb-6">Extracted Specifications</h3>
+<form class="space-y-5">
+<!-- Vehicle Type -->
+<div class="space-y-2">
+<label class="text-[0.75rem] font-bold uppercase tracking-wider text-on-surface-variant">Vehicle Type</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2.5 px-4 rounded-lg text-sm font-medium border border-tertiary bg-tertiary-container/20 text-tertiary flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="directions_car">directions_car</span>
+                                            Car
+                                        </button>
+<button class="flex-1 py-2.5 px-4 rounded-lg text-sm font-medium border border-outline-variant/20 hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="moped">moped</span>
+                                            Two-Wheeler
+                                        </button>
+</div>
+</div>
+<!-- Model & Year -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[0.75rem] font-bold uppercase tracking-wider text-on-surface-variant">Model</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-transparent rounded-lg text-sm focus:ring-tertiary focus:border-tertiary py-3 px-4 transition-all" placeholder="e.g. Model 3" type="text" value="Taycan 4S"/>
+<span class="absolute right-3 top-3 material-symbols-outlined text-tertiary text-lg" data-icon="verified" data-weight="fill">verified</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[0.75rem] font-bold uppercase tracking-wider text-on-surface-variant">Year</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-transparent rounded-lg text-sm focus:ring-tertiary focus:border-tertiary py-3 px-4 transition-all" placeholder="2024" type="text" value="2023"/>
+<span class="absolute right-3 top-3 material-symbols-outlined text-tertiary text-lg" data-icon="verified" data-weight="fill">verified</span>
+</div>
+</div>
+</div>
+<!-- Insurance Type -->
+<div class="space-y-2">
+<label class="text-[0.75rem] font-bold uppercase tracking-wider text-on-surface-variant">Insurance Type</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg text-sm focus:ring-tertiary focus:border-tertiary py-3 px-4 appearance-none">
+<option>Full Cover</option>
+<option>Third Party</option>
+<option>Liability Only</option>
+</select>
+<span class="absolute right-3 top-3 material-symbols-outlined text-on-surface-variant pointer-events-none" data-icon="unfold_more">unfold_more</span>
+</div>
+</div>
+<!-- Narrative Context -->
+<div class="space-y-2 pt-2">
+<label class="text-[0.75rem] font-bold uppercase tracking-wider text-on-surface-variant">System Analysis</label>
+<div class="p-4 bg-surface-container rounded-lg">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-semibold text-on-surface">Auto-fill Confidence: 98.4%</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                            Vehicle identified as Porsche Taycan (Electric). Registered under account ending in ...8812.
+                                        </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 flex items-center gap-3">
+<button class="flex-1 py-3 px-6 rounded-lg text-sm font-semibold bg-gradient-to-br from-primary to-primary-dim text-on-primary shadow-lg hover:shadow-xl transition-all active:scale-95">
+                                        Confirm &amp; Continue
+                                    </button>
+<button class="p-3 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (Authority: JSON) -->
+<footer class="w-full py-8 mt-auto flex flex-col items-center space-y-4 bg-[#f7f9fb] dark:bg-slate-950 border-t border-[#a9b4b9]/15">
+<div class="flex gap-8">
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70 hover:opacity-100 transition-opacity" href="#">AI Disclosure</a>
+</div>
+<p class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-[#565e74] opacity-70">
+                © 2024 Aegis AI Insurance. High-End Editorial Systems.
+            </p>
+</footer>
+</main>
+</body></html>

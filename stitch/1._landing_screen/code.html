@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InsureAI - Risk Assessments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#a9b4b9",
+                      "outline": "#717c82",
+                      "on-background": "#2a3439",
+                      "error-container": "#ff8b9a",
+                      "error": "#9e3f4e",
+                      "surface-container-low": "#f0f4f7",
+                      "on-error-container": "#782232",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-fixed-dim": "#c7d5ed",
+                      "on-primary-fixed-variant": "#535b71",
+                      "on-secondary-container": "#455367",
+                      "secondary-fixed": "#d5e3fc",
+                      "tertiary": "#4a4bd7",
+                      "tertiary-dim": "#3d3dcb",
+                      "on-tertiary-fixed-variant": "#010028",
+                      "secondary": "#526074",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#0b0f10",
+                      "primary-dim": "#4a5268",
+                      "inverse-primary": "#dae2fd",
+                      "tertiary-fixed": "#7073ff",
+                      "on-primary-container": "#4a5167",
+                      "surface-container": "#e8eff3",
+                      "primary-container": "#dae2fd",
+                      "on-tertiary-container": "#000000",
+                      "primary": "#565e74",
+                      "on-primary-fixed": "#373f54",
+                      "secondary-dim": "#465468",
+                      "surface-tint": "#565e74",
+                      "secondary-container": "#d5e3fc",
+                      "error-dim": "#4f0116",
+                      "on-secondary-fixed-variant": "#4e5c71",
+                      "on-surface": "#2a3439",
+                      "tertiary-fixed-dim": "#6366f1",
+                      "surface-dim": "#cfdce3",
+                      "on-tertiary": "#fbf7ff",
+                      "primary-fixed-dim": "#ccd4ee",
+                      "on-secondary-fixed": "#324053",
+                      "on-primary": "#f7f7ff",
+                      "on-surface-variant": "#566166",
+                      "background": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "surface-container-highest": "#d9e4ea",
+                      "inverse-on-surface": "#9a9d9f",
+                      "tertiary-container": "#7073ff",
+                      "on-secondary": "#f8f8ff",
+                      "on-tertiary-fixed": "#000000",
+                      "on-error": "#fff7f7",
+                      "surface-container-high": "#e1e9ee",
+                      "surface-variant": "#d9e4ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-tertiary/10">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#2a3439] dark:text-slate-100">
+                InsureAI
+            </div>
+<div class="hidden md:flex items-center space-x-8 font-['Inter'] text-sm tracking-tight">
+<a class="text-[#4a4bd7] font-semibold border-b-2 border-[#4a4bd7] pb-1" href="#">Dashboard</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors duration-200" href="#">Assessments</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors duration-200" href="#">Analytics</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] transition-colors duration-200" href="#">Agents</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined text-[#565e74] cursor-pointer active:scale-95" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-[#565e74] cursor-pointer active:scale-95" data-icon="settings">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile avatar" data-alt="Close up portrait of a professional woman with a soft neutral background and clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx6jREu8OUqA5O7Vy_lbEuiVHP68UCTvSpBlT4VZ1qTMHQaN0r878GBTO8jzCZ--hKesFLm8mdZ7Y8f73CV9CLS1b5hkYRoSEPBm9ummupZor2yCDO5BBK3iZcpfMwdBCjoYIKkeHyLmtuRqJkmHgfXDGgQA3EG7310cM_ObCqB09B6M4GCZPH0SZjR1T-Pk-Nf2OFmY2Ld2E1ianOSl0KOahGI0avtkmwoijxh8Yt4VaUQhDEpsDZsIVEGoBCDVUjXJ7pwo5hI0s"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-8 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<header class="text-center mb-20 max-w-3xl mx-auto">
+<h1 class="text-[3.5rem] font-bold tracking-tight text-on-surface leading-tight mb-6">
+                What do you want to insure today?
+            </h1>
+<p class="text-lg text-on-surface-variant leading-relaxed">
+                Get a fast AI-assisted risk assessment for property, vehicle, or life/health cases. 
+                Experience premium accuracy with minimal friction.
+            </p>
+</header>
+<!-- Selection Cards (Asymmetric/Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
+<!-- Property Card -->
+<div class="md:col-span-8 group cursor-pointer relative overflow-hidden rounded-xl bg-surface-container-lowest transition-all hover:bg-surface-container-low p-10 ring-1 ring-outline-variant/15">
+<div class="flex flex-col h-full justify-between space-y-12">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+</div>
+<span class="text-[0.75rem] font-bold tracking-widest uppercase text-on-surface-variant/50">Residential &amp; Commercial</span>
+</div>
+<div>
+<h3 class="text-2xl font-semibold mb-2">Property</h3>
+<p class="text-on-surface-variant max-w-md">Comprehensive risk evaluation for real estate assets and infrastructure.</p>
+</div>
+</div>
+<!-- Decorative Abstract Background -->
+<div class="absolute top-0 right-0 w-1/2 h-full -z-10 opacity-5 group-hover:opacity-10 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Minimalist architectural lines of a modern skyscraper reflecting soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfiaUHzp6kJpDRbH3nyo91ZLRngposPD9w3HkQNeaUhX6qozqPjr-TDAHdQFKxf5Z-JWuNNK2HolXrEtbZ5Ltw6WKWoFf7XbFPkiid4rPbeuvfzWLxpkLRqAVZxAJoZ2o3nANBP50v6lH5ke8Y1xGIKfm3nYVr1rlI74BlDRIWEE1KLQU5lTkkHKkupnINhQPNZQ6DqsyAFZRtSS4s2YSbGsnnWuFB1GzTyHI-f64q7gSIjLeC55Eu8wfbVCsaBN4F-JgQIQpaoY8"/>
+</div>
+</div>
+<!-- Vehicle Card -->
+<div class="md:col-span-4 group cursor-pointer relative rounded-xl bg-surface-container-lowest transition-all hover:bg-surface-container-low p-10 ring-1 ring-outline-variant/15">
+<div class="flex flex-col h-full justify-between">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-2xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-20">
+<h3 class="text-2xl font-semibold mb-2">Vehicle</h3>
+<p class="text-on-surface-variant">Fleet and individual automotive risk diagnostics.</p>
+</div>
+</div>
+</div>
+<!-- Person Card -->
+<div class="md:col-span-5 group cursor-pointer relative rounded-xl bg-surface-container-lowest transition-all hover:bg-surface-container-low p-10 ring-1 ring-outline-variant/15">
+<div class="flex flex-col h-full justify-between">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-2xl" data-icon="person_celebrate">person_celebrate</span>
+</div>
+<div class="mt-20">
+<h3 class="text-2xl font-semibold mb-2">Person</h3>
+<p class="text-on-surface-variant">Life, health, and wellness assessment profiles.</p>
+</div>
+</div>
+</div>
+<!-- AI Insight Card (Secondary Content) -->
+<div class="md:col-span-7 rounded-xl bg-tertiary p-10 text-on-tertiary flex items-center overflow-hidden relative">
+<div class="relative z-10 max-w-sm">
+<h4 class="text-xl font-medium mb-4 opacity-90">Instant AI Verification</h4>
+<p class="text-sm opacity-80 leading-relaxed">Our neural risk engine processes over 400 data points in real-time to provide immediate eligibility scoring.</p>
+</div>
+<div class="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 opacity-20">
+<span class="material-symbols-outlined text-[12rem]" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- CTA Action -->
+<div class="flex flex-col items-center justify-center space-y-6">
+<button class="px-12 py-4 rounded-lg bg-gradient-to-br from-primary to-primary-dim text-on-primary font-semibold text-lg shadow-xl shadow-primary/10 transition-all hover:scale-105 active:scale-95">
+                Start assessment
+            </button>
+<p class="text-sm text-on-surface-variant font-medium">No commitment required for initial scoring.</p>
+</div>
+<!-- Secondary Info Grid -->
+<section class="mt-32 grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<h5 class="text-xs font-bold uppercase tracking-widest text-tertiary">Precision</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Utilizing advanced machine learning models trained on decades of actuarial data.</p>
+</div>
+<div class="space-y-4">
+<h5 class="text-xs font-bold uppercase tracking-widest text-tertiary">Speed</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Go from initial query to a detailed risk profile in under 120 seconds.</p>
+</div>
+<div class="space-y-4">
+<h5 class="text-xs font-bold uppercase tracking-widest text-tertiary">Security</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Enterprise-grade encryption for all sensitive personal and asset documentation.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#a9b4b9]/15 bg-[#f7f9fb] dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full max-w-7xl mx-auto">
+<div class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 mb-6 md:mb-0">
+                © 2024 InsureAI Risk Systems
+            </div>
+<div class="flex space-x-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Security</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InsureAI - Intake Flow</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#a9b4b9",
+                    "outline": "#717c82",
+                    "on-background": "#2a3439",
+                    "error-container": "#ff8b9a",
+                    "error": "#9e3f4e",
+                    "surface-container-low": "#f0f4f7",
+                    "on-error-container": "#782232",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "on-primary-fixed-variant": "#535b71",
+                    "on-secondary-container": "#455367",
+                    "secondary-fixed": "#d5e3fc",
+                    "tertiary": "#4a4bd7",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "secondary": "#526074",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#0b0f10",
+                    "primary-dim": "#4a5268",
+                    "inverse-primary": "#dae2fd",
+                    "tertiary-fixed": "#7073ff",
+                    "on-primary-container": "#4a5167",
+                    "surface-container": "#e8eff3",
+                    "primary-container": "#dae2fd",
+                    "on-tertiary-container": "#000000",
+                    "primary": "#565e74",
+                    "on-primary-fixed": "#373f54",
+                    "secondary-dim": "#465468",
+                    "surface-tint": "#565e74",
+                    "secondary-container": "#d5e3fc",
+                    "error-dim": "#4f0116",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "on-surface": "#2a3439",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "surface-dim": "#cfdce3",
+                    "on-tertiary": "#fbf7ff",
+                    "primary-fixed-dim": "#ccd4ee",
+                    "on-secondary-fixed": "#324053",
+                    "on-primary": "#f7f7ff",
+                    "on-surface-variant": "#566166",
+                    "background": "#f7f9fb",
+                    "surface": "#f7f9fb",
+                    "surface-container-highest": "#d9e4ea",
+                    "inverse-on-surface": "#9a9d9f",
+                    "tertiary-container": "#7073ff",
+                    "on-secondary": "#f8f8ff",
+                    "on-tertiary-fixed": "#000000",
+                    "on-error": "#fff7f7",
+                    "surface-container-high": "#e1e9ee",
+                    "surface-variant": "#d9e4ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Bar (JSON Anchor) -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#2a3439] dark:text-slate-100">
+                InsureAI
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] font-['Inter'] text-sm tracking-tight transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#4a4bd7] font-semibold border-b-2 border-[#4a4bd7] pb-1 font-['Inter'] text-sm tracking-tight" href="#">Assessments</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] font-['Inter'] text-sm tracking-tight transition-colors duration-200" href="#">Analytics</a>
+<a class="text-[#565e74] dark:text-slate-400 hover:text-[#2a3439] font-['Inter'] text-sm tracking-tight transition-colors duration-200" href="#">Agents</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#565e74] cursor-pointer active:scale-95">notifications</span>
+<span class="material-symbols-outlined text-[#565e74] cursor-pointer active:scale-95">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/15">
+<img alt="User profile avatar" data-alt="professional portrait of a user for a minimalist dashboard profile avatar, clean studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9a_EJ4rlj1Fv_1gh4ETEHsfHmxUtVoKQqbWfIy3IAR7CeFJBTUvDGkewbQR6V7wck-8o-AyY4qmVKV5v163rymUOGwkHKRrd_loj80h0yJBNXk87ocglBg5r_JKM3jNDHX7dD313_c84ieBPjkvLhccM_uNoGMiwB8piEYr9Tt_-x2Ug3Zw6YVPTL5JBoj3oFEL6GHTtAh0ZERaFrLEDdXTce9aWNh8hSsnEFk4s4y3-91TRpcU-tpBFAWqXm-7g48z73kzQCEU0"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-20 px-6 max-w-4xl mx-auto w-full">
+<!-- Step Indicator -->
+<div class="mb-12">
+<div class="flex justify-between items-center mb-4">
+<span class="label-md font-bold text-xs uppercase tracking-widest text-on-surface-variant">Intake Journey</span>
+<span class="text-xs font-semibold text-tertiary">Step 2 of 4</span>
+</div>
+<div class="flex gap-2 h-1.5 w-full">
+<div class="flex-1 bg-tertiary rounded-full"></div>
+<div class="flex-1 bg-tertiary rounded-full relative">
+<div class="absolute -bottom-6 left-0 right-0 text-[10px] text-center font-bold text-tertiary uppercase tracking-tighter">Basic Details</div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="flex justify-between mt-8 text-[10px] uppercase tracking-widest font-bold text-outline">
+<div class="w-1/4 text-left">Category</div>
+<div class="w-1/4 text-center text-tertiary">Basic Details</div>
+<div class="w-1/4 text-center">Location</div>
+<div class="w-1/4 text-right">Review</div>
+</div>
+</div>
+<!-- Form Section -->
+<div class="bg-surface-container-lowest rounded-xl p-10 shadow-sm">
+<header class="mb-10">
+<h1 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Case Identification</h1>
+<p class="text-on-surface-variant text-sm leading-relaxed">Please provide the initial parameters for the risk assessment model to begin processing.</p>
+</header>
+<form class="space-y-10">
+<!-- Grid Layout for Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Case ID -->
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Case ID</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg p-3 text-sm focus:ring-4 focus:ring-tertiary-container/30 focus:border-tertiary transition-all outline-none" placeholder="IA-2024-XXXX" type="text"/>
+</div>
+<!-- Radio Past Claims -->
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Past Claims (Last 24m)</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="claims" type="radio"/>
+<div class="p-3 text-center text-sm border border-outline-variant/20 rounded-lg peer-checked:bg-secondary-container peer-checked:border-tertiary transition-all">None</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="claims" type="radio"/>
+<div class="p-3 text-center text-sm border border-outline-variant/20 rounded-lg peer-checked:bg-secondary-container peer-checked:border-tertiary transition-all">1-2</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="claims" type="radio"/>
+<div class="p-3 text-center text-sm border border-outline-variant/20 rounded-lg peer-checked:bg-secondary-container peer-checked:border-tertiary transition-all">3+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Textareas -->
+<div class="space-y-8">
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Short Description</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg p-4 text-sm focus:ring-4 focus:ring-tertiary-container/30 focus:border-tertiary transition-all outline-none resize-none" placeholder="Briefly describe the nature of the asset or risk..." rows="3"></textarea>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Safety &amp; Protection Details</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg p-4 text-sm focus:ring-4 focus:ring-tertiary-container/30 focus:border-tertiary transition-all outline-none resize-none" placeholder="Detail existing mitigation strategies or safety protocols..." rows="3"></textarea>
+</div>
+</div>
+<!-- Image Upload (Bento Style) -->
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Supporting Documentation</label>
+<div class="group relative h-48 rounded-xl border-2 border-dashed border-outline-variant/30 bg-surface-container-low flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-outline-variant mb-2 group-hover:scale-110 transition-transform">upload_file</span>
+<p class="text-sm font-medium text-on-surface-variant">Drag and drop site photos or PDF reports</p>
+<p class="text-[10px] text-outline mt-1 uppercase tracking-tighter">Max file size: 25MB</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<button class="px-8 py-3 rounded-lg text-sm font-semibold text-on-surface-variant bg-surface-container-highest hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+                        Back
+                    </button>
+<button class="px-10 py-3 rounded-lg text-sm font-semibold text-on-primary bg-gradient-to-br from-primary to-primary-dim shadow-lg shadow-primary/20 active:scale-95 transition-all" type="button">
+                        Next Step
+                    </button>
+</div>
+</form>
+</div>
+<!-- Informational Card (Asymmetric Layout Element) -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 p-6 rounded-xl bg-secondary-container/30 border border-secondary-container flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<div>
+<h4 class="text-sm font-bold text-on-secondary-container mb-1">AI-Powered Validation</h4>
+<p class="text-xs text-on-secondary-container/80 leading-relaxed">Our models are currently scanning global risk databases based on your inputs. Accuracy increases with detailed descriptions.</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl overflow-hidden relative min-h-[120px]">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="abstract digital connection network with glowing lines and blue lights representing AI data processing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXE_Onw9ZliEOLupl6MA0ugO8VLVJ3O-Ff76YPVzDhvQewCEYwcIC_i1NuQ0re3Qvn3SPevl6AXV0y4_6bEi4TisgBQA8vb7veO-hdbl-wFeXXm9wdQWyd4d7iwxTrgo3a4d9vpxxopt9BnR6gGOkGV3Mf4Lak9NB0yv4juPuIW541gt8ksZlxVtT6P5gd2eH3kGEX6CgDXTvZxAurJ9IT-9MlTMHSts3g9oi9JFFF_byX5qCoc3CPevFaohiMTFOfaFTv44keyIA"/>
+<div class="relative p-6 h-full flex flex-col justify-center">
+<p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Live Context</p>
+<p class="text-sm font-bold text-on-surface">Data Engine Online</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (JSON Anchor) -->
+<footer class="w-full border-t border-[#a9b4b9]/15 bg-[#f7f9fb] dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full max-w-7xl mx-auto">
+<div class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 mb-4 md:mb-0">
+                © 2024 InsureAI Risk Systems
+            </div>
+<div class="flex gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Security</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-[#565e74] dark:text-slate-500 hover:text-[#4a4bd7] underline-offset-4 hover:underline transition-all" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</body></html>

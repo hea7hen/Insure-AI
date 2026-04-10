@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(curl -s \"https://generativelanguage.googleapis.com/v1beta/models?key=AIzaSyDNis4UJ0Qb_2dTYS1yGjRLjC6uzwCa5Yo\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\);const j=JSON.parse\\(d\\);j.models.filter\\(m=>m.name.includes\\('flash'\\)\\).forEach\\(m=>console.log\\(m.name,'-',m.supportedGenerationMethods?.join\\(','\\)\\)\\)\")",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill:*)",
+      "Bash(node server.js)",
+      "Bash(curl -s -X POST http://localhost:3000/api/assess -H 'Content-Type: application/json' -d '{\"case_id\":\"T1\",\"asset_type\":\"Property\",\"description\":\"Small residential house\",\"location\":\"Suburban area\",\"latitude\":12.97,\"longitude\":77.59,\"pincode\":\"560075\",\"past_claims\":0,\"email\":\"test@test.com\",\"safety_features\":\"Smoke detectors, fire extinguisher\"}')",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\);const j=JSON.parse\\(d\\);console.log\\('Risk Level:',j['Risk Level'],'Score:',j['Final Risk Score'],'Time:',j.Processing?.total_time_ms+'ms'\\)\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\);const j=JSON.parse\\(d\\);j.models.filter\\(m=>m.name.includes\\('3.1-flash'\\)&&!m.name.includes\\('lite'\\)&&!m.name.includes\\('image'\\)&&!m.name.includes\\('live'\\)\\).forEach\\(m=>console.log\\(m.name\\)\\)\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\);const j=JSON.parse\\(d\\);j.models.filter\\(m=>m.name.includes\\('3'\\)\\).forEach\\(m=>console.log\\(m.name,'-',m.supportedGenerationMethods?.join\\(','\\)\\)\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aegis Intelligence | Property Intake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ccd4ee",
+                    "error": "#9e3f4e",
+                    "inverse-primary": "#dae2fd",
+                    "surface-container": "#e8eff3",
+                    "error-dim": "#4f0116",
+                    "primary": "#565e74",
+                    "surface-container-low": "#f0f4f7",
+                    "secondary-dim": "#465468",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "on-tertiary-fixed": "#000000",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "on-background": "#2a3439",
+                    "on-surface-variant": "#566166",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "on-primary-container": "#4a5167",
+                    "primary-container": "#dae2fd",
+                    "on-primary": "#f7f7ff",
+                    "secondary-fixed": "#d5e3fc",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container-highest": "#d9e4ea",
+                    "on-primary-fixed": "#373f54",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-container": "#000000",
+                    "on-primary-fixed-variant": "#535b71",
+                    "outline": "#717c82",
+                    "on-surface": "#2a3439",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "outline-variant": "#a9b4b9",
+                    "primary-dim": "#4a5268",
+                    "inverse-surface": "#0b0f10",
+                    "surface-tint": "#565e74",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e1e9ee",
+                    "on-secondary-container": "#455367",
+                    "on-tertiary": "#fbf7ff",
+                    "tertiary-container": "#7073ff",
+                    "secondary": "#526074",
+                    "inverse-on-surface": "#9a9d9f",
+                    "error-container": "#ff8b9a",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "tertiary": "#4a4bd7",
+                    "surface-variant": "#d9e4ea",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-container": "#d5e3fc",
+                    "surface-dim": "#cfdce3",
+                    "surface": "#f7f9fb",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-secondary-fixed": "#324053"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 bg-surface-container-low text-primary font-['Inter'] text-sm font-medium">
+<div class="px-2 py-6">
+<h1 class="text-lg font-black text-on-surface">Aegis Intelligence</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-70">Live Agent Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 bg-surface-container-lowest text-tertiary shadow-sm rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Intake</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analysis</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Assets</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:translate-x-1 transition-transform rounded-lg duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Team</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Help</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span>Archive</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-h-screen relative overflow-y-auto">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-50 flex justify-between items-center px-8 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_4px_32px_rgba(42,52,57,0.04)] font-['Inter'] tracking-tight">
+<div class="flex items-center space-x-8">
+<span class="text-xl font-bold text-on-surface">Property Intake</span>
+<nav class="hidden lg:flex space-x-6 text-sm">
+<a class="text-tertiary font-semibold border-b-2 border-tertiary pb-1 transition-all" href="#">New Entry</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Pending Review</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-md transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-md transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User profile" data-alt="Professional headshot of a middle-aged male claims adjuster in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmVFActDZo6s06qeRWpVjJC0FueTWkXK7FVLuC0RUXKxIcJOoTNnmyJ78OC5D-04pheQacCu4NwOq4lVzb-Wzr-Ktth1lgkKwDpo19-Lh02HdS8Mq7Qk4oIdXVucio4W6X4DFqB0YadiDd1iH1_lmf8MAgL8smT6y7-jjuIS7t4Jb-akN0R2xN6IoZxhPAWfRtX0kYqtSl6AYGAecemlkQIxfdQ8jD96-OnITbTV8ae97wJUht3HtDt1NlTbGRG29L2piNZVBVBhg"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="mt-16 p-8 flex-1 flex flex-col items-center">
+<div class="w-full max-w-4xl">
+<!-- Progress Header -->
+<div class="mb-12">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-tertiary">Current Process</span>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mt-1">Asset Specification</h2>
+</div>
+<div class="text-right">
+<span class="text-sm font-medium text-on-surface-variant">Step 2 of 4</span>
+<p class="text-[10px] text-outline uppercase tracking-wider">Location &amp; Classification</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/2 rounded-full"></div>
+</div>
+</div>
+<!-- Form Layout (Asymmetric Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Left Column: Classification -->
+<div class="md:col-span-5 flex flex-col space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Property Type</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-tertiary/20 appearance-none cursor-pointer transition-all">
+<option>Residential</option>
+<option>Commercial</option>
+<option>Apartment</option>
+<option>Residential Complex</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline">expand_more</span>
+</div>
+<p class="mt-3 text-xs text-on-surface-variant leading-relaxed">Select the primary classification of the asset to enable specific risk assessment modules.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Site Visuals</label>
+<div class="aspect-video rounded-lg overflow-hidden relative group cursor-pointer border-2 border-dashed border-outline-variant/30 hover:border-tertiary/50 transition-colors">
+<img alt="Property thumbnail" class="object-cover w-full h-full opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Modern minimalist architectural house exterior with clean lines and large windows during overcast day for professional survey" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOcR6gQneQaHuLlEe_PGMqumhX0zI5mqBCcBf9529czF81L0vjZKHKuFRP5lVLEQtF_hK5-1AYqtMsSdDjaDoQWNBiN5NwwDUZFtnxXWH90rsUYqYeFhmkCeWhKTo51U8Q6FnvtWL5-an_0QAxaILT_5SUIeOX34ZYMInhsEf6B-iQ-oRB2gPb3nGuQsv-LiMUCgjvkffQUOLI2a_koflnd8N6Gc-dJWSSYzqQxF4lRfkOaP-D_JblLUoYUa7hh_0qRl0GGgoFA6I"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center bg-background/20 backdrop-blur-[2px]">
+<span class="material-symbols-outlined text-tertiary mb-2">add_a_photo</span>
+<span class="text-xs font-semibold">Upload Exterior View</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Location -->
+<div class="md:col-span-7 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Location Intelligence</h3>
+<p class="text-sm text-on-surface-variant">Verify geographic coordinates and physical address.</p>
+</div>
+<button class="flex items-center space-x-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg text-xs font-bold hover:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined text-sm">my_location</span>
+<span>USE CURRENT LOCATION</span>
+</button>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-outline">Street Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-tertiary/20 transition-all placeholder:text-outline/50" placeholder="e.g. 1240 Metropolitan Ave" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-outline">City</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-tertiary/20 transition-all" placeholder="Chicago" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-outline">State / Province</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-tertiary/20 transition-all" placeholder="Illinois" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-bold text-outline">Postal Code</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-tertiary/20 transition-all" placeholder="60611" type="text"/>
+</div>
+<div class="pt-4">
+<div class="h-48 rounded-xl overflow-hidden bg-surface-container relative">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="Stylized monochromatic map view of a city grid with clean white and light blue tones for high-end UI" data-location="Chicago" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAWfUDNM3jtoplMxwl_w12kSPZ8mLh3i6NU8ivG1WhjjSAEWCcjDfRbH0o2tqbW2TpPh3E0_XNpA_VemNnnerdYB7fsiscD5Nzp2X5rtt1Sr2m8IRi2Vdwlf9EKn0ABQBxS8m5KS8b1zNqacVSBzGVVZhcq_zx2Y80OHZzWhGdoZDZk5NsDr2A5dBKTHEoeqR1VIxhJz7VEdC1j63M4qa33V2gkQLq9-0t72_fr7gD3uSez7m7nIDiKGD5kmuD5SfsUOdrt2CwPkgA')"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-tertiary/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-tertiary">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 px-3 py-1.5 rounded-md backdrop-blur-md shadow-sm border border-outline-variant/20">
+<p class="text-[10px] font-bold text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> GPS CALIBRATED
+                                        </p>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-12 flex justify-between items-center py-6 border-t border-outline-variant/15">
+<button class="px-6 py-2.5 text-sm font-semibold text-on-surface-variant hover:text-on-surface transition-colors flex items-center space-x-2">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span>Previous Step</span>
+</button>
+<div class="flex space-x-4">
+<button class="px-8 py-2.5 text-sm font-semibold text-primary border border-outline-variant/30 rounded-lg hover:bg-surface-container-low transition-all">
+                            Save Draft
+                        </button>
+<button class="px-10 py-2.5 text-sm font-bold text-on-primary bg-gradient-to-br from-primary to-primary-dim rounded-lg shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">
+                            Continue
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto flex flex-col items-center space-y-4 bg-surface-container-low border-t border-outline-variant/15">
+<p class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-on-surface-variant opacity-70">© 2024 Aegis AI Insurance. High-End Editorial Systems.</p>
+<div class="flex space-x-8">
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+<a class="text-[0.75rem] tracking-widest uppercase font-['Inter'] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">AI Disclosure</a>
+</div>
+</footer>
+</main>
+</body></html>

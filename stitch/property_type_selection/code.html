@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Property Intake - Type Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ff8b9a",
+                        "tertiary": "#4a4bd7",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#dae2fd",
+                        "surface": "#f7f9fb",
+                        "tertiary-container": "#7073ff",
+                        "surface-tint": "#565e74",
+                        "primary-fixed-dim": "#ccd4ee",
+                        "primary": "#565e74",
+                        "surface-variant": "#d9e4ea",
+                        "outline-variant": "#a9b4b9",
+                        "on-secondary-fixed": "#324053",
+                        "surface-container-high": "#e1e9ee",
+                        "on-error": "#fff7f7",
+                        "on-tertiary-fixed": "#000000",
+                        "surface-container-low": "#f0f4f7",
+                        "on-surface": "#2a3439",
+                        "secondary-dim": "#465468",
+                        "on-primary-fixed-variant": "#535b71",
+                        "error-dim": "#4f0116",
+                        "tertiary-fixed-dim": "#6366f1",
+                        "tertiary-dim": "#3d3dcb",
+                        "on-background": "#2a3439",
+                        "on-tertiary-container": "#000000",
+                        "secondary": "#526074",
+                        "background": "#f7f9fb",
+                        "surface-container-highest": "#d9e4ea",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-primary-container": "#4a5167",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface-variant": "#566166",
+                        "on-secondary": "#f8f8ff",
+                        "on-error-container": "#782232",
+                        "inverse-surface": "#0b0f10",
+                        "on-secondary-container": "#455367",
+                        "inverse-primary": "#dae2fd",
+                        "inverse-on-surface": "#9a9d9f",
+                        "on-tertiary": "#fbf7ff",
+                        "on-primary-fixed": "#373f54",
+                        "on-secondary-fixed-variant": "#4e5c71",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c7d5ed",
+                        "outline": "#717c82",
+                        "error": "#9e3f4e",
+                        "surface-dim": "#cfdce3",
+                        "on-tertiary-fixed-variant": "#010028",
+                        "secondary-container": "#d5e3fc",
+                        "primary-dim": "#4a5268",
+                        "tertiary-fixed": "#7073ff",
+                        "surface-container": "#e8eff3",
+                        "on-primary": "#f7f7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #4a4bd7;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#ffffffcc] dark:bg-[#1a1f23cc] backdrop-blur-xl shadow-[0_32px_64px_rgba(42,52,57,0.05)]">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#2a3439] dark:text-[#f7f9fb]">
+                InsureAI
+            </div>
+<nav class="hidden md:flex items-center gap-8 font-inter tracking-tight text-sm">
+<a class="text-[#565e74] dark:text-[#a9b4b9] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#3f51b5] dark:text-[#7073ff] font-semibold border-b-2 border-[#3f51b5] pb-1" href="#">Intake</a>
+<a class="text-[#565e74] dark:text-[#a9b4b9] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Documents</a>
+<a class="text-[#565e74] dark:text-[#a9b4b9] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">History</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-[#565e74]"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-[#565e74]"><span class="material-symbols-outlined">help_outline</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" data-alt="professional portrait of a person with friendly expression, clean corporate style, soft daylight background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMQxqF3xItTkhIGXsDUBSAFiJCKnLKFlP6FimIJfHBZfNCuwP2_gnQF6quSkltMCoZSCo_e7Cl_REZ-a1gu452s7iNmpgRzqT6c8lRrR6GFo7mSInCW517Is_qxqbjDSRxu8o0lsC8cGESQyOV-mOW0RHOoWOzCTNRZgmQIaduq0iV222SIr2bOwemUtVGg0rCA0MK5Pm0se2uUHTt8KL2jDJ7JgLuz9wW73vgAqrlY-LtdC8FpJYqYvpy0RpqvMjJ8NSGpwMl5t0"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 pt-24 pb-20 px-6 max-w-6xl mx-auto w-full">
+<!-- Progress Indicator -->
+<div class="mb-12">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-tertiary">Step 1: Classification</span>
+<h1 class="text-3xl font-extrabold tracking-tight mt-1 text-on-surface">Property Type Selection</h1>
+</div>
+<div class="text-right">
+<span class="text-sm font-medium text-on-surface-variant">Intake Progress</span>
+<div class="text-xl font-bold text-on-surface">15%</div>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[15%]"></div>
+</div>
+</div>
+<!-- Property Type Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Apartment -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined !text-3xl">apartment</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Apartment</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Multi-family residential units within a larger structural building or complex.</p>
+<div class="h-1 w-0 bg-tertiary group-hover:w-full transition-all duration-500 rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="minimal modern apartment building exterior with large glass windows and clean architecture at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu-EkFvgewy6k7WlaC8X7w4gi-M5z9kY5CX--qDe8fRLzyWT0H8HQHKkhQ92-cun7FjuWAWH7jDu9TJKe_EDeLUIuw0gIhSQ-Tnlf1uz8bIxrysxbDxpxFXF873ryx0zKWEibSZniD9JDrK29xbLcM8Lcy37sRW6_TGC_6oD9wy6iGw1mJmx7cn-sN1rgdBLMA_lnlKY9cxbs2NNQRVf5G-drYlbtnmloyC_-M4XaAb_Qi2ZvRlh3qNMmfAimuEoIdmqX5AG0UB08"/>
+</button>
+<!-- Independent House -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300 active-ring">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined !text-3xl">home</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Independent House</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Single-family detached dwellings with private access and land ownership.</p>
+<div class="h-1 w-full bg-tertiary rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="luxury modern suburban house with sleek lines and manicured lawn under bright afternoon sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPhddVCx3TAQPUi1Cs4c4zE7D-UnCHh8Ni5jVPmZvf1ehJ14xlGHu_k122dcXlcaQJ8AoSWffpZw9hFRKiPomC9kTSuD6Gg6_1G2E0mNdxNBiZRkh4wxYAjP31YZEd3-MDyM0kCJ_xTA4YFugHzc3Z4W8e7UsjkKByCv1hlgKAKGAf_qNzeAeWApp3uFL0pgah6g9WAtUTWkll_YTUg2yLyx5v13x1-YAfu68gHLmA2KQcIDsa_GLg3yNLmcjTAU8vTs5mSD7VGI4"/>
+</button>
+<!-- Residential Complex -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 bg-primary-container rounded-lg flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined !text-3xl">domain</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Residential Complex</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Gated communities or blocks of multiple residential structures with shared amenities.</p>
+<div class="h-1 w-0 bg-tertiary group-hover:w-full transition-all duration-500 rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="aerial view of a high-end residential complex with swimming pools and green landscaping" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSDxuRP8u-qjb32yHgnewZmILtbkRiArkXKJv1a9VqBMuAp6t9y1ka5T4HWB4qsP6za77o6qLfqcmH1QPrsygBD4v2NAxrvnlzJ3j5OHKbFLDGvAGAkFLzyBTedtWZE5Fc0BCTR2CCYSZmlRXAC2wfO-ogDcKyaRXEI0zvJEmms3bLQ8FtF1YPsUpob8itkjCwbDfJsHHY2vXV_iHAX7WjAzUd5Nm05vMgqW6Da90LgGJsPfJWs_r2g5MSv9czkc9ZbZTdPM5Gai4"/>
+</button>
+<!-- Commercial Building -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container rounded-lg flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined !text-3xl">corporate_fare</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Commercial Building</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Structures designed for business operations, retail, or professional services.</p>
+<div class="h-1 w-0 bg-tertiary group-hover:w-full transition-all duration-500 rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="shining glass skyscraper reflecting the blue sky, premium commercial office architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO7iKR9mSWexCqOTKmh60O7Fi-usHGXkDdZsJ4t949BEcXZl54a_lGL60ih9fSG_9U8Kmz_76JJf8B_j9uGVuQSXEyMiAZ9T22KYxXIcuaa6IBYHlNeFKPaCz4ldoMBIJBeO6Lr1uJPfwwSxm1AVuw1izi5DAgYZsP5r8YOLm5Zi0-RYULzbqLKzSfp0G8PVxXKxWDZ48Zikb2dAtEWYjnwYubdxzO9t_vXw1rCWdTroDyv1ReFwaQQ8BdGPCFuAu-SyW7kr1arZA"/>
+</button>
+<!-- Industrial Facility -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container rounded-lg flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined !text-3xl">factory</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Industrial Facility</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Sites dedicated to manufacturing, processing, or heavy assembly operations.</p>
+<div class="h-1 w-0 bg-tertiary group-hover:w-full transition-all duration-500 rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="clean modern industrial facility interior with advanced robotic machinery and bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCnHRmT5ofhWdYgMy36BznPVdLoeWFaat3bAVv1HD3QzJBsG51EDYl7vegUAjTs4wrQeZPrrKNxz6yd1YzbFoKSsbLr5PqYHDew39JM4w4dlh0eh7Vkd3mj5c2uvC6cl3NLZTfaxDjU3F3G_7AjYXBMhIBKFmjOZGQob-0ldX9_L8NYFHbJOAvXFCIUSch2dQ0hc6oLhbHYW2n1dKD1d9AQjYGmPssEHDehQKCall0lz_lIhRMnZK4Uzvs9oNcFxI-4rBsQPmnFf8"/>
+</button>
+<!-- Warehouse -->
+<button class="group relative text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 bg-secondary-container rounded-lg flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined !text-3xl">inventory_2</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Warehouse</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Large-scale storage facilities for goods, materials, and logistics distribution.</p>
+<div class="h-1 w-0 bg-tertiary group-hover:w-full transition-all duration-500 rounded-full"></div>
+<img class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity rounded-xl object-cover pointer-events-none" data-alt="vast organized warehouse interior with high shelves and sophisticated logistics management system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_R4g1AuB8F5DAdWOdnbStacoxvZ2EYJnDl5bZvzNj5ZOqZ72LhvxtrDTRqIqOXFpo5E2EgDJuWmeRE_8OLkCWpb3LACXjZ7PU7xDiJL4qpuCmMLtV7NggyLNSSCVsz0tX9bNvqf62rA7dtAFoENnoAc8vS-_Lv7a7BGWmJlxw4s15PnP6tafGTTOF2GK8cAjbXkRHy3vJ9QmUtMJKYhYWZsjQAjudiXLZl2Q42-o7XlcZ2ZfAo0d62Zg3cxcU34NWGo-fbxF0Cb0"/>
+</button>
+</div>
+<!-- Navigation Actions -->
+<div class="mt-16 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-outline-variant/15 pt-10">
+<button class="flex items-center gap-2 px-6 py-3 text-sm font-bold text-secondary hover:bg-surface-container-low rounded-lg transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+                Previous Step
+            </button>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 text-sm font-bold bg-surface-container-highest text-on-surface rounded-lg hover:bg-surface-container-high transition-all">
+                    Save for Later
+                </button>
+<button class="px-10 py-3 text-sm font-bold bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-lg shadow-lg hover:shadow-primary/20 transition-all flex items-center gap-2">
+                    Confirm Selection
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Progress Tracker Only) -->
+<aside class="hidden lg:flex flex-col gap-2 p-6 h-screen w-72 fixed left-0 top-0 pt-20 bg-surface-container-low border-r border-outline-variant/10">
+<div class="mb-8 px-4">
+<h2 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Application Progress</h2>
+<div class="text-sm font-bold text-tertiary mt-1">75% Complete</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 bg-surface-container-lowest text-tertiary font-bold rounded-lg shadow-sm px-4 py-3">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm">Classification</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-60">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm">Personal Info</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-60">
+<span class="material-symbols-outlined">security</span>
+<span class="text-sm">Risk Assessment</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-60">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-sm">Coverage Options</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 opacity-60">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm">Beneficiaries</span>
+</div>
+</div>
+<button class="mt-auto mb-8 mx-4 py-3 px-4 bg-tertiary text-on-primary rounded-lg text-xs font-bold tracking-tight hover:bg-tertiary-dim transition-all">
+            Save Progress
+        </button>
+</aside>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto border-t border-[#a9b4b91a] bg-surface-container-low">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-4">
+<div class="text-xs font-inter tracking-wide uppercase text-on-surface-variant">
+                © 2024 InsureAI. Secure editorial-grade intake.
+            </div>
+<div class="flex gap-8">
+<a class="text-xs font-inter tracking-wide uppercase text-secondary hover:text-tertiary transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs font-inter tracking-wide uppercase text-secondary hover:text-tertiary transition-colors" href="#">Terms of Service</a>
+<a class="text-xs font-inter tracking-wide uppercase text-secondary hover:text-tertiary transition-colors" href="#">Security Disclosure</a>
+</div>
+</div>
+</footer>
+</body></html>

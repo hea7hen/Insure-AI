@@ -1,0 +1,38 @@
+# Insurance AI Risk Assessment Platform PRD
+
+## Overview
+A high-fidelity insurance risk assessment platform that uses multiple AI agents to evaluate property, vehicle, or life/health cases. The interface focuses on transparency, showing the "live" analysis process and providing both user-friendly summaries and deep technical traces.
+
+## Design Philosophy
+- **Style:** shadcn-inspired (clean, minimal, spacious, bright).
+- **UX:** Step-based intake, live process visualization, and layered results.
+
+## Key Screens & Features
+
+### 1. Landing Screen
+- **Hero:** "What do you want to insure today?"
+- **Subtext:** Fast AI-assisted risk assessment for property, vehicle, or life/health.
+- **Selection:** 3 large cards (Property, Vehicle, Person) with icons and one-line descriptions.
+- **Primary CTA:** "Start assessment".
+
+### 2. Intake Flow (Step-based)
+- **Step A:** Category selection (Property, Vehicle, Person).
+- **Step B:** Basic details (Case ID, description, past claims, safety details, image upload/URL).
+- **Step C:** Location (Current location with permission/map or manual entry).
+- **Step D:** Review summary.
+
+### 3. Live Analysis Screen (Process Visualization)
+- **Coordinator:** Central card dispatching specialists.
+- **Specialists (2x2 Grid):**
+    - Description Agent
+    - Location Agent
+    - Historical Agent
+    - Safety Agent
+- **Card Content:** Agent title, purpose, live status, risk label, reasoning, elapsed time.
+- **Flow:** Merge animation flowing into a Final Decision.
+
+### 4. Results Screen (Tabs)
+- **Summary Tab:** Risk score meter, colored pill, premium adjustment, drivers, and mitigation actions.
+- **Agent Views Tab:** Specialist cards + coordinator notes.
+- **Technical Trace Tab:** Raw JSON inputs/outputs, aggregation math, backend JSON.
+- **Audit Trail Tab:** Timings, conflicts, missing fields, location source.

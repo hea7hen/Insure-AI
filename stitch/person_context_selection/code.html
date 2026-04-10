@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InsureAI - Person Intake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ff8b9a",
+                    "tertiary": "#4a4bd7",
+                    "surface-bright": "#f7f9fb",
+                    "primary-container": "#dae2fd",
+                    "surface": "#f7f9fb",
+                    "tertiary-container": "#7073ff",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#ccd4ee",
+                    "primary": "#565e74",
+                    "surface-variant": "#d9e4ea",
+                    "outline-variant": "#a9b4b9",
+                    "on-secondary-fixed": "#324053",
+                    "surface-container-high": "#e1e9ee",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-fixed": "#000000",
+                    "surface-container-low": "#f0f4f7",
+                    "on-surface": "#2a3439",
+                    "secondary-dim": "#465468",
+                    "on-primary-fixed-variant": "#535b71",
+                    "error-dim": "#4f0116",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-background": "#2a3439",
+                    "on-tertiary-container": "#000000",
+                    "secondary": "#526074",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#d9e4ea",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-primary-container": "#4a5167",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface-variant": "#566166",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "inverse-surface": "#0b0f10",
+                    "on-secondary-container": "#455367",
+                    "inverse-primary": "#dae2fd",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-tertiary": "#fbf7ff",
+                    "on-primary-fixed": "#373f54",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "outline": "#717c82",
+                    "error": "#9e3f4e",
+                    "surface-dim": "#cfdce3",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "secondary-container": "#d5e3fc",
+                    "primary-dim": "#4a5268",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container": "#e8eff3",
+                    "on-primary": "#f7f7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .backdrop-blur-xl {
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-[#ffffffcc] backdrop-blur-xl shadow-[0_32px_64px_rgba(42,52,57,0.05)]">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#2a3439]">InsureAI</span>
+<nav class="hidden md:flex items-center gap-6 font-inter tracking-tight text-sm">
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#3f51b5] font-semibold border-b-2 border-[#3f51b5] pb-1" href="#">Intake</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Documents</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[#565e74]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[#565e74]" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man in a bright office with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP9Vsg7tKWqH7qZZre0BQsMgS1ja28pLaV8uuc6nSI0nMU3AOEVBllr9Th85FPGYbgSe4U87qZdmVudGkJLm8yj1L2ynknmNu6wExf9Y9rHUwShBfkzY9obEceB2vuGVJa9V4sfsYpaiaF-82KvQH0XImJiSOe7KmKtjjRxvV8BZMdqn4ooJP4U4d71S63ldVa1VJEJFeE1SgsQozenk3_4Gu3xoEBvs06BFw6x5kCPYeGpayoVlgvVXk0YtgKIFg87cxXxzIhEtQ"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Shared Component - Context: Intake Progress) -->
+<aside class="h-screen w-72 fixed left-0 top-0 pt-24 bg-[#f7f9fb] hidden lg:flex flex-col gap-2 p-6">
+<div class="mb-8 px-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-outline mb-1">Application Progress</h3>
+<div class="flex items-center gap-3">
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/4 rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-tertiary">25%</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Step 1: Context Selection</p>
+</div>
+<nav class="space-y-1">
+<div class="bg-white text-[#3f51b5] font-bold rounded-lg shadow-sm px-4 py-3 flex items-center gap-3 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="person">person</span>
+<span class="text-sm">Personal Info</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg" data-icon="security">security</span>
+<span class="text-sm">Risk Assessment</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg" data-icon="verified_user">verified_user</span>
+<span class="text-sm">Coverage Options</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg" data-icon="groups">groups</span>
+<span class="text-sm">Beneficiaries</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="text-sm">Review</span>
+</div>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-primary py-3 rounded-xl text-on-primary text-sm font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                Save Progress
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-72 pt-28 pb-20 px-6 md:px-12 max-w-5xl mx-auto w-full">
+<!-- Header Section -->
+<section class="mb-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container rounded-full mb-6">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold text-on-secondary-container tracking-wider uppercase">Step 1: Context</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight mb-4">
+                What brings you to <span class="text-tertiary">InsureAI</span> today?
+            </h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                Select the primary focus of your insurance inquiry. This helps us tailor the intake process to your specific needs, ensuring a calm and efficient experience.
+            </p>
+</section>
+<!-- Context Selection Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Health Coverage Card -->
+<button class="group text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-[0_24px_48px_rgba(42,52,57,0.06)] transition-all duration-300 relative overflow-hidden flex flex-col items-start">
+<div class="w-14 h-14 bg-primary-container rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Health Coverage</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                    Comprehensive wellness, inpatient, and outpatient support for individuals seeking medical security.
+                </p>
+<div class="mt-auto flex items-center gap-2 text-tertiary font-bold text-sm">
+<span>Select Path</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-primary-container/20 rounded-full blur-3xl group-hover:bg-primary-container/40 transition-colors"></div>
+</button>
+<!-- Life Insurance Card -->
+<button class="group text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-[0_24px_48px_rgba(42,52,57,0.06)] transition-all duration-300 relative overflow-hidden flex flex-col items-start">
+<div class="w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-secondary" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Life &amp; Protection</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                    Long-term financial security and legacy planning for those who prioritize their loved ones' future.
+                </p>
+<div class="mt-auto flex items-center gap-2 text-tertiary font-bold text-sm">
+<span>Select Path</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-secondary-container/20 rounded-full blur-3xl group-hover:bg-secondary-container/40 transition-colors"></div>
+</button>
+<!-- Personal Accident Card -->
+<button class="group text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-[0_24px_48px_rgba(42,52,57,0.06)] transition-all duration-300 relative overflow-hidden flex flex-col items-start">
+<div class="w-14 h-14 bg-surface-container-high rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant" data-icon="personal_injury">personal_injury</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Personal Accident</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                    Focused protection against unexpected events, ensuring mobility and rapid recovery support.
+                </p>
+<div class="mt-auto flex items-center gap-2 text-tertiary font-bold text-sm">
+<span>Select Path</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-surface-container-high/20 rounded-full blur-3xl group-hover:bg-surface-container-high/40 transition-colors"></div>
+</button>
+<!-- Family Coverage Card -->
+<button class="group text-left bg-surface-container-lowest p-8 rounded-xl border border-transparent hover:border-tertiary/20 hover:shadow-[0_24px_48px_rgba(42,52,57,0.06)] transition-all duration-300 relative overflow-hidden flex flex-col items-start">
+<div class="w-14 h-14 bg-tertiary-container rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-on-tertiary-container" data-icon="family_restroom">family_restroom</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2">Family Coverage</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                    A multi-person plan designed to cover everyone under one roof with shared benefit structures.
+                </p>
+<div class="mt-auto flex items-center gap-2 text-tertiary font-bold text-sm">
+<span>Select Path</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-tertiary-container/20 rounded-full blur-3xl group-hover:bg-tertiary-container/40 transition-colors"></div>
+</button>
+</section>
+<!-- Reassurance Footer Content -->
+<section class="mt-16 bg-surface-container-low rounded-2xl p-8 flex flex-col md:flex-row items-center gap-8 border border-white/50">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-2xl text-tertiary" data-icon="shield" data-weight="fill">shield</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface mb-1">Your privacy is our priority</h4>
+<p class="text-sm text-on-surface-variant">
+                    All information provided during this intake is encrypted and will only be used to generate your personalized insurance quote. We never sell your data to third parties.
+                </p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#ffffffcc] backdrop-blur-xl flex justify-around items-center py-4 px-6 z-50">
+<button class="flex flex-col items-center gap-1 text-[#565e74]">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#3f51b5]">
+<span class="material-symbols-outlined" data-icon="edit_note" data-weight="fill">edit_note</span>
+<span class="text-[10px] font-bold">Intake</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#565e74]">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="text-[10px] font-medium">Docs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#565e74]">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-medium">History</span>
+</button>
+</nav>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-8 mt-auto border-t border-[#a9b4b91a] bg-[#f7f9fb]">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-4 max-w-screen-2xl mx-auto">
+<span class="text-[#565e74] font-inter text-xs tracking-wide uppercase">© 2024 InsureAI. Secure editorial-grade intake.</span>
+<div class="flex gap-6">
+<a class="text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Terms of Service</a>
+<a class="text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Security Disclosure</a>
+</div>
+</div>
+</footer>
+</body></html>

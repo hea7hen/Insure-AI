@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ff8b9a",
+                    "tertiary": "#4a4bd7",
+                    "surface-bright": "#f7f9fb",
+                    "primary-container": "#dae2fd",
+                    "surface": "#f7f9fb",
+                    "tertiary-container": "#7073ff",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#ccd4ee",
+                    "primary": "#565e74",
+                    "surface-variant": "#d9e4ea",
+                    "outline-variant": "#a9b4b9",
+                    "on-secondary-fixed": "#324053",
+                    "surface-container-high": "#e1e9ee",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-fixed": "#000000",
+                    "surface-container-low": "#f0f4f7",
+                    "on-surface": "#2a3439",
+                    "secondary-dim": "#465468",
+                    "on-primary-fixed-variant": "#535b71",
+                    "error-dim": "#4f0116",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-background": "#2a3439",
+                    "on-tertiary-container": "#000000",
+                    "secondary": "#526074",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#d9e4ea",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-primary-container": "#4a5167",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface-variant": "#566166",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "inverse-surface": "#0b0f10",
+                    "on-secondary-container": "#455367",
+                    "inverse-primary": "#dae2fd",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-tertiary": "#fbf7ff",
+                    "on-primary-fixed": "#373f54",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "outline": "#717c82",
+                    "error": "#9e3f4e",
+                    "surface-dim": "#cfdce3",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "secondary-container": "#d5e3fc",
+                    "primary-dim": "#4a5268",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container": "#e8eff3",
+                    "on-primary": "#f7f7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#ffffffcc] backdrop-blur-xl shadow-[0_32px_64px_rgba(42,52,57,0.05)]">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#2a3439]">InsureAI</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-[#3f51b5] font-semibold border-b-2 border-[#3f51b5] pb-1" href="#">Intake</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">Documents</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200" href="#">History</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#565e74] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-[#565e74] cursor-pointer">help_outline</span>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up professional headshot of a person with a friendly expression in neutral studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ4N4kVApWuDye3qIQlh2gZdmn1i75ej8CRUaB6NbOBApONLzZT_NJsuyCIOD5HMTl7Quk6h6s0qYEAb5Wr-g9hS5q4s1yEUGf7c1W26IJCpBhHht5APNXGQfrVdD8zqNISJOLe6KGeNupa9269IvU94ODnNGwPPOUXcC02mJ0qHiltLoGPclWzu3dLtW85pmjJpYuvvVSfebzsYxn8cibHBdcoflAqCGx8xf803ZhKgnwxcaSXBr5ETkH5bqpr-9BhUytoHCJPa8"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-20">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex h-screen w-72 fixed left-0 top-0 pt-20 bg-[#f7f9fb] border-r border-[#a9b4b91a] flex-col gap-2 p-6">
+<div class="mb-8 px-4">
+<h2 class="text-on-surface font-bold text-lg">Application Progress</h2>
+<div class="mt-2 w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-3/4"></div>
+</div>
+<p class="text-on-surface-variant text-xs mt-2 uppercase tracking-widest font-semibold">75% Complete</p>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="font-medium text-sm">Personal Info</span>
+</div>
+<div class="bg-white text-[#3f51b5] font-bold rounded-lg shadow-sm px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">security</span>
+<span class="text-sm">Risk Assessment</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+<span class="font-medium text-sm">Coverage Options</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg">
+<span class="material-symbols-outlined text-xl">groups</span>
+<span class="font-medium text-sm">Beneficiaries</span>
+</div>
+<div class="text-[#565e74] px-4 py-3 flex items-center gap-3 hover:bg-[#f0f4f7] transition-all rounded-lg">
+<span class="material-symbols-outlined text-xl">description</span>
+<span class="font-medium text-sm">Review</span>
+</div>
+</nav>
+<button class="mt-auto mx-4 py-3 bg-primary text-on-primary rounded-lg font-semibold text-sm shadow-sm hover:opacity-90 transition-all active:scale-95">
+                Save Progress
+            </button>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-72 p-8 lg:p-12">
+<div class="max-w-5xl mx-auto">
+<!-- Progress Header -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="inline-block px-3 py-1 bg-tertiary-container/10 text-tertiary text-xs font-bold rounded-full uppercase tracking-wider mb-3">Step 2: Verification</span>
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface">Vehicle Intake: AI Confirmation</h1>
+<p class="text-on-surface-variant mt-2 text-lg">Our vision systems have analyzed your upload. Please verify the details below.</p>
+</div>
+</div>
+<!-- Asymmetric Bento-style Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: The Uploaded Visuals -->
+<div class="lg:col-span-7 space-y-6">
+<div class="relative rounded-2xl overflow-hidden bg-surface-container-highest aspect-[4/3] shadow-lg group">
+<img class="w-full h-full object-cover" data-alt="Modern white Tesla Model 3 parked in a clean minimalist garage with soft diffused lighting and high-tech atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADNEkxMSc0RGzDd8zoc_wUs8epCFYTczWMxOdzm2WUKpRC8txymsksFp7ctMERUznlkdwGOfXi_I741Wqj5fzx6bzHuxPlRaKatr2EYNfk0afkYvgZX7UkLg54bjpVuluOsDnMqRF6S-52N7DtGS_YccAwaOiJaogepjYaxNLA0X7W5EsnvrNAZUIzRrGmIs6b7DcljRJAOP4yOoIn6OpktKFLhNetFkA5m_DXCzw4wXT_N1ftdjo5eccTkVR8z4GXoo0PJ7vQdGM"/>
+<!-- Overlay Detection Tags -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
+<div class="absolute top-6 left-6 flex flex-wrap gap-2">
+<div class="flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-xs font-bold text-on-surface tracking-tight">Tesla Model 3</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-on-surface tracking-tight">Sedan</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="text-xs font-bold text-on-surface tracking-tight">Electric</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-6">
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-medium">98.4% Detection Confidence</span>
+</div>
+</div>
+</div>
+<!-- Technical Confidence Card -->
+<div class="bg-surface-container-low rounded-2xl p-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl">query_stats</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Vision Engine Log</h4>
+<p class="text-xs text-on-surface-variant">VIN detected: 5YJ3E1EB8KFXXXXXX</p>
+</div>
+</div>
+<button class="text-xs font-bold text-tertiary hover:underline uppercase tracking-widest">View Meta</button>
+</div>
+</div>
+<!-- Right Column: Verification Controls -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-[0_32px_64px_rgba(42,52,57,0.05)] border border-outline-variant/10">
+<h3 class="text-xl font-bold text-on-surface mb-6">Confirm Details</h3>
+<form class="space-y-6">
+<!-- Vehicle Type Dropdown -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Vehicle Type</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/20 rounded-xl px-4 py-3.5 text-on-surface font-medium focus:ring-4 focus:ring-tertiary/10 focus:border-tertiary transition-all outline-none">
+<option selected="">Tesla Model 3 (Sedan)</option>
+<option>Tesla Model Y (SUV)</option>
+<option>Lucid Air (Sedan)</option>
+<option>Other / Not Listed</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Insurance Type Dropdown -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Insurance Type</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/20 rounded-xl px-4 py-3.5 text-on-surface font-medium focus:ring-4 focus:ring-tertiary/10 focus:border-tertiary transition-all outline-none">
+<option>Comprehensive Coverage</option>
+<option selected="">Third Party Liability</option>
+<option>Full Collision Coverage</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Usage Dropdown -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Primary Usage</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant/20 rounded-xl px-4 py-3.5 text-on-surface font-medium focus:ring-4 focus:ring-tertiary/10 focus:border-tertiary transition-all outline-none">
+<option selected="">Private Use</option>
+<option>Commercial / Ride-sharing</option>
+<option>Lease / Fleet</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<div class="pt-4 space-y-4">
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-xl font-bold text-lg shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                                        Confirm &amp; Proceed
+                                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full py-4 bg-surface-container-highest text-on-surface-variant rounded-xl font-bold text-sm transition-all hover:bg-surface-container-high active:scale-95">
+                                        Retake Photo
+                                    </button>
+</div>
+</form>
+</div>
+<!-- Info Card -->
+<div class="p-6 bg-tertiary/5 rounded-2xl border border-tertiary/10">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                    AI detection helps us offer you <span class="font-bold text-on-surface">personalized rates</span>. We've identified active safety features on this model that may qualify you for further discounts.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto border-t border-[#a9b4b91a] bg-[#f7f9fb]">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-4 max-w-screen-2xl mx-auto">
+<p class="text-[#565e74] font-inter text-xs tracking-wide uppercase">© 2024 InsureAI. Secure editorial-grade intake.</p>
+<div class="flex gap-8">
+<a class="text-[#565e74] font-inter text-xs tracking-wide uppercase hover:text-[#3f51b5] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#565e74] font-inter text-xs tracking-wide uppercase hover:text-[#3f51b5] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#565e74] font-inter text-xs tracking-wide uppercase hover:text-[#3f51b5] transition-colors" href="#">Security Disclosure</a>
+</div>
+</div>
+</footer>
+</body></html>

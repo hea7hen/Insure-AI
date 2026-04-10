@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Property Intake: Industrial Details | InsureAI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ff8b9a",
+                    "tertiary": "#4a4bd7",
+                    "surface-bright": "#f7f9fb",
+                    "primary-container": "#dae2fd",
+                    "surface": "#f7f9fb",
+                    "tertiary-container": "#7073ff",
+                    "surface-tint": "#565e74",
+                    "primary-fixed-dim": "#ccd4ee",
+                    "primary": "#565e74",
+                    "surface-variant": "#d9e4ea",
+                    "outline-variant": "#a9b4b9",
+                    "on-secondary-fixed": "#324053",
+                    "surface-container-high": "#e1e9ee",
+                    "on-error": "#fff7f7",
+                    "on-tertiary-fixed": "#000000",
+                    "surface-container-low": "#f0f4f7",
+                    "on-surface": "#2a3439",
+                    "secondary-dim": "#465468",
+                    "on-primary-fixed-variant": "#535b71",
+                    "error-dim": "#4f0116",
+                    "tertiary-fixed-dim": "#6366f1",
+                    "tertiary-dim": "#3d3dcb",
+                    "on-background": "#2a3439",
+                    "on-tertiary-container": "#000000",
+                    "secondary": "#526074",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#d9e4ea",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-primary-container": "#4a5167",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface-variant": "#566166",
+                    "on-secondary": "#f8f8ff",
+                    "on-error-container": "#782232",
+                    "inverse-surface": "#0b0f10",
+                    "on-secondary-container": "#455367",
+                    "inverse-primary": "#dae2fd",
+                    "inverse-on-surface": "#9a9d9f",
+                    "on-tertiary": "#fbf7ff",
+                    "on-primary-fixed": "#373f54",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "outline": "#717c82",
+                    "error": "#9e3f4e",
+                    "surface-dim": "#cfdce3",
+                    "on-tertiary-fixed-variant": "#010028",
+                    "secondary-container": "#d5e3fc",
+                    "primary-dim": "#4a5268",
+                    "tertiary-fixed": "#7073ff",
+                    "surface-container": "#e8eff3",
+                    "on-primary": "#f7f7ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #a9b4b933;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#ffffffcc] backdrop-blur-xl shadow-[0_32px_64px_rgba(42,52,57,0.05)]">
+<nav class="flex items-center justify-between px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#2a3439]">InsureAI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200 font-inter tracking-tight text-sm" href="#">Dashboard</a>
+<a class="text-[#3f51b5] font-semibold border-b-2 border-[#3f51b5] pb-1 font-inter tracking-tight text-sm" href="#">Intake</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200 font-inter tracking-tight text-sm" href="#">Documents</a>
+<a class="text-[#565e74] font-medium hover:text-[#3f51b5] transition-colors duration-200 font-inter tracking-tight text-sm" href="#">History</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#565e74] hover:text-[#3f51b5] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#565e74] hover:text-[#3f51b5] transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional portrait of a corporate executive with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVtv0cRHHJxALtUp2bfqeBRICxZ9siAL8NH2Q6DBTs4hNJXzMVc2uiOn5p9Hmh7SZS_bzf-Ge9ZTQ3FxpfyuYfg6FEW2tfTeoB-ZbP0UlTZKzGYB2VyGDbdSBbAhf08FY6fq_oCgJLClXZUjdeZ3PYGCr4xLwMOZ_mF8XQzdGI8U0K0BDM3frONzwxSB9kKnsHluiJbJ9HaMJtzgIOZENMSSspe01KoqUouFA0LQqnoA9jJ_VbsB4teaSowY8rJYrHGt8mXqcjyXM"/>
+</div>
+</div>
+</nav>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 fixed left-0 top-0 pt-20 bg-[#f7f9fb] hidden lg:flex flex-col gap-2 p-6">
+<div class="mb-8">
+<h3 class="text-[#2a3439] font-bold text-lg">Application Progress</h3>
+<p class="text-[#565e74] text-xs uppercase tracking-widest mt-1">75% Complete</p>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-4 overflow-hidden">
+<div class="bg-tertiary w-3/4 h-full"></div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-[#565e74] px-4 py-3 hover:bg-[#f0f4f7] transition-all font-inter text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">person</span>
+<span>Personal Info</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-[#3f51b5] font-bold rounded-lg shadow-sm px-4 py-3 font-inter text-sm transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-lg">security</span>
+<span>Risk Assessment</span>
+</a>
+<a class="flex items-center gap-3 text-[#565e74] px-4 py-3 hover:bg-[#f0f4f7] transition-all font-inter text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span>Coverage Options</span>
+</a>
+<a class="flex items-center gap-3 text-[#565e74] px-4 py-3 hover:bg-[#f0f4f7] transition-all font-inter text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">groups</span>
+<span>Beneficiaries</span>
+</a>
+<a class="flex items-center gap-3 text-[#565e74] px-4 py-3 hover:bg-[#f0f4f7] transition-all font-inter text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">description</span>
+<span>Review</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-semibold text-sm shadow-sm hover:opacity-90 transition-all active:scale-95">
+                    Save Progress
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-72 bg-surface p-8 lg:p-12">
+<div class="max-w-5xl mx-auto">
+<header class="mb-12">
+<span class="text-tertiary font-bold tracking-widest text-xs uppercase">Step 2: Asset Details</span>
+<h1 class="text-[3.5rem] font-bold leading-tight tracking-tight text-on-surface mt-2 mb-4">Industrial Details</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">Provide granular technical specifications for the facility to ensure precision in coverage and risk mitigation strategies.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Form Details -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Machinery Bento Section -->
+<section class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">settings_suggest</span>
+</div>
+<h2 class="text-xl font-bold text-on-surface">Machinery Inventory</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="block">
+<span class="text-xs font-bold uppercase tracking-wider text-outline mb-2 block">Primary Machinery Type</span>
+<select class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-tertiary/20 text-on-surface text-sm py-3 px-4">
+<option>Heavy Manufacturing</option>
+<option>CNC &amp; Precision Engineering</option>
+<option>Automated Assembly Lines</option>
+<option>Chemical Processing</option>
+<option>Warehouse &amp; Logistics</option>
+</select>
+</label>
+<label class="block">
+<span class="text-xs font-bold uppercase tracking-wider text-outline mb-2 block">Operation Scale</span>
+<select class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-tertiary/20 text-on-surface text-sm py-3 px-4">
+<option>Small (Under 5 Units)</option>
+<option>Medium (5-20 Units)</option>
+<option>Large (20+ Units)</option>
+</select>
+</label>
+</div>
+</section>
+<!-- Infrastructure & Hazards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Infrastructure Age Card -->
+<div class="bg-surface-container p-8 rounded-xl border border-outline-variant/10">
+<h3 class="text-sm font-bold text-on-surface mb-4">Infrastructure Age</h3>
+<div class="space-y-4">
+<div class="relative pt-1">
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-tertiary" max="50" min="0" type="range"/>
+<div class="flex justify-between text-[10px] font-bold text-outline uppercase mt-3">
+<span>New Build</span>
+<span>50+ Years</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg text-center border border-outline-variant/20">
+<span class="text-2xl font-bold text-tertiary">12</span>
+<span class="text-sm font-medium text-on-surface-variant ml-1">Years since last refit</span>
+</div>
+</div>
+</div>
+<!-- Hazardous Materials Toggle -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15 flex flex-col justify-between">
+<div>
+<h3 class="text-sm font-bold text-on-surface mb-2">Hazardous Presence</h3>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Are chemical, biological, or flammable agents stored on-site?</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-tertiary text-on-primary py-2 rounded-lg text-xs font-bold transition-all shadow-md">YES</button>
+<button class="flex-1 bg-surface-container text-on-surface-variant py-2 rounded-lg text-xs font-bold hover:bg-surface-variant transition-all">NO</button>
+</div>
+</div>
+</section>
+<!-- Detail Textarea -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/15">
+<label class="block">
+<span class="text-xs font-bold uppercase tracking-wider text-outline mb-2 block">Additional Asset Remarks</span>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-tertiary/20 text-on-surface text-sm p-4 placeholder:text-outline-variant" placeholder="Specify any unique structural or mechanical details..." rows="4"></textarea>
+</label>
+</div>
+</div>
+<!-- Right Column: Contextual Info & Map -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Location Map Component -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="text-sm font-bold text-on-surface">Site Location</h3>
+<span class="text-xs font-medium text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                    Industrial Zone 4A
+                                </span>
+</div>
+<div class="aspect-video relative">
+<img alt="Industrial site map location" class="w-full h-full object-cover" data-alt="clean satellite map view of an industrial park with organized warehouses and loading docks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzS3QWSpO0eAd4X1n5zRmRGAWpK-LzUfdFSnlmYC0v_Dlr4aNZCk70KMGPqHUlIaWpP1sibkB-srLGW4TID42bcSrk_RqPaN0w-8r9x1oUcI20nf1CrDaiDHWxqLCW4cENcH1p4oiR9LxmttB9jdRO1orxHNCdt7eDHvbRZMK062kXbq0PwQIM00LS_k4WJ64BB2A9-EJM8xRHE8gquuSTlg26Mv45lxM0PgjlZC7Gd62voNDxLIseIQDUQtY74LVdAUWfoS9I6K0"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="w-12 h-12 bg-tertiary text-on-primary rounded-full flex items-center justify-center shadow-2xl ring-8 ring-tertiary/20">
+<span class="material-symbols-outlined">factory</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-bold text-on-surface border border-outline-variant/20">
+                                    LAT: 40.7128° N | LON: 74.0060° W
+                                </div>
+</div>
+<div class="p-6 space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-outline-variant uppercase tracking-tighter">Proximity to Fire Station</span>
+<span class="font-bold text-on-surface">1.2 miles</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-outline-variant uppercase tracking-tighter">Flood Risk Index</span>
+<span class="font-bold text-error">Low-Medium</span>
+</div>
+</div>
+</div>
+<!-- Guidance Card -->
+<div class="bg-tertiary-container/10 p-8 rounded-xl border border-tertiary/20">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary">lightbulb</span>
+<div>
+<h4 class="font-bold text-tertiary mb-2">Did you know?</h4>
+<p class="text-sm text-on-tertiary-container/80 leading-relaxed">Facilities with machinery under 5 years old typically qualify for a 15% reduction in asset liability premiums due to lower failure rates.</p>
+</div>
+</div>
+</div>
+<!-- CTA Action -->
+<div class="pt-4">
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                                Continue to Coverage Options
+                                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<p class="text-center text-[10px] text-outline mt-4 uppercase tracking-widest">Saved automatically at 14:32 PM</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto border-t border-[#a9b4b91a] bg-[#f7f9fb]">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-4 max-w-screen-2xl mx-auto">
+<span class="font-inter text-xs tracking-wide uppercase text-[#565e74]">© 2024 InsureAI. Secure editorial-grade intake.</span>
+<div class="flex gap-8">
+<a class="font-inter text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-[#565e74] hover:text-[#3f51b5] transition-colors" href="#">Security Disclosure</a>
+</div>
+</div>
+</footer>
+</body></html>
