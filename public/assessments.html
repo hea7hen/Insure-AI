@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsureAI — Multi-Signal Risk Assessment</title>
+<meta name="description" content="Parallel AI-powered insurance underwriting and risk assessment. Analyze property, vehicle, and user cases with 4 specialist agents in real time.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline-variant": "#a9b4b9",
+          "outline": "#717c82",
+          "on-background": "#2a3439",
+          "error-container": "#ff8b9a",
+          "error": "#9e3f4e",
+          "surface-container-low": "#f0f4f7",
+          "on-error-container": "#782232",
+          "surface-bright": "#f7f9fb",
+          "primary-fixed": "#dae2fd",
+          "secondary-fixed-dim": "#c7d5ed",
+          "on-primary-fixed-variant": "#535b71",
+          "on-secondary-container": "#455367",
+          "secondary-fixed": "#d5e3fc",
+          "tertiary": "#4a4bd7",
+          "tertiary-dim": "#3d3dcb",
+          "on-tertiary-fixed-variant": "#010028",
+          "secondary": "#526074",
+          "surface-container-lowest": "#ffffff",
+          "inverse-surface": "#0b0f10",
+          "primary-dim": "#4a5268",
+          "inverse-primary": "#dae2fd",
+          "tertiary-fixed": "#7073ff",
+          "on-primary-container": "#4a5167",
+          "surface-container": "#e8eff3",
+          "primary-container": "#dae2fd",
+          "on-tertiary-container": "#000000",
+          "primary": "#565e74",
+          "on-primary-fixed": "#373f54",
+          "secondary-dim": "#465468",
+          "surface-tint": "#565e74",
+          "secondary-container": "#d5e3fc",
+          "error-dim": "#4f0116",
+          "on-secondary-fixed-variant": "#4e5c71",
+          "on-surface": "#2a3439",
+          "tertiary-fixed-dim": "#6366f1",
+          "surface-dim": "#cfdce3",
+          "on-tertiary": "#fbf7ff",
+          "primary-fixed-dim": "#ccd4ee",
+          "on-secondary-fixed": "#324053",
+          "on-primary": "#f7f7ff",
+          "on-surface-variant": "#566166",
+          "background": "#f7f9fb",
+          "surface": "#f7f9fb",
+          "surface-container-highest": "#d9e4ea",
+          "inverse-on-surface": "#9a9d9f",
+          "tertiary-container": "#7073ff",
+          "on-secondary": "#f8f8ff",
+          "on-tertiary-fixed": "#000000",
+          "on-error": "#fff7f7",
+          "surface-container-high": "#e1e9ee",
+          "surface-variant": "#d9e4ea"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.75rem",
+          xl: "1rem",
+          "2xl": "1.5rem",
+          full: "9999px"
+        },
+        fontFamily: {
+          headline: ["Inter"],
+          body: ["Inter"],
+          label: ["Inter"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .material-symbols-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+  /* Shimmer skeleton */
+  @keyframes shimmer-sweep { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+  .shimmer-skeleton {
+    background: linear-gradient(90deg, #e8eff3 25%, #f0f4f7 50%, #e8eff3 75%);
+    background-size: 800px 100%;
+    animation: shimmer-sweep 1.6s infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Pulse live indicator */
+  @keyframes pulse-ring { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.08)} }
+  .pulse-soft { animation: pulse-ring 2.5s cubic-bezier(.4,0,.6,1) infinite; }
+
+  /* Glow line */
+  .glow-line { background: linear-gradient(90deg, transparent, #4a4bd7, transparent); height: 2px; }
+
+  /* Scroll fade-in */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .fade-up { animation: fadeUp .4s ease both; }
+
+  /* Circular score meter */
+  .circular-meter { background: conic-gradient(var(--meter-color, #4a4bd7) 0% var(--meter-pct, 0%), #e8eff3 var(--meter-pct, 0%) 100%); }
+
+  /* Form input focus */
+  input, select, textarea {
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  /* Batch case card */
+  .batch-case-card { position: relative; }
+
+  /* Tab underline */
+  .tab-btn { position: relative; padding-bottom: 16px; }
+  .tab-btn.active::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:#4a4bd7; border-radius:2px; }
+
+  /* Score bar transitions */
+  .score-bar-fill { transition: width .9s cubic-bezier(.4,0,.2,1); }
+</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+<!-- ── FROSTED GLASS NAV ── -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl border-b border-outline-variant/10">
+  <div class="flex justify-between items-center px-6 md:px-8 h-16 w-full max-w-7xl mx-auto">
+    <div class="text-xl font-bold tracking-tighter text-on-surface">Insure<span class="text-tertiary">AI</span></div>
+    <div class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+      <a href="/dashboard.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Dashboard</a>
+      <a href="/index.html" class="text-tertiary font-semibold border-b-2 border-tertiary pb-1">Assessments</a>
+      <a href="/analytics.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Analytics</a>
+      <a href="/agents.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Agents</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">notifications</span>
+      <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">settings</span>
+      <div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="pt-20 pb-24 px-4 md:px-6 max-w-7xl mx-auto">
+
+  <!-- HERO SECTION -->
+  <header class="text-center pt-12 pb-10 max-w-2xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-tertiary/10 text-tertiary text-xs font-bold uppercase tracking-widest rounded-full mb-6">
+      <span class="relative flex h-1.5 w-1.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-tertiary"></span></span>
+      4 Parallel AI Agents
+    </div>
+    <h1 class="text-4xl md:text-[3rem] font-extrabold tracking-tighter text-on-surface leading-tight mb-4">
+      Intelligent Risk <span class="text-tertiary">Assessment</span>
+    </h1>
+    <p class="text-on-surface-variant leading-relaxed text-base">
+      Submit a case and four specialist AI agents run in parallel to deliver a comprehensive underwriting decision in seconds.
+    </p>
+  </header>
+
+  <!-- ── TWO-COLUMN LAYOUT ── -->
+  <div class="grid grid-cols-1 lg:grid-cols-[420px_1fr] xl:grid-cols-[460px_1fr] gap-6">
+
+    <!-- ────────────── LEFT: FORM PANEL ────────────── -->
+    <div class="space-y-5">
+
+      <!-- CASE DETAILS CARD -->
+      <div class="bg-surface-container-lowest rounded-2xl p-8 ring-1 ring-outline-variant/15">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary text-[20px]">edit_document</span>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-on-surface tracking-tight">Case Details</h2>
+            <p class="text-xs text-on-surface-variant">Complete all fields to begin assessment</p>
+          </div>
+        </div>
+
+        <form id="assess-form" class="space-y-6" onsubmit="return false;">
+
+          <!-- Case ID + Asset Type row -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Case ID</label>
+              <input id="case_id" type="text" placeholder="e.g. P-001"
+                class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10">
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Asset Type</label>
+              <select id="asset_type"
+                class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface focus:border-tertiary focus:ring-4 focus:ring-tertiary/10 cursor-pointer">
+                <option value="Property">Property</option>
+                <option value="Vehicle">Vehicle</option>
+                <option value="User">User</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Description</label>
+            <textarea id="description" rows="3" placeholder="Describe the asset, activity, or subject being assessed..."
+              class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10 resize-none"></textarea>
+          </div>
+
+          <!-- Location -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Location Description</label>
+            <input id="location" type="text" placeholder="Area or address description"
+              class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10">
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+            <button type="button" onclick="useGPS()"
+              class="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-tertiary border border-tertiary/30 rounded-lg px-3 py-2 hover:bg-tertiary/5 active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-[16px]">my_location</span>
+              Detect My Location via GPS
+            </button>
+            <div id="gps-status" class="text-xs text-on-surface-variant mt-1 hidden"></div>
+          </div>
+
+          <!-- Pincode + Past Claims -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Pincode</label>
+              <input id="pincode" type="text" placeholder="560075"
+                class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10">
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Past Claims</label>
+              <input id="past_claims" type="number" min="0" max="10" value="0"
+                class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface focus:border-tertiary focus:ring-4 focus:ring-tertiary/10">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Email for Report</label>
+            <input id="email" type="email" placeholder="underwriter@insurer.com"
+              class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10">
+          </div>
+
+          <!-- Safety Features -->
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Safety Features / Mitigations</label>
+            <textarea id="safety_features" rows="2" placeholder="List any safety measures, protective gear, or protocols..."
+              class="w-full bg-surface-container-low border border-outline-variant/25 rounded-lg px-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10 resize-none"></textarea>
+          </div>
+
+          <!-- Vehicle Image Upload (hidden unless Vehicle) -->
+          <div id="image-section" class="hidden space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">Vehicle Condition Photo</label>
+            <div class="group relative h-40 rounded-xl border-2 border-dashed border-outline-variant/30 bg-surface-container-low flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container transition-colors" onclick="document.getElementById('vehicle-image-upload').click()">
+              <span class="material-symbols-outlined text-3xl text-outline-variant mb-1 group-hover:scale-110 transition-transform">upload_file</span>
+              <p class="text-xs font-medium text-on-surface-variant">Click or drag to upload photo</p>
+              <p class="text-[10px] text-outline mt-0.5 uppercase tracking-wider">JPEG, PNG · max 5MB</p>
+              <input type="file" id="vehicle-image-upload" accept="image/*" class="hidden" onchange="handleImage(event)">
+              <input type="file" id="vehicle-image-capture" accept="image/*" capture="environment" class="hidden" onchange="handleImage(event)">
+            </div>
+            <div id="image-preview" class="relative hidden">
+              <img id="preview-img" src="" alt="Vehicle preview" class="w-full max-h-48 object-cover rounded-xl border border-outline-variant/15">
+              <button type="button" onclick="removeImage()" class="absolute top-2 right-2 w-7 h-7 bg-on-surface/80 text-on-primary rounded-full flex items-center justify-center text-sm hover:bg-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[16px]">close</span>
+              </button>
+              <p id="image-info" class="text-[11px] text-outline mt-1.5"></p>
+            </div>
+            <p class="text-[11px] text-tertiary">AI will analyze this image for damage, wear, and physical condition signals.</p>
+          </div>
+
+          <!-- PRESET CHIPS -->
+          <div class="pt-2">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Quick Presets</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="loadPreset('P1')" class="group px-3 py-2.5 bg-surface-container-low rounded-lg text-left hover:bg-surface-container hover:ring-1 hover:ring-tertiary/20 active:scale-95 transition-all">
+                <span class="block text-xs font-bold text-on-surface group-hover:text-tertiary transition-colors">P1 — Property</span>
+                <span class="text-[11px] text-on-surface-variant">High risk factory</span>
+              </button>
+              <button type="button" onclick="loadPreset('P2')" class="group px-3 py-2.5 bg-surface-container-low rounded-lg text-left hover:bg-surface-container hover:ring-1 hover:ring-tertiary/20 active:scale-95 transition-all">
+                <span class="block text-xs font-bold text-on-surface group-hover:text-tertiary transition-colors">P2 — Vehicle</span>
+                <span class="text-[11px] text-on-surface-variant">Medium risk truck</span>
+              </button>
+              <button type="button" onclick="loadPreset('P3')" class="group px-3 py-2.5 bg-surface-container-low rounded-lg text-left hover:bg-surface-container hover:ring-1 hover:ring-tertiary/20 active:scale-95 transition-all">
+                <span class="block text-xs font-bold text-on-surface group-hover:text-tertiary transition-colors">P3 — Property</span>
+                <span class="text-[11px] text-on-surface-variant">Low risk apartment</span>
+              </button>
+              <button type="button" onclick="loadPreset('P4')" class="group px-3 py-2.5 bg-surface-container-low rounded-lg text-left hover:bg-surface-container hover:ring-1 hover:ring-tertiary/20 active:scale-95 transition-all">
+                <span class="block text-xs font-bold text-on-surface group-hover:text-tertiary transition-colors">P4 — User</span>
+                <span class="text-[11px] text-on-surface-variant">High risk courier</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SUBMIT -->
+          <button id="submit-btn" type="button" onclick="runAssessment()"
+            class="w-full py-3.5 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold rounded-xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-[.98] transition-all flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">bolt</span>
+            Run Risk Assessment
+          </button>
+        </form>
+      </div>
+
+      <!-- BATCH MODE CARD -->
+      <div class="bg-surface-container-lowest rounded-2xl p-8 ring-1 ring-outline-variant/15">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-secondary-container/60 flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-secondary-container text-[20px]">dynamic_feed</span>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-on-surface tracking-tight">Batch Mode</h2>
+              <p class="text-xs text-on-surface-variant">Process multiple cases in parallel</p>
+            </div>
+          </div>
+          <button type="button" onclick="addBatchCase()"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-tertiary border border-tertiary/30 rounded-lg px-3 py-2 hover:bg-tertiary/5 active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            Add Case
+          </button>
+        </div>
+
+        <div id="batch-cases" class="space-y-4"></div>
+
+        <button id="batch-run-btn" type="button" onclick="runBatch()"
+          class="w-full mt-4 py-3 bg-surface-container-high text-on-surface text-sm font-semibold rounded-xl hover:bg-surface-container-highest active:scale-[.98] transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">play_circle</span>
+          Run All Cases
+        </button>
+
+        <!-- Batch Results Table -->
+        <div id="batch-results" class="hidden mt-5 overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/15">
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Case</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Desc</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Loc</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Hist</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Safe</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Score</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Level</th>
+                <th class="py-2.5 px-3 text-left font-bold uppercase tracking-wider text-outline text-[10px]">Premium</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody" class="divide-y divide-outline-variant/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── RIGHT: RESULTS PANEL ────────────── -->
+    <div class="space-y-5">
+
+      <!-- STATUS BAR -->
+      <div id="status-bar" class="bg-surface-container-lowest rounded-2xl px-6 py-4 ring-1 ring-outline-variant/15 flex items-center gap-3">
+        <div id="status-dot" class="w-2.5 h-2.5 rounded-full bg-outline-variant flex-shrink-0"></div>
+        <span id="status-text" class="text-sm text-on-surface-variant font-medium">Ready — submit a case to begin</span>
+      </div>
+
+      <!-- AGENT CARDS GRID -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="agent-grid">
+        <!-- Agent 1 -->
+        <div id="card-desc" class="bg-surface-container-lowest rounded-2xl p-6 ring-1 ring-outline-variant/15 min-h-[200px]">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent 1</p>
+              <h3 class="text-base font-bold text-on-surface mt-0.5">Description Risk</h3>
+              <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">Semantic Analysis Engine</p>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant">Waiting for submission...</p>
+        </div>
+        <!-- Agent 2 -->
+        <div id="card-loc" class="bg-surface-container-lowest rounded-2xl p-6 ring-1 ring-outline-variant/15 min-h-[200px]">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent 2</p>
+              <h3 class="text-base font-bold text-on-surface mt-0.5">Location Risk</h3>
+              <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">Geospatial Validator</p>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant">Waiting for submission...</p>
+        </div>
+        <!-- Agent 3 -->
+        <div id="card-hist" class="bg-surface-container-lowest rounded-2xl p-6 ring-1 ring-outline-variant/15 min-h-[200px]">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent 3</p>
+              <h3 class="text-base font-bold text-on-surface mt-0.5">Historical Risk</h3>
+              <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">Pattern Recognition</p>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant">Waiting for submission...</p>
+        </div>
+        <!-- Agent 4 -->
+        <div id="card-safe" class="bg-surface-container-lowest rounded-2xl p-6 ring-1 ring-outline-variant/15 min-h-[200px]">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent 4</p>
+              <h3 class="text-base font-bold text-on-surface mt-0.5">Safety Risk</h3>
+              <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">Compliance Monitor</p>
+            </div>
+          </div>
+          <p class="text-sm text-on-surface-variant">Waiting for submission...</p>
+        </div>
+      </div>
+
+      <!-- ── AGGREGATED RESULTS ── -->
+      <div id="agg-section" class="hidden space-y-5 fade-up">
+
+        <!-- Score + Premium Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+
+          <!-- Circular Score Meter -->
+          <div class="sm:col-span-5 bg-surface-container-lowest rounded-2xl p-8 ring-1 ring-outline-variant/15 flex flex-col items-center justify-center text-center">
+            <div class="relative w-48 h-48 mb-6">
+              <div id="circular-meter" class="circular-meter absolute inset-0 rounded-full rotate-[-90deg]" style="--meter-color:#4a4bd7;--meter-pct:0%"></div>
+              <div class="absolute inset-3 bg-surface-container-lowest rounded-full flex flex-col items-center justify-center">
+                <span id="meter-score" class="text-5xl font-extrabold tracking-tighter text-on-surface">—</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-outline mt-1">Risk Score</span>
+              </div>
+            </div>
+            <div id="risk-level-badge" class="px-5 py-2 rounded-full text-sm font-bold tracking-tight mb-3">—</div>
+            <p id="meter-summary" class="text-xs text-on-surface-variant leading-relaxed px-4">Submit a case to see the aggregated risk score.</p>
+          </div>
+
+          <!-- Premium + Confidence -->
+          <div class="sm:col-span-7 flex flex-col gap-5">
+            <div class="bg-surface-container-lowest rounded-2xl p-7 ring-1 ring-outline-variant/15 flex-1">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-5">Premium Adjustment</p>
+              <div id="premium-display" class="text-3xl font-bold text-on-surface mb-1">—</div>
+              <div id="premium-justification" class="text-xs text-on-surface-variant leading-relaxed mt-2"></div>
+              <div class="mt-5 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                <div id="premium-bar" class="h-full bg-tertiary rounded-full score-bar-fill" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest rounded-2xl p-7 ring-1 ring-outline-variant/15">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Agent Score Breakdown</p>
+              <div id="score-bars" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula + Explanation -->
+        <div class="bg-surface-container-lowest rounded-2xl p-7 ring-1 ring-outline-variant/15">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Aggregation Formula</p>
+          <div id="formula-box" class="font-mono text-sm text-on-surface bg-surface-container-low rounded-xl px-5 py-3.5 mb-5"></div>
+          <div id="banners" class="space-y-3 mb-4"></div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">AI Explanation</p>
+          <div id="explanation" class="text-sm text-on-surface-variant leading-relaxed"></div>
+        </div>
+
+        <!-- Agent Neural Confidence Chart -->
+        <div class="bg-surface-container-lowest rounded-2xl p-7 ring-1 ring-outline-variant/15">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-6">Agent Neural Confidence Signals</p>
+          <div class="max-w-xs mx-auto">
+            <canvas id="radar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Email Confirmation -->
+        <div id="email-confirm" class="hidden bg-secondary-container/30 border border-secondary-container rounded-2xl px-6 py-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-tertiary material-symbols-filled text-[22px]">mark_email_read</span>
+          <span id="email-confirm-text" class="text-sm font-medium text-on-secondary-container"></span>
+        </div>
+
+        <!-- JSON Toggle -->
+        <div class="bg-surface-container-lowest rounded-2xl ring-1 ring-outline-variant/15 overflow-hidden">
+          <button onclick="toggleJSON()" class="w-full flex items-center justify-between px-6 py-4 text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">data_object</span>
+              Raw JSON Output
+            </span>
+            <span id="json-toggle-icon" class="material-symbols-outlined text-[18px]">expand_more</span>
+          </button>
+          <pre id="json-output" class="hidden px-6 pb-5 text-xs text-on-surface-variant font-mono whitespace-pre-wrap overflow-auto max-h-96 border-t border-outline-variant/10"></pre>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="bg-surface-container-low rounded-2xl px-6 py-5 ring-1 ring-outline-variant/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-tertiary text-[20px]">auto_awesome</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-on-surface">Ready for underwriter review?</p>
+              <p class="text-xs text-on-surface-variant">AI assessment complete. Download or submit for manual review.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 w-full sm:w-auto">
+            <a href="/report.html" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none px-5 py-2.5 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-xl hover:bg-surface-container-high active:scale-95 transition-all inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">description</span>
+              View / Print report
+            </a>
+            <button onclick="runAssessment()" class="flex-1 sm:flex-none px-6 py-2.5 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all">
+              New Assessment
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /agg-section -->
+    </div><!-- /right panel -->
+  </div><!-- /two-col layout -->
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="border-t border-outline-variant/10 bg-surface">
+  <div class="flex flex-col md:flex-row justify-between items-center px-8 py-10 max-w-7xl mx-auto gap-4">
+    <span class="text-xs uppercase tracking-widest font-medium text-outline">© 2025 InsureAI Risk Systems</span>
+    <div class="flex gap-8">
+      <a href="#" class="text-xs uppercase tracking-widest text-outline hover:text-tertiary transition-colors hover:underline underline-offset-4">Privacy</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-outline hover:text-tertiary transition-colors hover:underline underline-offset-4">Terms</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-outline hover:text-tertiary transition-colors hover:underline underline-offset-4">Security</a>
+      <a href="#" class="text-xs uppercase tracking-widest text-outline hover:text-tertiary transition-colors hover:underline underline-offset-4">Help</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DESIGN TOKENS ──
+const COLOR = {
+  low: '#22c55e',
+  lowBg: 'rgba(34,197,94,.12)',
+  lowText: '#15803d',
+  medium: '#f59e0b',
+  mediumBg: 'rgba(245,158,11,.12)',
+  mediumText: '#b45309',
+  high: '#9e3f4e',
+  highBg: 'rgba(158,63,78,.12)',
+  highText: '#9e3f4e',
+  tertiary: '#4a4bd7',
+};
+
+function compact(str, max = 42) {
+  const s = String(str || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (s.length <= max) return s;
+  return s.slice(0, max - 1).trimEnd() + '…';
+}
+
+function titleFromResult(result) {
+  // Deterministic, privacy-safe title derived from existing fields.
+  const asset = result?.['Asset Type'] || 'Case';
+  const risk = result?.['Risk Level'] || 'Risk';
+  const score = (result?.['Final Risk Score'] ?? '—');
+  const id = result?.['Case ID'] ? String(result['Case ID']).trim() : '';
+
+  // Prefer something human-meaningful but not too detailed: location fragment or top factor.
+  const details = result?.['Agent Details'] || {};
+  const locDetails = details?.location?.location_details || {};
+  const locText = locDetails?.district || locDetails?.state || locDetails?.country || '';
+
+  const factors =
+    details?.description?.factors ||
+    details?.location?.factors ||
+    details?.historical?.factors ||
+    details?.safety?.factors ||
+    [];
+  const factorText = Array.isArray(factors) && factors.length ? String(factors[0]) : '';
+
+  const suffix = compact(locText || factorText, 22);
+  const core = `${asset} · ${risk} (${score})`;
+  const withSuffix = suffix ? `${core} · ${suffix}` : core;
+  return id ? `${withSuffix} · ${id}` : withSuffix;
+}
+
+function riskColor(level) {
+  if (level === 'High') return COLOR.high;
+  if (level === 'Medium') return COLOR.medium;
+  return COLOR.low;
+}
+function riskBg(level) {
+  if (level === 'High') return COLOR.highBg;
+  if (level === 'Medium') return COLOR.mediumBg;
+  return COLOR.lowBg;
+}
+
+// ── PRESETS ──
+const PRESETS = {
+  P1: { case_id:"P1", asset_type:"Property", description:"Manufacturing unit with heavy machinery and chemical storage tanks", location:"Flood-prone area near river delta", pincode:"560075", past_claims:3, safety_features:"No sprinkler system, no fire alarms, no emergency exits", email:"" },
+  P2: { case_id:"P2", asset_type:"Vehicle", description:"10-year-old commercial delivery truck, high mileage, used daily for logistics", location:"Urban highway corridor", pincode:"560034", past_claims:1, safety_features:"GPS tracking, forward collision alerts, dashcam", email:"" },
+  P3: { case_id:"P3", asset_type:"Property", description:"Residential apartment complex, 120 units, family housing", location:"Safe suburban residential area", pincode:"560064", past_claims:0, safety_features:"Full sprinkler system, smoke detectors, CCTV, 24hr security guard", email:"" },
+  P4: { case_id:"P4", asset_type:"User", description:"Freelance motorbike courier operating 10+ hours daily across city", location:"High-traffic urban accident-prone corridors", pincode:"560037", past_claims:4, safety_features:"Helmet only, no additional protective gear", email:"" },
+};
+
+let vehicleImageBase64 = null;
+let radarChartInstance = null;
+
+// ── ASSET TYPE TOGGLE ──
+document.getElementById('asset_type').addEventListener('change', function() {
+  toggleImageSection(this.value);
+});
+
+// ── PREFILL FROM HOME PAGE (query param) ──
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get('type');
+    if (t === 'Property' || t === 'Vehicle' || t === 'User') {
+      const sel = document.getElementById('asset_type');
+      if (sel) {
+        sel.value = t;
+        toggleImageSection(t);
+        // Nudge focus to the first meaningful field.
+        setTimeout(() => document.getElementById('case_id')?.focus(), 50);
+      }
+    }
+  } catch {}
+});
+
+function toggleImageSection(type) {
+  const sec = document.getElementById('image-section');
+  if (type === 'Vehicle') sec.classList.remove('hidden');
+  else { sec.classList.add('hidden'); removeImage(); }
+}
+
+// ── IMAGE HANDLING ──
+function handleImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { alert('Image exceeds 5MB. Please choose a smaller file.'); e.target.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    vehicleImageBase64 = ev.target.result;
+    document.getElementById('preview-img').src = vehicleImageBase64;
+    document.getElementById('image-info').textContent = `${file.name} — ${(file.size/1024).toFixed(1)} KB`;
+    document.getElementById('image-preview').classList.remove('hidden');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeImage() {
+  vehicleImageBase64 = null;
+  document.getElementById('image-preview').classList.add('hidden');
+  document.getElementById('preview-img').src = '';
+  document.getElementById('image-info').textContent = '';
+  const u = document.getElementById('vehicle-image-upload');
+  const c = document.getElementById('vehicle-image-capture');
+  if (u) u.value = '';
+  if (c) c.value = '';
+}
+
+// ── GPS ──
+function useGPS() {
+  const st = document.getElementById('gps-status');
+  st.classList.remove('hidden');
+  st.textContent = 'Detecting location...';
+  if (!navigator.geolocation) { st.textContent = 'Geolocation not supported by this browser.'; return; }
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+    document.getElementById('latitude').value = lat;
+    document.getElementById('longitude').value = lon;
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+      const d = await r.json();
+      document.getElementById('location').value = d.display_name || '';
+      const postcode = d?.address?.postcode ? String(d.address.postcode).trim() : '';
+      if (postcode) {
+        // Only overwrite if empty or clearly placeholder.
+        const pinEl = document.getElementById('pincode');
+        const cur = (pinEl?.value || '').trim();
+        if (!cur || cur === '000000') pinEl.value = postcode;
+        st.textContent = `✓ Detected: ${d.display_name || `${lat.toFixed(4)}, ${lon.toFixed(4)}`} · Pincode: ${postcode}`;
+      } else {
+        st.textContent = `✓ Detected: ${d.display_name || `${lat.toFixed(4)}, ${lon.toFixed(4)}`}`;
+      }
+    } catch {
+      st.textContent = `✓ GPS coordinates captured: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+    }
+  }, () => {
+    st.textContent = 'GPS access denied — please enter location manually.';
+  });
+}
+
+// ── LOAD PRESET ──
+function loadPreset(id) {
+  const p = PRESETS[id];
+  document.getElementById('case_id').value = p.case_id;
+  document.getElementById('asset_type').value = p.asset_type;
+  document.getElementById('description').value = p.description;
+  document.getElementById('location').value = p.location;
+  document.getElementById('latitude').value = '';
+  document.getElementById('longitude').value = '';
+  document.getElementById('pincode').value = p.pincode;
+  document.getElementById('past_claims').value = p.past_claims;
+  document.getElementById('safety_features').value = p.safety_features;
+  if (p.email) document.getElementById('email').value = p.email;
+  const st = document.getElementById('gps-status');
+  st.classList.add('hidden');
+  st.textContent = '';
+  toggleImageSection(p.asset_type);
+  removeImage();
+}
+
+// ── COLLECT FORM DATA ──
+function collectFormData() {
+  const data = {
+    case_id: document.getElementById('case_id').value.trim(),
+    asset_type: document.getElementById('asset_type').value,
+    description: document.getElementById('description').value.trim(),
+    location: document.getElementById('location').value.trim(),
+    pincode: document.getElementById('pincode').value.trim(),
+    past_claims: parseInt(document.getElementById('past_claims').value) || 0,
+    email: document.getElementById('email').value.trim(),
+    safety_features: document.getElementById('safety_features').value.trim(),
+  };
+  const latStr = document.getElementById('latitude').value;
+  const lonStr = document.getElementById('longitude').value;
+  if (latStr && lonStr) {
+    data.latitude = parseFloat(latStr);
+    data.longitude = parseFloat(lonStr);
+  }
+  if (data.asset_type === 'Vehicle' && vehicleImageBase64) data.vehicle_image = vehicleImageBase64;
+  return data;
+}
+
+// ── VALIDATE ──
+function validate(data) {
+  const errs = [];
+  if (!data.case_id) errs.push('Case ID');
+  if (!data.description) errs.push('Description');
+  if (!data.location) errs.push('Location');
+  if (!data.pincode) errs.push('Pincode');
+  if (!data.email) errs.push('Email');
+  if (!data.safety_features) errs.push('Safety Features');
+  return errs;
+}
+
+// ── SET AGENT CARD: LOADING (shimmer) ──
+function setCardLoading(cardId, num, name, subtitle) {
+  const card = document.getElementById(cardId);
+  card.innerHTML = `
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent ${num}</p>
+        <h3 class="text-base font-bold text-on-surface mt-0.5">${name}</h3>
+        <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">${subtitle}</p>
+      </div>
+      <span class="px-2.5 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>RUNNING
+      </span>
+    </div>
+    <div class="space-y-2.5 mt-4">
+      <div class="shimmer-skeleton h-3 w-full"></div>
+      <div class="shimmer-skeleton h-3 w-3/4"></div>
+      <div class="shimmer-skeleton h-3 w-5/6"></div>
+      <div class="shimmer-skeleton h-3 w-2/3"></div>
+    </div>`;
+}
+
+// ── SET AGENT CARD: RESULT ──
+function setCardResult(cardId, num, name, subtitle, agentData, confidenceScore, confidenceLabel) {
+  const card = document.getElementById(cardId);
+  const level = agentData.risk || 'Low';
+  const score = agentData.score || 0;
+  const color = riskColor(level);
+  const bg = riskBg(level);
+  const factors = (agentData.factors || []).map(f =>
+    `<span class="inline-block px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[11px] rounded-full">${f}</span>`
+  ).join('');
+  const imgBadge = agentData.image_analyzed
+    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-[#1e3a5f]/15 text-[#3b82f6] text-[11px] rounded-full"><span class="material-symbols-outlined text-[13px]">image</span>Image analyzed</span>`
+    : '';
+  const timeStr = agentData.time_ms ? `${(agentData.time_ms/1000).toFixed(1)}s` : '';
+  const confNum = (typeof confidenceScore === 'number' && !Number.isNaN(confidenceScore)) ? confidenceScore : null;
+  const confText = confNum !== null
+    ? `Conf ${(confNum * 100).toFixed(0)}%${confidenceLabel ? ` · ${confidenceLabel}` : ''}`
+    : '';
+  const confBadge = confText
+    ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-tertiary/10 text-tertiary text-[11px] rounded-full">
+        <span class="material-symbols-outlined text-[13px]">verified</span>${confText}
+      </span>`
+    : '';
+  card.innerHTML = `
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent ${num}</p>
+        <h3 class="text-base font-bold text-on-surface mt-0.5">${name}</h3>
+        <p class="text-[10px] uppercase tracking-wider text-outline font-bold mt-0.5">${subtitle}</p>
+      </div>
+      <span class="px-2.5 py-1 text-[10px] font-bold rounded-full flex items-center gap-1.5" style="background:${bg};color:${color}">
+        <span class="material-symbols-outlined text-[13px] material-symbols-filled" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">check_circle</span>RESOLVED
+      </span>
+    </div>
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-2xl font-extrabold tracking-tighter" style="color:${color}">${score}/9</span>
+      <span class="text-sm font-bold px-3 py-1 rounded-full" style="background:${bg};color:${color}">${level}</span>
+      ${confBadge}
+      ${imgBadge}
+    </div>
+    <p class="text-xs text-on-surface-variant leading-relaxed mb-3 p-3 bg-surface-container-low rounded-xl">${agentData.reasoning || ''}</p>
+    <div class="flex flex-wrap gap-1.5">${factors}</div>
+    <p class="text-[10px] text-outline text-right mt-3">${timeStr}</p>`;
+}
+
+// ── RENDER AGGREGATED ──
+function renderAggregated(result) {
+  const agg = document.getElementById('agg-section');
+  agg.classList.remove('hidden');
+
+  const level = result['Risk Level'];
+  const score = result['Final Risk Score'];
+  const color = riskColor(level);
+  const bg = riskBg(level);
+
+  // Circular meter
+  const pct = Math.round((score / 36) * 100); // max weighted score ~36
+  const clampedPct = Math.min(pct, 100);
+  const meter = document.getElementById('circular-meter');
+  meter.style.setProperty('--meter-color', color);
+  meter.style.setProperty('--meter-pct', `${clampedPct}%`);
+  document.getElementById('meter-score').textContent = score;
+  document.getElementById('meter-score').style.color = color;
+
+  const badge = document.getElementById('risk-level-badge');
+  badge.textContent = level + ' Risk';
+  badge.style.background = bg;
+  badge.style.color = color;
+
+  document.getElementById('meter-summary').textContent =
+    `Confidence: ${result['Confidence Label']} (${result['Confidence Score']}) — ${result['Confidence Note']}`;
+
+  // Premium
+  document.getElementById('premium-display').textContent = result['Premium Adjustment'];
+  document.getElementById('premium-display').style.color = color;
+  document.getElementById('premium-justification').textContent = result['Premium Justification'] || '';
+  const premiumBar = document.getElementById('premium-bar');
+  premiumBar.style.background = color;
+  premiumBar.style.width = `${Math.min(clampedPct, 100)}%`;
+
+  // Score bars
+  const agents = [
+    { label: 'Description', score: result['Individual Scores']['Description Risk'] },
+    { label: 'Location', score: result['Individual Scores']['Location Risk'] },
+    { label: 'Historical', score: result['Individual Scores']['Historical Risk'] },
+    { label: 'Safety', score: result['Individual Scores']['Safety Risk'] },
+  ];
+  document.getElementById('score-bars').innerHTML = agents.map(a => {
+    const pct = ((a.score / 9) * 100).toFixed(0);
+    const c = a.score >= 9 ? COLOR.high : a.score >= 6 ? COLOR.medium : COLOR.low;
+    return `
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-on-surface-variant w-24 flex-shrink-0">${a.label}</span>
+        <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+          <div class="h-full rounded-full score-bar-fill" style="width:${pct}%;background:${c}"></div>
+        </div>
+        <span class="text-xs font-bold w-8 text-right flex-shrink-0" style="color:${c}">${a.score}/9</span>
+      </div>`;
+  }).join('');
+
+  // Formula
+  document.getElementById('formula-box').textContent =
+    `${result['Aggregation Formula']} = ${score} → ${level} Risk`;
+
+  // Banners
+  let banners = '';
+  if (result['Conflict Detected']) {
+    banners += `<div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-[rgba(245,158,11,.08)] border border-[#f59e0b]/25">
+      <span class="material-symbols-outlined text-[#f59e0b] text-[18px] mt-0.5">warning</span>
+      <div><p class="text-xs font-bold text-[#b45309] mb-0.5">Conflict Detected</p><p class="text-xs text-[#b45309]/80">${result['Conflict Message']}</p></div>
+    </div>`;
+  }
+  if (result['Edge Case'] === 'ALL_HIGH') {
+    banners += `<div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-[rgba(158,63,78,.08)] border border-[#9e3f4e]/25">
+      <span class="material-symbols-outlined text-[#9e3f4e] text-[18px] mt-0.5">error</span>
+      <div><p class="text-xs font-bold text-[#9e3f4e] mb-0.5">All signals indicate HIGH risk.</p><p class="text-xs text-[#9e3f4e]/80">Manual review strongly recommended.</p></div>
+    </div>`;
+  } else if (result['Edge Case'] === 'ALL_LOW') {
+    banners += `<div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-[rgba(34,197,94,.08)] border border-[#22c55e]/25">
+      <span class="material-symbols-outlined text-[#15803d] text-[18px] mt-0.5">check_circle</span>
+      <div><p class="text-xs font-bold text-[#15803d] mb-0.5">All signals indicate LOW risk.</p><p class="text-xs text-[#15803d]/80">This case qualifies for preferred pricing.</p></div>
+    </div>`;
+  } else if (result['Edge Case'] === 'MISSING_DATA') {
+    banners += `<div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-[rgba(245,158,11,.08)] border border-[#f59e0b]/25">
+      <span class="material-symbols-outlined text-[#f59e0b] text-[18px] mt-0.5">info</span>
+      <div><p class="text-xs font-bold text-[#b45309] mb-0.5">Incomplete Data</p><p class="text-xs text-[#b45309]/80">One or more agents failed. Results may be incomplete.</p></div>
+    </div>`;
+  }
+  document.getElementById('banners').innerHTML = banners;
+
+  // Explanation
+  document.getElementById('explanation').innerHTML = result['Explanation'] || '';
+
+  // Email
+  const emailEl = document.getElementById('email-confirm');
+  const emailTxt = document.getElementById('email-confirm-text');
+  if (result['Email Sent']) {
+    emailEl.classList.remove('hidden');
+    emailTxt.textContent = `Report sent to ${result['Email Address']}`;
+  } else {
+    emailEl.classList.add('hidden');
+  }
+
+  // Radar chart
+  renderRadar(agents);
+
+  // JSON
+  document.getElementById('json-output').textContent = JSON.stringify(result, null, 2);
+
+  // Scroll into view
+  setTimeout(() => agg.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+// ── RADAR CHART ──
+function renderRadar(agents) {
+  const ctx = document.getElementById('radar-chart').getContext('2d');
+  if (radarChartInstance) radarChartInstance.destroy();
+  radarChartInstance = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: agents.map(a => a.label),
+      datasets: [{
+        label: 'Risk Score',
+        data: agents.map(a => a.score),
+        backgroundColor: 'rgba(74,75,215,.12)',
+        borderColor: '#4a4bd7',
+        borderWidth: 2,
+        pointBackgroundColor: '#4a4bd7',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+      }]
+    },
+    options: {
+      scales: {
+        r: {
+          beginAtZero: true, max: 9,
+          ticks: { stepSize: 3, color: '#717c82', backdropColor: 'transparent', font: { size: 10 } },
+          grid: { color: '#e8eff3' },
+          angleLines: { color: '#e8eff3' },
+          pointLabels: { color: '#2a3439', font: { size: 12, weight: '600' } },
+        }
+      },
+      plugins: { legend: { display: false } },
+    }
+  });
+}
+
+// ── JSON TOGGLE ──
+function toggleJSON() {
+  const el = document.getElementById('json-output');
+  const icon = document.getElementById('json-toggle-icon');
+  const visible = el.classList.toggle('hidden');
+  icon.textContent = visible ? 'expand_more' : 'expand_less';
+}
+
+// ── RUN ASSESSMENT ──
+async function runAssessment() {
+  const data = collectFormData();
+  const errs = validate(data);
+  if (errs.length) { alert('Missing required fields: ' + errs.join(', ')); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span> Processing...`;
+
+  // Status
+  const dot = document.getElementById('status-dot');
+  dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping flex-shrink-0';
+  document.getElementById('status-text').textContent = 'Running 4 parallel agents...';
+  document.getElementById('agg-section').classList.add('hidden');
+
+  // Agent cards loading
+  setCardLoading('card-desc', 1, 'Description Risk', 'Semantic Analysis Engine');
+  setCardLoading('card-loc', 2, 'Location Risk', 'Geospatial Validator');
+  setCardLoading('card-hist', 3, 'Historical Risk', 'Pattern Recognition');
+  setCardLoading('card-safe', 4, 'Safety Risk', 'Compliance Monitor');
+
+  const agents = [
+    { id: 'card-desc', num: 1, name: 'Description Risk', sub: 'Semantic Analysis Engine', key: 'description' },
+    { id: 'card-loc',  num: 2, name: 'Location Risk',    sub: 'Geospatial Validator',    key: 'location'    },
+    { id: 'card-hist', num: 3, name: 'Historical Risk',  sub: 'Pattern Recognition',     key: 'historical'  },
+    { id: 'card-safe', num: 4, name: 'Safety Risk',      sub: 'Compliance Monitor',      key: 'safety'      },
+  ];
+
+  try {
+    const res = await fetch('/api/assess', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(Array.isArray(err.details) ? err.details.join(', ') : (err.details || err.error || 'Request failed'));
+    }
+    const result = await res.json();
+
+    // Add derived title before persisting.
+    if (!result['Case Title']) result['Case Title'] = titleFromResult(result);
+
+    // Save last result for the printable report view.
+    // Keep a compact "Input" snapshot so the report can show intake fields.
+    try {
+      localStorage.setItem('insurai:last-result', JSON.stringify({ ...result, at: new Date().toISOString(), Input: data }));
+    } catch {}
+
+    // Local Storage Save
+    const createdAt = new Date().toISOString();
+    const casesData = JSON.parse(localStorage.getItem('insureai_cases') || '[]');
+    casesData.unshift({ ...result, created_at: createdAt });
+    localStorage.setItem('insureai_cases', JSON.stringify(casesData));
+
+    // High-risk "fraudulent" report (demo): collect all High Risk cases separately
+    if (result['Risk Level'] === 'High') {
+      const fraud = JSON.parse(localStorage.getItem('insureai_fraud_cases') || '[]');
+      fraud.unshift({ ...result, created_at: createdAt, report_tag: 'HIGH_RISK_FRAUD' });
+      localStorage.setItem('insureai_fraud_cases', JSON.stringify(fraud));
+    }
+
+    // Sort by completion time, show fastest first
+    const sorted = [...agents].sort((a, b) =>
+      (result['Agent Details'][a.key]?.time_ms || 0) - (result['Agent Details'][b.key]?.time_ms || 0)
+    );
+    for (let i = 0; i < sorted.length; i++) {
+      await new Promise(r => setTimeout(r, i * 200));
+      setCardResult(
+        sorted[i].id,
+        sorted[i].num,
+        sorted[i].name,
+        sorted[i].sub,
+        result['Agent Details'][sorted[i].key],
+        result['Confidence Score'],
+        result['Confidence Label']
+      );
+    }
+
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-green-500 flex-shrink-0';
+    document.getElementById('status-text').textContent =
+      `Assessment complete — ${result['Risk Level']} Risk (${result.Processing?.total_time_ms || '—'}ms)`;
+
+    renderAggregated(result);
+  } catch (err) {
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0';
+    document.getElementById('status-text').textContent = `Error: ${err.message}`;
+    agents.forEach(a => {
+      const c = document.getElementById(a.id);
+      c.innerHTML = `
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Agent ${a.num}</p>
+            <h3 class="text-base font-bold text-on-surface mt-0.5">${a.name}</h3>
+          </div>
+          <span class="px-2.5 py-1 bg-error/10 text-error text-[10px] font-bold rounded-full">FAILED</span>
+        </div>
+        <p class="text-xs text-on-surface-variant">Agent encountered an error. Please retry.</p>`;
+    });
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">bolt</span> Run Risk Assessment`;
+  }
+}
+
+// ── BATCH ──
+let batchCount = 0;
+
+function addBatchCase() {
+  batchCount++;
+  const div = document.createElement('div');
+  div.className = 'batch-case-card bg-surface-container-low rounded-xl p-5 space-y-3 ring-1 ring-outline-variant/15';
+  div.id = `batch-case-${batchCount}`;
+  div.innerHTML = `
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-bold uppercase tracking-widest text-outline">Case ${batchCount}</span>
+      <button type="button" onclick="this.closest('.batch-case-card').remove()" class="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-error/10 text-outline hover:text-error transition-colors">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Case ID</label><input type="text" data-field="case_id" value="B${batchCount}" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none transition-colors"></div>
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Asset Type</label><select data-field="asset_type" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none cursor-pointer transition-colors"><option value="Property">Property</option><option value="Vehicle">Vehicle</option><option value="User">User</option></select></div>
+    </div>
+    <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Description</label><textarea data-field="description" rows="2" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none resize-none transition-colors"></textarea></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Location</label><input type="text" data-field="location" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none transition-colors"></div>
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Pincode</label><input type="text" data-field="pincode" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none transition-colors"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Email</label><input type="email" data-field="email" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none transition-colors"></div>
+      <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Past Claims</label><input type="number" data-field="past_claims" min="0" max="10" value="0" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none transition-colors"></div>
+    </div>
+    <div class="space-y-1"><label class="text-[10px] font-bold uppercase tracking-widest text-outline">Safety Features</label><textarea data-field="safety_features" rows="2" class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-2.5 py-2 text-xs text-on-surface focus:border-tertiary outline-none resize-none transition-colors"></textarea></div>`;
+  document.getElementById('batch-cases').appendChild(div);
+}
+
+function collectBatchCases() {
+  const cases = [];
+  document.querySelectorAll('.batch-case-card').forEach(div => {
+    const c = {};
+    div.querySelectorAll('[data-field]').forEach(el => {
+      const f = el.dataset.field;
+      if (f === 'past_claims') c[f] = parseInt(el.value) || 0;
+      else c[f] = el.value.trim();
+    });
+    cases.push(c);
+  });
+  return cases;
+}
+
+async function runBatch() {
+  const cases = collectBatchCases();
+  if (cases.length === 0) { alert('Add at least one case to run batch.'); return; }
+  const btn = document.getElementById('batch-run-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span> Processing batch...`;
+  try {
+    const res = await fetch('/api/assess/batch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cases }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.details || err.error || 'Batch failed');
+    }
+    const { results } = await res.json();
+
+    // Local Storage Save
+    const existingCases = JSON.parse(localStorage.getItem('insureai_cases') || '[]');
+    results.forEach(r => {
+      if (!r.error) {
+        if (!r['Case Title']) r['Case Title'] = titleFromResult(r);
+        const createdAt = new Date().toISOString();
+        existingCases.unshift({ ...r, created_at: createdAt });
+        if (r['Risk Level'] === 'High') {
+          const fraud = JSON.parse(localStorage.getItem('insureai_fraud_cases') || '[]');
+          fraud.unshift({ ...r, created_at: createdAt, report_tag: 'HIGH_RISK_FRAUD' });
+          localStorage.setItem('insureai_fraud_cases', JSON.stringify(fraud));
+        }
+      }
+    });
+    localStorage.setItem('insureai_cases', JSON.stringify(existingCases));
+
+    const tbody = document.getElementById('batch-tbody');
+    tbody.innerHTML = results.map(r => {
+      if (r.error) return `<tr><td class="py-2.5 px-3 font-bold text-on-surface">${r['Case ID']}</td><td colspan="7" class="py-2.5 px-3 text-error text-xs">${r.error}</td></tr>`;
+      const rl = r['Risk Level'];
+      const c = riskColor(rl);
+      const bg = riskBg(rl);
+      const S = r['Individual Scores'];
+      return `<tr class="hover:bg-surface-container-low transition-colors">
+        <td class="py-2.5 px-3 font-bold text-xs text-on-surface">${r['Case ID']}</td>
+        <td class="py-2.5 px-3 text-xs text-on-surface-variant">${S['Description Risk']}/9</td>
+        <td class="py-2.5 px-3 text-xs text-on-surface-variant">${S['Location Risk']}/9</td>
+        <td class="py-2.5 px-3 text-xs text-on-surface-variant">${S['Historical Risk']}/9</td>
+        <td class="py-2.5 px-3 text-xs text-on-surface-variant">${S['Safety Risk']}/9</td>
+        <td class="py-2.5 px-3 text-xs font-bold text-on-surface">${r['Final Risk Score']}</td>
+        <td class="py-2.5 px-3"><span class="px-2.5 py-1 text-[11px] font-bold rounded-full" style="background:${bg};color:${c}">${rl}</span></td>
+        <td class="py-2.5 px-3 text-xs font-semibold text-on-surface">${r['Premium Adjustment']}</td>
+      </tr>`;
+    }).join('');
+    document.getElementById('batch-results').classList.remove('hidden');
+  } catch (err) {
+    alert('Batch error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">play_circle</span> Run All Cases`;
+  }
+}
+</script>
+</body>
+</html>

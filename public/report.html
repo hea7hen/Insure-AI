@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InsureAI — Assessment Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#a9b4b9",
+            "outline": "#717c82",
+            "surface-container-low": "#f0f4f7",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#4a4bd7",
+            "surface-container-lowest": "#ffffff",
+            "primary-dim": "#4a5268",
+            "surface-container": "#e8eff3",
+            "primary": "#565e74",
+            "on-surface": "#2a3439",
+            "on-primary": "#f7f7ff",
+            "on-surface-variant": "#566166",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "surface-container-highest": "#d9e4ea",
+          },
+          fontFamily: { headline: ["Fraunces"], body: ["Inter"], label: ["Inter"] },
+          borderRadius: { "2xl": "1.5rem", "3xl": "1.75rem" }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+    .report-hero {
+      background: linear-gradient(135deg, #0B1220 0%, #1e2a45 100%);
+      color: #fff;
+      border-radius: 1.5rem;
+      padding: 40px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .report-hero::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(91,91,214,.18);
+      pointer-events: none;
+    }
+    .score-huge {
+      font-family: 'Fraunces', serif;
+      font-size: 80px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+    .risk-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .risk-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .risk-pill.low { background: rgba(63,142,104,.18); color: #7dceab; }
+    .risk-pill.medium { background: rgba(183,123,26,.18); color: #f0bc62; }
+    .risk-pill.high { background: rgba(179,38,30,.22); color: #ef9290; }
+    .premium-badge {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: inline-block;
+    }
+    .meta-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .meta-val { font-size: 14px; font-weight: 600; color: #fff; }
+    .trace-block {
+      background: #0B1220;
+      color: #CBD5E1;
+      border-radius: 1rem;
+      padding: 20px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      overflow: auto;
+      max-height: 420px;
+      white-space: pre-wrap;
+    }
+    .factor-tag {
+      display: inline-flex; padding: 3px 10px;
+      background: #f0f4f7; border: 1px solid rgba(113,124,130,.18);
+      border-radius: 8px; font-size: 12px; color: #566166;
+    }
+    .vehicle-img-thumb {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 1rem;
+      border: 1px solid rgba(113,124,130,.18);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .report-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+  <!-- ── FROSTED GLASS NAV ── -->
+  <nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl border-b border-outline-variant/10 no-print">
+    <div class="flex justify-between items-center px-6 md:px-8 h-16 w-full max-w-6xl mx-auto">
+      <div class="text-xl font-bold tracking-tighter text-on-surface">Insure<span class="text-tertiary">AI</span></div>
+      <div class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+        <a href="/dashboard.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Dashboard</a>
+        <a href="/index.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Assessments</a>
+        <a href="/analytics.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Analytics</a>
+        <a href="/agents.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Agents</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/assessments.html" class="px-4 py-2 rounded-xl bg-surface-container-lowest ring-1 ring-outline-variant/20 text-sm font-semibold hover:bg-surface-container-low transition-all inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Back
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-20 px-6 max-w-5xl mx-auto">
+    <!-- Action bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 no-print">
+      <a class="px-4 py-2.5 rounded-xl bg-surface-container-lowest ring-1 ring-outline-variant/20 text-sm font-semibold hover:bg-surface-container-low transition-all inline-flex items-center gap-2"
+         href="/assessments.html">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Back to assessment
+      </a>
+      <div class="flex gap-3">
+        <button class="px-4 py-2.5 rounded-xl bg-surface-container-lowest ring-1 ring-outline-variant/20 text-sm font-semibold hover:bg-surface-container-low transition-all inline-flex items-center gap-2"
+          onclick="window.print()">
+          <span class="material-symbols-outlined text-[18px]">print</span>
+          Print / PDF
+        </button>
+        <button class="px-4 py-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold shadow-lg shadow-primary/15 hover:brightness-110 transition-all inline-flex items-center gap-2"
+          id="download-btn">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          Download JSON
+        </button>
+      </div>
+    </div>
+
+    <div id="no-data-state" class="hidden bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-10 text-center">
+      <div class="text-xl font-bold text-on-surface">No assessment found</div>
+      <p class="text-sm text-on-surface-variant mt-2">Run an assessment first to generate a report.</p>
+      <a class="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold rounded-xl shadow-lg hover:brightness-110 transition-all"
+         href="/assessments.html">
+        <span class="material-symbols-outlined text-[18px]">bolt</span>
+        Start assessment
+      </a>
+    </div>
+
+    <div id="report-content" class="space-y-7">
+      <!-- HERO -->
+      <div class="report-hero">
+        <div class="flex flex-wrap justify-between items-start gap-6">
+          <div class="flex-1 min-w-[260px] relative z-10">
+            <div class="text-[11px] tracking-[.15em] uppercase text-white/60 mb-2">Assessment Report</div>
+            <h1 id="report-title" class="font-headline text-[2.25rem] md:text-[2.75rem] leading-[1.1] tracking-tight">Risk Assessment</h1>
+            <div class="mt-4 flex gap-3 flex-wrap items-center">
+              <span class="risk-pill" id="risk-pill">—</span>
+              <div class="flex flex-col gap-1">
+                <span class="meta-label">Case ID</span>
+                <span class="meta-val" id="hero-caseid">—</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="meta-label">Date</span>
+                <span class="meta-val" id="hero-date">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-right relative z-10">
+            <div class="text-[11px] tracking-[.12em] uppercase text-white/60 mb-1">Final Risk Score</div>
+            <div class="score-huge" id="hero-score">—</div>
+            <div class="text-white/70 text-sm mt-1">out of 9.00</div>
+          </div>
+        </div>
+        <hr class="border-0 border-t border-white/15 my-6 relative z-10" />
+        <div class="flex flex-wrap gap-6 items-end relative z-10">
+          <div class="premium-badge">
+            <div class="meta-label">Premium adjustment</div>
+            <div class="meta-val" id="hero-premium" style="font-size:20px; margin-top:4px;">—</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="meta-label">Model confidence</span>
+            <span class="meta-val" id="hero-conf">—</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="meta-label">Asset type</span>
+            <span class="meta-val" id="hero-type">—</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="meta-label">Total runtime</span>
+            <span class="meta-val" id="hero-runtime">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VEHICLE IMAGE -->
+      <section id="vehicle-img-section" class="hidden">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Vehicle Photo</div>
+        <img id="vehicle-img-thumb" class="vehicle-img-thumb" alt="Vehicle" />
+      </section>
+
+      <!-- SUMMARY -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Assessment Summary</div>
+        <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-7">
+          <div id="report-explanation" class="text-[15px] leading-relaxed text-on-surface"></div>
+          <div id="conflict-note" class="hidden mt-5 rounded-2xl border border-[#f59e0b]/25 bg-[rgba(245,158,11,.08)] px-5 py-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[#f59e0b] text-[20px] mt-0.5">warning</span>
+              <div>
+                <div class="text-sm font-bold text-[#b45309]">Signal conflict detected</div>
+                <div class="text-sm text-[#b45309]/90 mt-1" id="conflict-note-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Signal Analysis</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-7">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-outline mb-4">Score breakdown</div>
+            <div class="relative h-[240px]"><canvas id="radarChart"></canvas></div>
+          </div>
+          <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-7">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-outline mb-4">Risk by signal</div>
+            <div class="relative h-[240px]"><canvas id="barChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCORE BARS -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Agent Signal Scores</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="score-bars"></div>
+      </section>
+
+      <!-- AGENT DETAILS -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Specialist Agent Findings</div>
+        <div class="space-y-4" id="agent-cards"></div>
+      </section>
+
+      <!-- INTAKE -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Intake Data Summary</div>
+        <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="intake-grid"></div>
+        </div>
+      </section>
+
+      <!-- TRACE -->
+      <section>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-tertiary mb-3">Full Technical Trace</div>
+        <div class="trace-block" id="trace-block"></div>
+      </section>
+
+      <section>
+        <div class="bg-surface-container-low rounded-3xl ring-1 ring-outline-variant/10 px-7 py-6 text-sm text-on-surface-variant leading-relaxed">
+          This report was generated by InsureAI — a parallel multi-agent risk assessment system.
+          It is intended for intake pre-screening and does not constitute a binding underwriting decision.
+          <br /><strong id="report-footer-id" class="text-on-surface">Case ID: —</strong> · Generated: <span id="report-footer-date"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const raw = localStorage.getItem('insurai:last-result');
+    const result = raw ? JSON.parse(raw) : null;
+
+    if (!result) {
+      document.getElementById('no-data-state').classList.remove('hidden');
+      document.getElementById('report-content').classList.add('hidden');
+    } else {
+      renderReport(result);
+    }
+
+    function scoreFromSignal(sig) {
+      const s = String(sig || 'Medium').toLowerCase();
+      if (s === 'low') return 3;
+      if (s === 'high') return 9;
+      return 6;
+    }
+    function riskClass(level) {
+      const s = String(level || 'Medium').toLowerCase();
+      if (s === 'low') return 'low';
+      if (s === 'high') return 'high';
+      return 'medium';
+    }
+
+    function renderReport(r) {
+      const riskLevel = r['Risk Level'] || 'Medium';
+      const cls = riskClass(riskLevel);
+      const score = Number(r['Final Risk Score'] ?? 0);
+      const confPct = Math.round(((r['Confidence Score'] || 0) * 100));
+      const premium = r['Premium Adjustment'] || '—';
+      const assetType = r['Asset Type'] || '—';
+      const caseId = r['Case ID'] || '—';
+      const title = r['Case Title'] || (assetType + ' Assessment — ' + caseId);
+      const processing = r['Processing'] || {};
+      const runtime = processing.total_time_ms ? (processing.total_time_ms + ' ms') : '—';
+      const dateStr = r.at ? new Date(r.at).toLocaleString() : new Date().toLocaleString();
+      const details = r['Agent Details'] || {};
+      const signals = r['Risk Signals'] || {};
+      const agentTimes = processing.agent_times_ms || {};
+      const explanation = r['Explanation'] || 'No explanation available.';
+      const input = r['Input'] || {};
+
+      document.getElementById('report-title').textContent = title;
+      document.getElementById('hero-caseid').textContent = caseId;
+      document.getElementById('hero-date').textContent = dateStr;
+      document.getElementById('hero-score').textContent = Number.isFinite(score) ? score.toFixed(2) : '—';
+      document.getElementById('hero-premium').textContent = premium;
+      document.getElementById('hero-conf').textContent = confPct + '%';
+      document.getElementById('hero-type').textContent = assetType;
+      document.getElementById('hero-runtime').textContent = runtime;
+      document.getElementById('report-explanation').textContent = explanation;
+      document.getElementById('report-footer-id').textContent = 'Case ID: ' + caseId;
+      document.getElementById('report-footer-date').textContent = dateStr;
+
+      const pill = document.getElementById('risk-pill');
+      pill.className = 'risk-pill ' + cls;
+      pill.textContent = riskLevel + ' Risk';
+
+      if (r['Conflict Detected']) {
+        document.getElementById('conflict-note').classList.remove('hidden');
+        document.getElementById('conflict-note-text').textContent = r['Conflict Message'] || 'Agents returned conflicting risk signals. Review individual findings.';
+      }
+
+      // Vehicle image (if any) - stored in input.vehicle_image as dataURL in this project
+      if (input && input.vehicle_image) {
+        const img = document.getElementById('vehicle-img-thumb');
+        img.src = input.vehicle_image;
+        document.getElementById('vehicle-img-section').classList.remove('hidden');
+      }
+
+      // Charts
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.color = '#717c82';
+
+      const agentOrder = [
+        { key: 'description', label: 'Description' },
+        { key: 'location',    label: 'Location' },
+        { key: 'historical',  label: 'Historical' },
+        { key: 'safety',      label: 'Safety' },
+      ];
+
+      const signalScores = agentOrder.map(a => scoreFromSignal(signals[a.label + ' Risk'] || 'Medium'));
+      const colorMap = {
+        low: 'rgba(34,197,94,1)',
+        medium: 'rgba(245,158,11,1)',
+        high: 'rgba(158,63,78,1)',
+      };
+      const signalColors = agentOrder.map(a => colorMap[riskClass(signals[a.label + ' Risk'] || 'Medium')] || colorMap.medium);
+
+      new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+          labels: agentOrder.map(a => a.label),
+          datasets: [{
+            label: 'Signal score / 9',
+            data: signalScores,
+            backgroundColor: 'rgba(74,75,215,0.12)',
+            borderColor: '#4a4bd7',
+            borderWidth: 2,
+            pointBackgroundColor: '#4a4bd7',
+            pointRadius: 4,
+          }],
+        },
+        options: {
+          scales: { r: { min: 0, max: 9, ticks: { stepSize: 3 }, grid: { color: '#e8eff3' }, angleLines: { color: '#e8eff3' } } },
+          plugins: { legend: { display: false } },
+          maintainAspectRatio: false,
+        },
+      });
+
+      new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+          labels: agentOrder.map(a => a.label),
+          datasets: [{ data: signalScores, backgroundColor: signalColors, borderRadius: 10, maxBarThickness: 56 }],
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, max: 9, ticks: { stepSize: 3 }, grid: { color: '#e8eff3' } },
+            x: { grid: { display: false } },
+          },
+          maintainAspectRatio: false,
+        },
+      });
+
+      // Score cards
+      const barsHtml = agentOrder.map(a => {
+        const sig = signals[a.label + ' Risk'] || 'Medium';
+        const c = riskClass(sig);
+        const sc = scoreFromSignal(sig);
+        const pct = Math.round((sc / 9) * 100);
+        const time = agentTimes[a.key] ? (agentTimes[a.key] + ' ms') : '—';
+        return `
+          <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-6">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="text-sm font-bold text-on-surface">${a.label} Agent</div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full" style="background:${c === 'high' ? 'rgba(158,63,78,.12)' : c === 'low' ? 'rgba(34,197,94,.12)' : 'rgba(245,158,11,.12)'};color:${c === 'high' ? '#9e3f4e' : c === 'low' ? '#15803d' : '#b45309'}">${sig}</span>
+                <span class="text-lg font-extrabold">${sc}</span>
+              </div>
+            </div>
+            <div class="h-1.5 bg-surface-container rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%;background:${colorMap[c] || colorMap.medium}"></div>
+            </div>
+            <div class="text-xs text-on-surface-variant mt-2">Runtime: ${time}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('score-bars').innerHTML = barsHtml;
+
+      // Agent cards
+      const meta = {
+        description: { label: 'Description Agent' },
+        location: { label: 'Location Agent' },
+        historical: { label: 'Historical Agent' },
+        safety: { label: 'Safety Agent' },
+      };
+      const agentCardsHtml = agentOrder.map(a => {
+        const ag = details[a.key] || {};
+        const sig = ag.risk || 'Medium';
+        const c = riskClass(sig);
+        const sc = Number.isFinite(ag.score) ? ag.score : scoreFromSignal(sig);
+        const reasoning = ag.reasoning || 'Analysis not available.';
+        const factors = Array.isArray(ag.factors) ? ag.factors : [];
+        const factorHtml = factors.slice(0, 6).map(f => `<span class="factor-tag">${String(f)}</span>`).join('');
+        return `
+          <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 overflow-hidden">
+            <div class="px-6 py-5 border-b border-outline-variant/10 bg-surface-container-low flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold"
+                  style="background:${c === 'high' ? 'rgba(158,63,78,.12)' : c === 'low' ? 'rgba(34,197,94,.12)' : 'rgba(245,158,11,.12)'};color:${c === 'high' ? '#9e3f4e' : c === 'low' ? '#15803d' : '#b45309'}">${sc}</div>
+                <div>
+                  <div class="text-sm font-extrabold text-on-surface">${meta[a.key].label}</div>
+                  <div class="text-xs text-on-surface-variant">Signal: ${a.label} Risk</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 text-[11px] font-bold rounded-full" style="background:${c === 'high' ? 'rgba(158,63,78,.12)' : c === 'low' ? 'rgba(34,197,94,.12)' : 'rgba(245,158,11,.12)'};color:${c === 'high' ? '#9e3f4e' : c === 'low' ? '#15803d' : '#b45309'}">${sig}</span>
+            </div>
+            <div class="px-6 py-5 text-sm text-on-surface leading-relaxed">
+              <div class="text-on-surface-variant mb-3">${reasoning}</div>
+              <div class="flex flex-wrap gap-2">${factorHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('agent-cards').innerHTML = agentCardsHtml;
+
+      // Intake summary (from Input snapshot)
+      const intakeFields = [
+        ['Case Title', r['Case Title']],
+        ['Asset Type', input.asset_type],
+        ['Case ID', input.case_id],
+        ['Location', input.location],
+        ['Postal Code', input.pincode],
+        ['Past Claims', input.past_claims],
+        ['Email', input.email],
+      ].filter(row => row[1] !== undefined && row[1] !== null && String(row[1]).trim() !== '');
+
+      const intakeHtml = intakeFields.map(([k, v]) => `
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-outline mb-1">${k}</div>
+          <div class="text-sm bg-surface-container-low rounded-2xl ring-1 ring-outline-variant/10 px-4 py-3">${String(v)}</div>
+        </div>
+      `).join('');
+
+      const extraBlocks = [];
+      if (input.description) {
+        extraBlocks.push(`
+          <div class="md:col-span-2">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-outline mb-1">Description</div>
+            <div class="text-sm bg-surface-container-low rounded-2xl ring-1 ring-outline-variant/10 px-4 py-3 leading-relaxed">${String(input.description)}</div>
+          </div>
+        `);
+      }
+      if (input.safety_features) {
+        extraBlocks.push(`
+          <div class="md:col-span-2">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-outline mb-1">Safety measures</div>
+            <div class="text-sm bg-surface-container-low rounded-2xl ring-1 ring-outline-variant/10 px-4 py-3 leading-relaxed">${String(input.safety_features)}</div>
+          </div>
+        `);
+      }
+      document.getElementById('intake-grid').innerHTML = intakeHtml + extraBlocks.join('');
+
+      // Technical trace
+      document.getElementById('trace-block').textContent = JSON.stringify(r, null, 2);
+
+      // Download
+      document.getElementById('download-btn').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'insureai-report-' + String(caseId).replace(/[^\w.-]+/g, '_') + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+  </script>
+</body>
+</html>
+

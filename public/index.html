@@ -1,738 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi-Signal Risk Assessment</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0f1117;--surface:#1a1a2e;--surface2:#252540;--border:#2a2a3a;--text:#e0e0e0;--dim:#9ca3af;--accent:#6366f1;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--blue:#3b82f6}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh}
-.app{max-width:1440px;margin:0 auto;padding:20px}
-
-/* Header */
-.header{text-align:center;padding:28px 0 24px;border-bottom:1px solid var(--border);margin-bottom:24px}
-.header h1{font-size:26px;font-weight:700;letter-spacing:-0.5px}
-.header h1 span{color:var(--accent)}
-.header p{color:var(--dim);font-size:14px;margin-top:6px}
-
-/* Layout */
-.layout{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
-@media(max-width:960px){.layout{grid-template-columns:1fr}}
-
-/* Form Panel */
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
-.panel h2{font-size:16px;font-weight:600;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
-label{display:block;font-size:13px;color:var(--dim);margin-bottom:4px;margin-top:14px}
-label:first-of-type{margin-top:0}
-input,select,textarea{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;outline:none;transition:border .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:64px}
-select{cursor:pointer}
-
-.gps-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;margin-top:8px;transition:all .2s}
-.gps-btn:hover{background:var(--accent);color:#fff}
-.gps-status{font-size:12px;color:var(--dim);margin-top:4px}
-
-.coord-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-/* Image Section */
-.image-section{margin-top:16px;padding:16px;background:var(--surface2);border:1px solid var(--border);border-radius:8px}
-.image-section h3{font-size:14px;font-weight:600;margin-bottom:4px}
-.image-section .sub{font-size:12px;color:var(--dim);margin-bottom:12px;line-height:1.5}
-.image-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.image-btns label{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;color:var(--text);transition:all .2s}
-.image-btns label:hover{border-color:var(--accent);color:var(--accent)}
-.image-btns input{display:none}
-.image-preview{position:relative;display:none;margin-top:8px}
-.image-preview img{width:100%;max-height:200px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
-.image-preview .info{font-size:12px;color:var(--dim);margin-top:6px}
-.image-preview .remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
-.image-note{font-size:11px;color:var(--blue);margin-top:8px}
-
-/* Preset Buttons */
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.preset-btn{padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:12px;color:var(--text);text-align:left;transition:all .2s}
-.preset-btn:hover{border-color:var(--accent)}
-.preset-btn strong{display:block;font-size:13px;margin-bottom:2px}
-.preset-btn span{color:var(--dim)}
-
-/* Submit */
-.submit-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:18px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
-.submit-btn:hover{filter:brightness(1.1)}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed}
-
-/* Right Panel */
-.results-panel{display:flex;flex-direction:column;gap:20px}
-
-/* Status Bar */
-.status-bar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:10px}
-.status-dot{width:10px;height:10px;border-radius:50%;background:var(--dim);flex-shrink:0}
-.status-dot.running{background:var(--amber);animation:pulse 1s infinite}
-.status-dot.done{background:var(--green)}
-.status-dot.error{background:var(--red)}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.status-text{font-size:14px;color:var(--text)}
-
-/* Agent Grid */
-.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.agent-grid{grid-template-columns:1fr}}
-
-.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;min-height:180px;position:relative;overflow:hidden}
-.agent-card .agent-num{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
-.agent-card .agent-name{font-size:15px;font-weight:600;margin:4px 0 12px}
-
-/* Shimmer */
-.shimmer{position:relative;overflow:hidden}
-.shimmer::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(99,102,241,.06),transparent);animation:shimmer 1.5s infinite}
-@keyframes shimmer{100%{left:100%}}
-.shimmer-line{height:14px;background:var(--surface2);border-radius:6px;margin-bottom:10px}
-.shimmer-line:nth-child(2){width:70%}
-.shimmer-line:nth-child(3){width:85%}
-.shimmer-line:nth-child(4){width:60%}
-
-.agent-card .score-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;font-size:14px;font-weight:700;margin-bottom:10px}
-.agent-card .reasoning{font-size:13px;color:var(--dim);line-height:1.5;margin-bottom:10px}
-.agent-card .factors{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.agent-card .factor-tag{font-size:11px;padding:3px 8px;background:var(--surface2);border-radius:12px;color:var(--dim)}
-.agent-card .agent-time{font-size:11px;color:var(--dim);position:absolute;bottom:10px;right:14px}
-.agent-card .image-badge{font-size:11px;padding:3px 8px;background:#1e3a5f;color:#93c5fd;border-radius:12px;display:inline-block;margin-bottom:8px}
-
-.risk-low{background:rgba(34,197,94,.12);color:var(--green)}
-.risk-medium{background:rgba(245,158,11,.12);color:var(--amber)}
-.risk-high{background:rgba(239,68,68,.12);color:var(--red)}
-
-/* Aggregated Result */
-.agg-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
-.agg-section h2{font-size:16px;font-weight:600;margin-bottom:16px}
-.metric-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-@media(max-width:700px){.metric-cards{grid-template-columns:1fr 1fr}}
-.metric-card{background:var(--surface2);border-radius:10px;padding:16px;text-align:center}
-.metric-card .label{font-size:12px;color:var(--dim);margin-bottom:4px}
-.metric-card .value{font-size:24px;font-weight:700}
-
-/* Score Bars */
-.score-bars{margin-bottom:20px}
-.score-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.score-bar-label{width:120px;font-size:13px;color:var(--dim);flex-shrink:0}
-.score-bar-track{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:4px;transition:width .8s ease}
-.score-bar-val{width:36px;font-size:13px;font-weight:600;text-align:right;flex-shrink:0}
-
-/* Formula */
-.formula-box{background:var(--surface2);border-radius:8px;padding:14px 18px;margin-bottom:16px;font-family:'SF Mono',SFMono-Regular,Consolas,monospace;font-size:15px;text-align:center;color:var(--text)}
-
-/* Banners */
-.banner{border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:13px;line-height:1.5}
-.banner-amber{background:rgba(245,158,11,.1);border:1px solid var(--amber);color:#fde68a}
-.banner-red{background:rgba(239,68,68,.1);border:1px solid var(--red);color:#fca5a5}
-.banner-green{background:rgba(34,197,94,.1);border:1px solid var(--green);color:#bbf7d0}
-.banner strong{display:block;margin-bottom:2px}
-
-/* Explanation */
-.explanation{font-size:14px;color:var(--dim);line-height:1.7;margin-bottom:16px;padding:14px;background:var(--surface2);border-radius:8px}
-
-/* Chart */
-.chart-container{max-width:360px;margin:0 auto 20px}
-
-/* Email Confirm */
-.email-confirm{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--green);margin-bottom:14px}
-
-/* JSON Toggle */
-.json-toggle{background:transparent;border:1px solid var(--border);color:var(--dim);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;margin-bottom:10px;transition:all .2s}
-.json-toggle:hover{border-color:var(--accent);color:var(--accent)}
-.json-output{background:var(--surface2);border-radius:8px;padding:16px;font-family:monospace;font-size:12px;max-height:500px;overflow:auto;white-space:pre-wrap;display:none;color:var(--dim)}
-
-/* Batch Mode */
-.batch-section{margin-top:24px}
-.batch-section h2{font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.batch-case{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:10px;position:relative}
-.batch-case label{margin-top:8px}
-.batch-case label:first-of-type{margin-top:0}
-.batch-case .remove-case{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--red);cursor:pointer;font-size:18px}
-.add-case-btn{background:transparent;border:1px dashed var(--border);color:var(--dim);padding:10px;border-radius:8px;cursor:pointer;width:100%;font-size:13px;margin-bottom:12px;transition:all .2s}
-.add-case-btn:hover{border-color:var(--accent);color:var(--accent)}
-.batch-run-btn{width:100%;padding:12px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
-.batch-run-btn:hover{filter:brightness(1.1)}
-.batch-run-btn:disabled{opacity:.5;cursor:not-allowed}
-
-/* Batch Results Table */
-.batch-results{margin-top:16px;overflow-x:auto}
-.batch-results table{width:100%;border-collapse:collapse;font-size:13px}
-.batch-results th{padding:10px 12px;background:var(--surface2);color:var(--dim);text-align:left;font-weight:600;border-bottom:1px solid var(--border)}
-.batch-results td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text)}
-.batch-results .risk-badge{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
-
-/* Hide */
-.hidden{display:none!important}
-
-/* Scrollbar */
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:var(--surface)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-</style>
-</head>
-<body>
-<div class="app">
-  <div class="header">
-    <h1>Multi-Signal <span>Risk Assessment</span></h1>
-    <p>Parallel AI Insurance Underwriting System</p>
-  </div>
-
-  <div class="layout">
-    <!-- LEFT PANEL: Form -->
-    <div>
-      <div class="panel">
-        <h2>Case Details</h2>
-
-        <label for="case_id">Case ID</label>
-        <input type="text" id="case_id" placeholder="e.g. P1">
-
-        <label for="asset_type">Asset Type</label>
-        <select id="asset_type">
-          <option value="Property">Property</option>
-          <option value="Vehicle">Vehicle</option>
-          <option value="User">User</option>
-        </select>
-
-        <label for="description">Description</label>
-        <textarea id="description" rows="3" placeholder="Describe the asset or activity..."></textarea>
-
-        <label for="location">Location</label>
-        <input type="text" id="location" placeholder="Area or address">
-        <input type="hidden" id="latitude">
-        <input type="hidden" id="longitude">
-        <button class="gps-btn" onclick="useGPS()">&#x1f4cd; Detect My Location</button>
-        <div class="gps-status" id="gps-status"></div>
-
-        <label for="pincode">Pincode</label>
-        <input type="text" id="pincode" placeholder="560075">
-
-        <label for="past_claims">Past Claims</label>
-        <input type="number" id="past_claims" min="0" max="10" value="0">
-
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="user@example.com">
-
-        <label for="safety_features">Safety Features</label>
-        <textarea id="safety_features" rows="2" placeholder="List safety measures..."></textarea>
-
-        <!-- Vehicle Image Section -->
-        <div class="image-section hidden" id="image-section">
-          <h3>Vehicle Condition Photo</h3>
-          <p class="sub">Upload or capture a photo of the vehicle to assess its current condition and any visible damage. This helps the AI accurately evaluate physical risk.</p>
-          <div class="image-btns">
-            <label for="vehicle-image-upload">&#x1f4c1; Upload Photo<input type="file" accept="image/*" id="vehicle-image-upload" onchange="handleImage(event)"></label>
-            <label for="vehicle-image-capture">&#x1f4f7; Take Photo<input type="file" accept="image/*" capture="environment" id="vehicle-image-capture" onchange="handleImage(event)"></label>
-          </div>
-          <div class="image-preview" id="image-preview">
-            <img id="preview-img" src="" alt="Vehicle preview">
-            <button class="remove" onclick="removeImage()">&#x2715;</button>
-            <div class="info" id="image-info"></div>
-          </div>
-          <div class="image-note">The Description Risk Agent will analyze this image for damage, wear, and condition</div>
-        </div>
-
-        <!-- Presets -->
-        <div class="presets">
-          <button class="preset-btn" onclick="loadPreset('P1')"><strong>P1 — Property</strong><span>High risk factory</span></button>
-          <button class="preset-btn" onclick="loadPreset('P2')"><strong>P2 — Vehicle</strong><span>Medium risk truck</span></button>
-          <button class="preset-btn" onclick="loadPreset('P3')"><strong>P3 — Property</strong><span>Low risk apartment</span></button>
-          <button class="preset-btn" onclick="loadPreset('P4')"><strong>P4 — User</strong><span>High risk courier</span></button>
-        </div>
-
-        <button class="submit-btn" id="submit-btn" onclick="runAssessment()">&#x25b6; Run Risk Assessment</button>
-      </div>
-
-      <!-- Batch Mode -->
-      <div class="panel batch-section">
-        <h2>Batch Mode</h2>
-        <div id="batch-cases"></div>
-        <button class="add-case-btn" onclick="addBatchCase()">+ Add Another Case</button>
-        <button class="batch-run-btn" id="batch-run-btn" onclick="runBatch()">Run All Cases</button>
-        <div class="batch-results hidden" id="batch-results">
-          <table>
-            <thead><tr><th>Case</th><th>Desc</th><th>Loc</th><th>Hist</th><th>Safe</th><th>Score</th><th>Level</th><th>Premium</th></tr></thead>
-            <tbody id="batch-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT PANEL: Results -->
-    <div class="results-panel" id="results-panel">
-      <div class="status-bar">
-        <div class="status-dot" id="status-dot"></div>
-        <div class="status-text" id="status-text">Ready — submit a case to begin</div>
-      </div>
-
-      <div class="agent-grid" id="agent-grid">
-        <div class="agent-card" id="card-desc">
-          <div class="agent-num">Agent 1</div>
-          <div class="agent-name">Description Risk</div>
-          <div class="agent-placeholder" style="color:var(--dim);font-size:13px">Waiting...</div>
-        </div>
-        <div class="agent-card" id="card-loc">
-          <div class="agent-num">Agent 2</div>
-          <div class="agent-name">Location Risk</div>
-          <div class="agent-placeholder" style="color:var(--dim);font-size:13px">Waiting...</div>
-        </div>
-        <div class="agent-card" id="card-hist">
-          <div class="agent-num">Agent 3</div>
-          <div class="agent-name">Historical Risk</div>
-          <div class="agent-placeholder" style="color:var(--dim);font-size:13px">Waiting...</div>
-        </div>
-        <div class="agent-card" id="card-safe">
-          <div class="agent-num">Agent 4</div>
-          <div class="agent-name">Safety Risk</div>
-          <div class="agent-placeholder" style="color:var(--dim);font-size:13px">Waiting...</div>
-        </div>
-      </div>
-
-      <!-- Aggregated -->
-      <div class="agg-section hidden" id="agg-section">
-        <h2>Aggregated Assessment</h2>
-        <div class="metric-cards" id="metric-cards"></div>
-        <div class="score-bars" id="score-bars"></div>
-        <div class="formula-box" id="formula-box"></div>
-        <div id="banners"></div>
-        <div class="explanation" id="explanation"></div>
-        <div class="chart-container"><canvas id="radar-chart"></canvas></div>
-        <div class="email-confirm hidden" id="email-confirm"></div>
-        <button class="json-toggle" onclick="toggleJSON()">Show JSON Output</button>
-        <pre class="json-output" id="json-output"></pre>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-// ── Presets ──
-const PRESETS = {
-  P1: { case_id:"P1", asset_type:"Property", description:"Manufacturing unit with heavy machinery and chemical storage tanks", location:"Flood-prone area near river delta", pincode:"560075", past_claims:3, safety_features:"No sprinkler system, no fire alarms, no emergency exits" },
-  P2: { case_id:"P2", asset_type:"Vehicle", description:"10-year-old commercial delivery truck, high mileage, used daily for logistics", location:"Urban highway corridor", pincode:"560034", past_claims:1, safety_features:"GPS tracking, forward collision alerts, dashcam" },
-  P3: { case_id:"P3", asset_type:"Property", description:"Residential apartment complex, 120 units, family housing", location:"Safe suburban residential area", pincode:"560064", past_claims:0, safety_features:"Full sprinkler system, smoke detectors, CCTV, 24hr security guard" },
-  P4: { case_id:"P4", asset_type:"User", description:"Freelance motorbike courier operating 10+ hours daily across city", location:"High-traffic urban accident-prone corridors", pincode:"560037", past_claims:4, safety_features:"Helmet only, no additional protective gear" },
-};
-
-let vehicleImageBase64 = null;
-let radarChartInstance = null;
-
-// ── Asset type change ──
-document.getElementById('asset_type').addEventListener('change', function() {
-  toggleImageSection(this.value);
-});
-
-function toggleImageSection(type) {
-  const sec = document.getElementById('image-section');
-  if (type === 'Vehicle') {
-    sec.classList.remove('hidden');
-  } else {
-    sec.classList.add('hidden');
-    removeImage();
-  }
-}
-
-// ── Image handling ──
-function handleImage(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (file.size > 5 * 1024 * 1024) {
-    alert('Image exceeds 5MB limit. Please choose a smaller file.');
-    e.target.value = '';
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    vehicleImageBase64 = ev.target.result;
-    document.getElementById('preview-img').src = vehicleImageBase64;
-    document.getElementById('image-info').textContent = `${file.name} — ${(file.size/1024).toFixed(1)} KB`;
-    document.getElementById('image-preview').style.display = 'block';
-  };
-  reader.readAsDataURL(file);
-}
-
-function removeImage() {
-  vehicleImageBase64 = null;
-  document.getElementById('image-preview').style.display = 'none';
-  document.getElementById('preview-img').src = '';
-  document.getElementById('image-info').textContent = '';
-  document.getElementById('vehicle-image-upload').value = '';
-  document.getElementById('vehicle-image-capture').value = '';
-}
-
-// ── GPS ──
-function useGPS() {
-  const st = document.getElementById('gps-status');
-  if (!navigator.geolocation) { st.textContent = 'Geolocation not supported'; return; }
-  st.textContent = 'Detecting location...';
-  navigator.geolocation.getCurrentPosition(async pos => {
-    const lat = pos.coords.latitude;
-    const lon = pos.coords.longitude;
-    document.getElementById('latitude').value = lat;
-    document.getElementById('longitude').value = lon;
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-      const d = await r.json();
-      document.getElementById('location').value = d.display_name || '';
-      st.textContent = `Location detected: ${d.display_name || `${lat}, ${lon}`}`;
-    } catch {
-      st.textContent = `Location detected: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
-    }
-  }, err => {
-    st.textContent = 'GPS denied — enter location manually';
-  });
-}
-
-// ── Load preset ──
-function loadPreset(id) {
-  const p = PRESETS[id];
-  document.getElementById('case_id').value = p.case_id;
-  document.getElementById('asset_type').value = p.asset_type;
-  document.getElementById('description').value = p.description;
-  document.getElementById('location').value = p.location;
-  document.getElementById('latitude').value = '';
-  document.getElementById('longitude').value = '';
-  document.getElementById('gps-status').textContent = '';
-  document.getElementById('pincode').value = p.pincode;
-  document.getElementById('past_claims').value = p.past_claims;
-  document.getElementById('safety_features').value = p.safety_features;
-  toggleImageSection(p.asset_type);
-  removeImage();
-}
-
-// ── Collect form data ──
-function collectFormData() {
-  const data = {
-    case_id: document.getElementById('case_id').value.trim(),
-    asset_type: document.getElementById('asset_type').value,
-    description: document.getElementById('description').value.trim(),
-    location: document.getElementById('location').value.trim(),
-    pincode: document.getElementById('pincode').value.trim(),
-    past_claims: parseInt(document.getElementById('past_claims').value) || 0,
-    email: document.getElementById('email').value.trim(),
-    safety_features: document.getElementById('safety_features').value.trim(),
-  };
-  const latStr = document.getElementById('latitude').value;
-  const lonStr = document.getElementById('longitude').value;
-  if (latStr && lonStr) {
-    data.latitude = parseFloat(latStr);
-    data.longitude = parseFloat(lonStr);
-  }
-  if (data.asset_type === 'Vehicle' && vehicleImageBase64) {
-    data.vehicle_image = vehicleImageBase64;
-  }
-  return data;
-}
-
-// ── Validate ──
-function validate(data) {
-  const errs = [];
-  if (!data.case_id) errs.push('Case ID');
-  if (!data.description) errs.push('Description');
-  if (!data.location) errs.push('Location');
-  if (!data.pincode) errs.push('Pincode');
-  if (!data.email) errs.push('Email');
-  if (!data.safety_features) errs.push('Safety Features');
-  return errs;
-}
-
-// ── Set agent card to loading ──
-function setCardLoading(cardId, agentNum, agentName) {
-  const card = document.getElementById(cardId);
-  card.innerHTML = `
-    <div class="agent-num">Agent ${agentNum}</div>
-    <div class="agent-name">${agentName}</div>
-    <div class="shimmer">
-      <div class="shimmer-line"></div>
-      <div class="shimmer-line"></div>
-      <div class="shimmer-line"></div>
-      <div class="shimmer-line"></div>
-    </div>`;
-}
-
-// ── Set agent card with result ──
-function setCardResult(cardId, agentNum, agentName, agentData) {
-  const card = document.getElementById(cardId);
-  const riskClass = agentData.risk === 'High' ? 'risk-high' : agentData.risk === 'Medium' ? 'risk-medium' : 'risk-low';
-  const factors = (agentData.factors || []).map(f => `<span class="factor-tag">${f}</span>`).join('');
-  const imageBadge = agentData.image_analyzed ? '<span class="image-badge">Image analyzed</span>' : '';
-  const timeStr = agentData.time_ms ? `${(agentData.time_ms / 1000).toFixed(1)}s` : '';
-  card.innerHTML = `
-    <div class="agent-num">Agent ${agentNum}</div>
-    <div class="agent-name">${agentName}</div>
-    <div class="score-badge ${riskClass}">${agentData.score}/9 &mdash; ${agentData.risk}</div>
-    ${imageBadge}
-    <div class="reasoning">${agentData.reasoning || ''}</div>
-    <div class="factors">${factors}</div>
-    <div class="agent-time">${timeStr}</div>`;
-}
-
-// ── Risk color helper ──
-function riskColor(level) {
-  return level === 'High' ? 'var(--red)' : level === 'Medium' ? 'var(--amber)' : 'var(--green)';
-}
-
-// ── Render aggregated results ──
-function renderAggregated(result) {
-  const agg = document.getElementById('agg-section');
-  agg.classList.remove('hidden');
-
-  // Metric cards
-  document.getElementById('metric-cards').innerHTML = `
-    <div class="metric-card"><div class="label">Final Score</div><div class="value" style="color:${riskColor(result['Risk Level'])}">${result['Final Risk Score']}</div></div>
-    <div class="metric-card"><div class="label">Risk Level</div><div class="value" style="color:${riskColor(result['Risk Level'])}">${result['Risk Level']}</div></div>
-    <div class="metric-card"><div class="label">Premium</div><div class="value">${result['Premium Adjustment']}</div></div>
-    <div class="metric-card"><div class="label">Confidence</div><div class="value">${result['Confidence Score']}</div></div>`;
-
-  // Score bars
-  const agents = [
-    { label: 'Description', score: result['Individual Scores']['Description Risk'] },
-    { label: 'Location', score: result['Individual Scores']['Location Risk'] },
-    { label: 'Historical', score: result['Individual Scores']['Historical Risk'] },
-    { label: 'Safety', score: result['Individual Scores']['Safety Risk'] },
-  ];
-  document.getElementById('score-bars').innerHTML = agents.map(a => {
-    const pct = (a.score / 9 * 100).toFixed(0);
-    const c = a.score >= 9 ? 'var(--red)' : a.score >= 6 ? 'var(--amber)' : 'var(--green)';
-    return `<div class="score-bar-row">
-      <div class="score-bar-label">${a.label}</div>
-      <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%;background:${c}"></div></div>
-      <div class="score-bar-val" style="color:${c}">${a.score}/9</div>
-    </div>`;
-  }).join('');
-
-  // Formula
-  document.getElementById('formula-box').textContent = `${result['Aggregation Formula']} = ${result['Final Risk Score']} → ${result['Risk Level']} Risk`;
-
-  // Banners
-  let bannerHTML = '';
-  if (result['Conflict Detected']) {
-    bannerHTML += `<div class="banner banner-amber"><strong>Conflict Detected</strong>${result['Conflict Message']}</div>`;
-  }
-  if (result['Edge Case'] === 'ALL_HIGH') {
-    bannerHTML += `<div class="banner banner-red"><strong>All signals indicate HIGH risk.</strong>Manual review strongly recommended.</div>`;
-  } else if (result['Edge Case'] === 'ALL_LOW') {
-    bannerHTML += `<div class="banner banner-green"><strong>All signals indicate LOW risk.</strong>This case qualifies for preferred pricing.</div>`;
-  } else if (result['Edge Case'] === 'MISSING_DATA') {
-    bannerHTML += `<div class="banner banner-amber"><strong>Warning:</strong> One or more agents failed. Results may be incomplete.</div>`;
-  }
-  document.getElementById('banners').innerHTML = bannerHTML;
-
-  // Confidence note
-  document.getElementById('explanation').innerHTML = `
-    <div style="margin-bottom:10px;font-size:12px;color:var(--dim)">Confidence: ${result['Confidence Label']} (${result['Confidence Score']}) — ${result['Confidence Note']}</div>
-    <div style="margin-bottom:10px;font-size:12px;color:var(--dim)">Premium Justification: ${result['Premium Justification']}</div>
-    <div>${result['Explanation']}</div>`;
-
-  // Email
-  const emailEl = document.getElementById('email-confirm');
-  if (result['Email Sent']) {
-    emailEl.classList.remove('hidden');
-    emailEl.innerHTML = `&#x2713; Report sent to ${result['Email Address']}`;
-  } else {
-    emailEl.classList.add('hidden');
-  }
-
-  // Radar chart
-  renderRadar(agents);
-
-  // JSON
-  document.getElementById('json-output').textContent = JSON.stringify(result, null, 2);
-}
-
-function renderRadar(agents) {
-  const ctx = document.getElementById('radar-chart').getContext('2d');
-  if (radarChartInstance) radarChartInstance.destroy();
-  radarChartInstance = new Chart(ctx, {
-    type: 'radar',
-    data: {
-      labels: agents.map(a => a.label),
-      datasets: [{
-        label: 'Risk Score',
-        data: agents.map(a => a.score),
-        backgroundColor: 'rgba(99,102,241,.2)',
-        borderColor: '#6366f1',
-        borderWidth: 2,
-        pointBackgroundColor: '#6366f1',
-      }]
-    },
-    options: {
-      scales: {
-        r: {
-          beginAtZero: true,
-          max: 9,
-          ticks: { stepSize: 3, color: '#9ca3af', backdropColor: 'transparent' },
-          grid: { color: '#2a2a3a' },
-          angleLines: { color: '#2a2a3a' },
-          pointLabels: { color: '#e0e0e0', font: { size: 13 } },
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsureAI — Parallel Risk Intelligence</title>
+  <meta name="description" content="A parallel multi-agent underwriting copilot. Get fast AI-assisted risk assessments for property, vehicle, or life & health cases." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#a9b4b9",
+            "outline": "#717c82",
+            "surface-container-low": "#f0f4f7",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#4a4bd7",
+            "surface-container-lowest": "#ffffff",
+            "primary-dim": "#4a5268",
+            "surface-container": "#e8eff3",
+            "primary": "#565e74",
+            "on-surface": "#2a3439",
+            "on-primary": "#f7f7ff",
+            "on-surface-variant": "#566166",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "surface-container-highest": "#d9e4ea",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.75rem",
+            xl: "1rem",
+            "2xl": "1.5rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Fraunces"],
+            body: ["Inter"],
+            label: ["Inter"]
+          }
         }
-      },
-      plugins: { legend: { display: false } },
+      }
     }
-  });
-}
-
-function toggleJSON() {
-  const el = document.getElementById('json-output');
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-}
-
-// ── Run assessment ──
-async function runAssessment() {
-  const data = collectFormData();
-  const errs = validate(data);
-  if (errs.length) { alert('Missing fields: ' + errs.join(', ')); return; }
-
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.textContent = 'Processing...';
-
-  // Status
-  document.getElementById('status-dot').className = 'status-dot running';
-  document.getElementById('status-text').textContent = 'Running 4 parallel agents...';
-
-  // Set cards loading
-  setCardLoading('card-desc', 1, 'Description Risk');
-  setCardLoading('card-loc', 2, 'Location Risk');
-  setCardLoading('card-hist', 3, 'Historical Risk');
-  setCardLoading('card-safe', 4, 'Safety Risk');
-
-  document.getElementById('agg-section').classList.add('hidden');
-
-  try {
-    const res = await fetch('/api/assess', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.details || err.error || 'Request failed');
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation: fadeUp .45s ease both; }
+    .grain {
+      background-image:
+        radial-gradient(700px 320px at 15% 10%, rgba(74,75,215,.14), transparent 60%),
+        radial-gradient(520px 260px at 85% 0%, rgba(34,197,94,.12), transparent 60%),
+        radial-gradient(600px 340px at 80% 90%, rgba(245,158,11,.10), transparent 60%),
+        radial-gradient(520px 320px at 0% 85%, rgba(158,63,78,.10), transparent 60%),
+        linear-gradient(180deg, rgba(247,249,251,.92), rgba(247,249,251,1));
     }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
 
-    const result = await res.json();
+  <!-- ── FROSTED GLASS NAV ── -->
+  <nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl border-b border-outline-variant/10">
+    <div class="flex justify-between items-center px-6 md:px-8 h-16 w-full max-w-7xl mx-auto">
+      <div class="text-xl font-bold tracking-tighter text-on-surface">Insure<span class="text-tertiary">AI</span></div>
+      <div class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+        <a href="/dashboard.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Dashboard</a>
+        <a href="/index.html" class="text-tertiary font-semibold border-b-2 border-tertiary pb-1">Assessments</a>
+        <a href="/analytics.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Analytics</a>
+        <a href="/agents.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Agents</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">notifications</span>
+        <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">settings</span>
+        <div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+        </div>
+      </div>
+    </div>
+  </nav>
 
-    // Simulate staggered card updates to visualize parallelism
-    const agentCards = [
-      { id: 'card-desc', num: 1, name: 'Description Risk', data: result['Agent Details'].description },
-      { id: 'card-loc', num: 2, name: 'Location Risk', data: result['Agent Details'].location },
-      { id: 'card-hist', num: 3, name: 'Historical Risk', data: result['Agent Details'].historical },
-      { id: 'card-safe', num: 4, name: 'Safety Risk', data: result['Agent Details'].safety },
-    ];
+  <main class="flex-grow pt-28 pb-24 px-6 max-w-7xl mx-auto w-full">
+    <section class="text-center max-w-3xl mx-auto fade-up">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-tertiary/10 text-tertiary text-xs font-bold uppercase tracking-widest rounded-full">
+        A parallel multi-agent underwriting copilot
+      </div>
+      <h1 class="mt-5 font-headline text-4xl md:text-[3.2rem] tracking-tight leading-[1.02] text-on-surface">
+        What do you want to <span class="text-tertiary">insure</span> today?
+      </h1>
+      <p class="mt-4 text-on-surface-variant text-sm md:text-base leading-relaxed">
+        Get a fast AI-assisted risk assessment for property, vehicle, or life &amp; health cases.
+        Four specialist agents analyze your submission in parallel and return an auditable decision in seconds.
+      </p>
+    </section>
 
-    // Sort by completion time to show fastest first
-    agentCards.sort((a, b) => (a.data.time_ms || 0) - (b.data.time_ms || 0));
+    <section class="mt-10 md:mt-12">
+      <div class="rounded-3xl ring-1 ring-outline-variant/15 bg-surface-container-lowest overflow-hidden shadow-[0_18px_50px_rgba(42,52,57,.08)]">
+        <div class="grain px-6 md:px-10 py-10 md:py-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 fade-up" style="animation-delay:.05s">
+            <a href="/assessments.html?type=Property" class="group bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-6 hover:bg-surface-container-low hover:ring-tertiary/25 transition-all active:scale-[.99]">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-surface-container-low flex items-center justify-center ring-1 ring-outline-variant/10">
+                  <span class="material-symbols-outlined text-tertiary text-[22px]">apartment</span>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Residential · Commercial</span>
+              </div>
+              <div class="mt-5">
+                <div class="text-lg font-extrabold tracking-tight text-on-surface">Property</div>
+                <div class="mt-1.5 text-sm text-on-surface-variant leading-relaxed">Comprehensive risk evaluation for real estate assets, warehouses, and industrial infrastructure.</div>
+              </div>
+              <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-tertiary">
+                Begin assessment <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+              </div>
+            </a>
 
-    for (let i = 0; i < agentCards.length; i++) {
-      await new Promise(r => setTimeout(r, i * 250));
-      setCardResult(agentCards[i].id, agentCards[i].num, agentCards[i].name, agentCards[i].data);
-    }
+            <a href="/assessments.html?type=Vehicle" class="group relative overflow-hidden rounded-3xl ring-1 ring-outline-variant/15 p-6 bg-gradient-to-br from-[#2b2e8d] via-tertiary to-[#7073ff] hover:brightness-105 transition-all active:scale-[.99]">
+              <div class="absolute inset-0 opacity-[.22]" style="background-image:radial-gradient(400px 240px at 20% 15%, rgba(255,255,255,.32), transparent 62%), radial-gradient(520px 360px at 85% 75%, rgba(0,0,0,.28), transparent 60%);"></div>
+              <div class="relative z-10 flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center ring-1 ring-white/20">
+                  <span class="material-symbols-outlined text-white text-[22px]">directions_car</span>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-white/90">AI Vision Auto‑Identify</span>
+              </div>
+              <div class="relative z-10 mt-5">
+                <div class="text-lg font-extrabold tracking-tight text-white">Vehicle</div>
+                <div class="mt-1.5 text-sm text-white/85 leading-relaxed">Upload a photo — our vision engine detects visible condition signals and underwriting risk cues.</div>
+              </div>
+              <div class="relative z-10 mt-5 inline-flex items-center gap-2 text-sm font-bold text-white">
+                Begin assessment <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+              </div>
+            </a>
 
-    document.getElementById('status-dot').className = 'status-dot done';
-    document.getElementById('status-text').textContent = `Assessment complete — ${result['Risk Level']} Risk (${result.Processing.total_time_ms}ms total)`;
+            <a href="/assessments.html?type=User" class="group bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-6 hover:bg-surface-container-low hover:ring-tertiary/25 transition-all active:scale-[.99]">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-surface-container-low flex items-center justify-center ring-1 ring-outline-variant/10">
+                  <span class="material-symbols-outlined text-tertiary text-[22px]">person</span>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Health · Life · Accident</span>
+              </div>
+              <div class="mt-5">
+                <div class="text-lg font-extrabold tracking-tight text-on-surface">Person</div>
+                <div class="mt-1.5 text-sm text-on-surface-variant leading-relaxed">Life, health, and wellness underwriting with compliance-aware intake and disclosure checks.</div>
+              </div>
+              <div class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-tertiary">
+                Begin assessment <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+              </div>
+            </a>
+          </div>
 
-    renderAggregated(result);
-  } catch (err) {
-    document.getElementById('status-dot').className = 'status-dot error';
-    document.getElementById('status-text').textContent = `Error: ${err.message}`;
-    ['card-desc','card-loc','card-hist','card-safe'].forEach(id => {
-      const c = document.getElementById(id);
-      const name = c.querySelector('.agent-name')?.textContent || '';
-      const num = c.querySelector('.agent-num')?.textContent || '';
-      c.innerHTML = `<div class="agent-num">${num}</div><div class="agent-name">${name}</div><div style="color:var(--red);font-size:13px">Failed</div>`;
-    });
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = '&#x25b6; Run Risk Assessment';
-  }
-}
+          <div class="mt-10 md:mt-12 text-center fade-up" style="animation-delay:.1s">
+            <a href="/assessments.html" class="inline-flex items-center gap-2 px-7 py-3.5 bg-surface-container-lowest text-on-surface text-sm font-bold rounded-2xl ring-1 ring-outline-variant/20 hover:bg-surface-container-low active:scale-95 transition-all">
+              Start assessment
+              <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+            </a>
+            <div class="mt-2 text-xs text-on-surface-variant">No credentials required for initial scoring</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-// ── Batch Mode ──
-let batchCount = 0;
-
-function addBatchCase() {
-  batchCount++;
-  const div = document.createElement('div');
-  div.className = 'batch-case';
-  div.id = `batch-case-${batchCount}`;
-  div.innerHTML = `
-    <button class="remove-case" onclick="this.parentElement.remove()">&#x2715;</button>
-    <label>Case ID</label><input type="text" data-field="case_id" value="B${batchCount}">
-    <label>Asset Type</label>
-    <select data-field="asset_type"><option value="Property">Property</option><option value="Vehicle">Vehicle</option><option value="User">User</option></select>
-    <label>Description</label><textarea data-field="description" rows="2"></textarea>
-    <label>Location</label><input type="text" data-field="location">
-    <label>Pincode</label><input type="text" data-field="pincode">
-    <label>Past Claims</label><input type="number" data-field="past_claims" min="0" max="10" value="0">
-    <label>Email</label><input type="email" data-field="email">
-    <label>Safety Features</label><textarea data-field="safety_features" rows="2"></textarea>`;
-  document.getElementById('batch-cases').appendChild(div);
-}
-
-function collectBatchCases() {
-  const cases = [];
-  document.querySelectorAll('.batch-case').forEach(div => {
-    const c = {};
-    div.querySelectorAll('[data-field]').forEach(el => {
-      const f = el.dataset.field;
-      if (f === 'past_claims') c[f] = parseInt(el.value) || 0;
-      else c[f] = el.value.trim();
-    });
-    cases.push(c);
-  });
-  return cases;
-}
-
-async function runBatch() {
-  const cases = collectBatchCases();
-  if (cases.length === 0) { alert('Add at least one case'); return; }
-
-  const btn = document.getElementById('batch-run-btn');
-  btn.disabled = true;
-  btn.textContent = 'Processing batch...';
-
-  try {
-    const res = await fetch('/api/assess/batch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cases }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.details || err.error || 'Batch failed');
-    }
-
-    const { results } = await res.json();
-
-    const tbody = document.getElementById('batch-tbody');
-    tbody.innerHTML = results.map(r => {
-      if (r.error) return `<tr><td>${r['Case ID']}</td><td colspan="7" style="color:var(--red)">${r.error}</td></tr>`;
-      const rl = r['Risk Level'];
-      const rc = rl === 'High' ? 'risk-high' : rl === 'Medium' ? 'risk-medium' : 'risk-low';
-      return `<tr>
-        <td>${r['Case ID']}</td>
-        <td>${r['Individual Scores']['Description Risk']}</td>
-        <td>${r['Individual Scores']['Location Risk']}</td>
-        <td>${r['Individual Scores']['Historical Risk']}</td>
-        <td>${r['Individual Scores']['Safety Risk']}</td>
-        <td>${r['Final Risk Score']}</td>
-        <td><span class="risk-badge ${rc}">${rl}</span></td>
-        <td>${r['Premium Adjustment']}</td>
-      </tr>`;
-    }).join('');
-
-    document.getElementById('batch-results').classList.remove('hidden');
-  } catch (err) {
-    alert('Batch error: ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Run All Cases';
-  }
-}
-</script>
-</body>
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14 md:mt-16 fade-up" style="animation-delay:.15s">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-outline">Precision</div>
+        <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">Multi-agent reasoning grounded in deterministic rubrics and insurance principles.</p>
+      </div>
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-outline">Speed</div>
+        <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">Receive a full risk profile in seconds, powered by four parallel specialist agents.</p>
+      </div>
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-outline">Security</div>
+        <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">Local-first demo storage with clear-data controls for sensitive documentation.</p>
+      </div>
+    </section>
+  </main>
 </html>

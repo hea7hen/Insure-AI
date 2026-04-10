@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsureAI — Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,750&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline-variant": "#a9b4b9",
+          "outline": "#717c82",
+          "surface-container-low": "#f0f4f7",
+          "surface-bright": "#f7f9fb",
+          "tertiary": "#4a4bd7",
+          "surface-container-lowest": "#ffffff",
+          "primary-dim": "#4a5268",
+          "surface-container": "#e8eff3",
+          "primary": "#565e74",
+          "on-surface": "#2a3439",
+          "on-primary": "#f7f7ff",
+          "on-surface-variant": "#566166",
+          "background": "#f7f9fb",
+          "surface": "#f7f9fb",
+          "surface-container-highest": "#d9e4ea",
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.75rem",
+          xl: "1rem",
+          "2xl": "1.5rem",
+          full: "9999px"
+        },
+        fontFamily: {
+          headline: ["Fraunces"],
+          body: ["Inter"],
+          label: ["Inter"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .float-in { animation: floatIn .35s ease both; }
+  .soft-shadow { box-shadow: 0 18px 50px rgba(42, 52, 57, .08); }
+  .grain {
+    background-image:
+      radial-gradient(700px 320px at 15% 10%, rgba(74,75,215,.12), transparent 60%),
+      radial-gradient(520px 260px at 85% 0%, rgba(34,197,94,.10), transparent 60%),
+      radial-gradient(600px 340px at 80% 90%, rgba(245,158,11,.10), transparent 60%),
+      radial-gradient(520px 320px at 0% 85%, rgba(158,63,78,.10), transparent 60%),
+      linear-gradient(180deg, rgba(247,249,251,.92), rgba(247,249,251,1));
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+
+<!-- ── FROSTED GLASS NAV ── -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl border-b border-outline-variant/10">
+  <div class="flex justify-between items-center px-6 md:px-8 h-16 w-full max-w-7xl mx-auto">
+    <div class="text-xl font-bold tracking-tighter text-on-surface">Insure<span class="text-tertiary">AI</span></div>
+    <div class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+      <a href="/dashboard.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Dashboard</a>
+      <a href="/index.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Assessments</a>
+      <a href="/analytics.html" class="text-tertiary font-semibold border-b-2 border-tertiary pb-1">Analytics</a>
+      <a href="/agents.html" class="text-on-surface-variant hover:text-on-surface transition-colors duration-200">Agents</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">notifications</span>
+      <span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface transition-colors text-[22px]">settings</span>
+      <div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow pt-20">
+  <section class="pt-8 pb-6 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="rounded-3xl ring-1 ring-outline-variant/15 bg-surface-container-lowest overflow-hidden soft-shadow">
+        <div class="grain px-6 md:px-10 py-10 md:py-12">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold uppercase tracking-widest">
+                <span class="material-symbols-outlined text-[16px]">insights</span>
+                Portfolio analytics
+              </div>
+              <h1 class="mt-4 font-headline text-[2.1rem] md:text-[2.6rem] leading-[1.05] tracking-tight text-on-surface">
+                Clarity across risk, volume, and underwriting outcomes.
+              </h1>
+              <p class="mt-3 text-sm md:text-base text-on-surface-variant leading-relaxed">
+                Explore your assessed cases, spot risk drift early, and export reports for underwriting review.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="btn-export" type="button" class="px-5 py-2.5 bg-surface-container-lowest text-on-surface text-sm font-semibold rounded-xl ring-1 ring-outline-variant/20 hover:bg-surface-container-low active:scale-[.98] transition-all inline-flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                Export CSV
+              </button>
+              <button id="btn-export-fraud" type="button" class="px-5 py-2.5 bg-[rgba(158,63,78,.10)] text-[#9e3f4e] text-sm font-bold rounded-xl ring-1 ring-[#9e3f4e]/20 hover:bg-[rgba(158,63,78,.14)] active:scale-[.98] transition-all inline-flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">report</span>
+                Export fraud report
+              </button>
+              <button id="btn-clear" type="button" class="px-5 py-2.5 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold rounded-xl shadow-lg shadow-primary/15 hover:brightness-110 active:scale-[.98] transition-all inline-flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+                Clear demo data
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-12 bg-surface-container-lowest/80 backdrop-blur rounded-2xl ring-1 ring-outline-variant/15 px-4 md:px-5 py-4">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-tertiary">tune</span>
+                  <span class="text-xs font-bold uppercase tracking-widest text-outline">Filters</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1">
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Time range</label>
+                    <select id="filter-range" class="w-full bg-surface-container-low border border-outline-variant/25 rounded-xl px-3 py-2.5 text-sm text-on-surface focus:border-tertiary focus:ring-4 focus:ring-tertiary/10 cursor-pointer">
+                      <option value="7">Last 7 days</option>
+                      <option value="30" selected>Last 30 days</option>
+                      <option value="90">Last 90 days</option>
+                      <option value="all">All time</option>
+                    </select>
+                  </div>
+
+                  <div class="sm:col-span-4">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Risk level</label>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" data-risk="Low" class="risk-chip px-3 py-2.5 rounded-xl text-xs font-bold ring-1 ring-outline-variant/25 bg-surface-container-low hover:bg-surface-container transition-all active:scale-[.98]">Low</button>
+                      <button type="button" data-risk="Medium" class="risk-chip px-3 py-2.5 rounded-xl text-xs font-bold ring-1 ring-outline-variant/25 bg-surface-container-low hover:bg-surface-container transition-all active:scale-[.98]">Medium</button>
+                      <button type="button" data-risk="High" class="risk-chip px-3 py-2.5 rounded-xl text-xs font-bold ring-1 ring-outline-variant/25 bg-surface-container-low hover:bg-surface-container transition-all active:scale-[.98]">High</button>
+                    </div>
+                  </div>
+
+                  <div class="sm:col-span-5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-outline mb-1">Search</label>
+                    <div class="relative">
+                      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+                      <input id="filter-search" type="text" placeholder="Case ID, premium, or notes…" class="w-full bg-surface-container-low border border-outline-variant/25 rounded-xl pl-10 pr-3 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-4 focus:ring-tertiary/10" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button id="btn-reset" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-tertiary bg-tertiary/10 hover:bg-tertiary/15 active:scale-[.98] transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                <div id="filter-summary" class="text-xs text-on-surface-variant"></div>
+                <div id="toast" class="hidden text-xs font-semibold text-on-surface bg-surface-container-lowest ring-1 ring-outline-variant/20 px-3 py-2 rounded-xl inline-flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[16px] text-tertiary">done</span>
+                  <span id="toast-text"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 pb-20">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <div id="empty-state" class="hidden bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 p-10 text-center float-in">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-tertiary text-[26px]">query_stats</span>
+        </div>
+        <h2 class="text-xl font-bold tracking-tight text-on-surface">No analytics yet</h2>
+        <p class="text-sm text-on-surface-variant mt-2 max-w-md mx-auto">
+          Run a few assessments to populate portfolio insights, trends, and distribution charts.
+        </p>
+        <a href="/assessments.html" class="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-br from-primary to-primary-dim text-on-primary text-sm font-bold rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-[18px]">bolt</span>
+          Run an assessment
+        </a>
+      </div>
+
+      <div id="content" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-surface-container-lowest rounded-2xl p-5 ring-1 ring-outline-variant/15 float-in">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Total assessed</p>
+                <p id="stat-total" class="mt-2 text-3xl font-extrabold tracking-tighter text-on-surface">—</p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center ring-1 ring-outline-variant/15">
+                <span class="material-symbols-outlined text-[20px] text-tertiary">stacked_line_chart</span>
+              </div>
+            </div>
+            <p id="stat-total-sub" class="mt-2 text-xs text-on-surface-variant">—</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-2xl p-5 ring-1 ring-outline-variant/15 float-in" style="animation-delay:.03s">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Avg risk score</p>
+                <p id="stat-avg" class="mt-2 text-3xl font-extrabold tracking-tighter text-tertiary">—</p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-tertiary/10 flex items-center justify-center ring-1 ring-outline-variant/10">
+                <span class="material-symbols-outlined text-[20px] text-tertiary">analytics</span>
+              </div>
+            </div>
+            <p id="stat-avg-sub" class="mt-2 text-xs text-on-surface-variant">—</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-2xl p-5 ring-1 ring-outline-variant/15 float-in" style="animation-delay:.06s">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-outline">High risk</p>
+                <p id="stat-high" class="mt-2 text-3xl font-extrabold tracking-tighter text-[#9e3f4e]">—</p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-[rgba(158,63,78,.10)] flex items-center justify-center ring-1 ring-outline-variant/10">
+                <span class="material-symbols-outlined text-[20px] text-[#9e3f4e]">warning</span>
+              </div>
+            </div>
+            <p id="stat-high-sub" class="mt-2 text-xs text-on-surface-variant">—</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-2xl p-5 ring-1 ring-outline-variant/15 float-in" style="animation-delay:.09s">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Median score</p>
+                <p id="stat-median" class="mt-2 text-3xl font-extrabold tracking-tighter text-on-surface">—</p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center ring-1 ring-outline-variant/15">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant">moving</span>
+              </div>
+            </div>
+            <p id="stat-median-sub" class="mt-2 text-xs text-on-surface-variant">—</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-2xl p-5 ring-1 ring-outline-variant/15 float-in" style="animation-delay:.12s">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-outline">Volume (range)</p>
+                <p id="stat-volume" class="mt-2 text-3xl font-extrabold tracking-tighter text-on-surface">—</p>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-[rgba(34,197,94,.10)] flex items-center justify-center ring-1 ring-outline-variant/10">
+                <span class="material-symbols-outlined text-[20px] text-[#15803d]">inventory_2</span>
+              </div>
+            </div>
+            <p id="stat-volume-sub" class="mt-2 text-xs text-on-surface-variant">—</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-surface-container-lowest rounded-3xl p-7 ring-1 ring-outline-variant/15">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-label tracking-widest text-outline uppercase">Risk distribution</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">Share of Low / Medium / High across the filtered set.</p>
+              </div>
+              <div class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-surface-container-low text-on-surface-variant ring-1 ring-outline-variant/15 inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-tertiary">donut_large</span>
+                <span id="dist-label">—</span>
+              </div>
+            </div>
+            <div class="mt-6 max-w-sm mx-auto">
+              <canvas id="distribution-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface-container-lowest rounded-3xl p-7 ring-1 ring-outline-variant/15">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-label tracking-widest text-outline uppercase">Risk score trend</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">Average daily risk score over the selected period.</p>
+              </div>
+              <div class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-tertiary/10 text-tertiary ring-1 ring-outline-variant/10 inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">timeline</span>
+                <span id="trend-label">—</span>
+              </div>
+            </div>
+            <div class="mt-6 relative h-[260px]">
+              <canvas id="trend-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-surface-container-lowest rounded-3xl p-7 ring-1 ring-outline-variant/15">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xs font-label tracking-widest text-outline uppercase">Daily case volume</h3>
+                <p class="mt-1 text-sm text-on-surface-variant">Counts per day, stacked by risk level.</p>
+              </div>
+              <div class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-surface-container-low text-on-surface-variant ring-1 ring-outline-variant/15 inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-tertiary">bar_chart</span>
+                <span id="volume-label">—</span>
+              </div>
+            </div>
+            <div class="mt-6 relative h-[280px]">
+              <canvas id="volume-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest rounded-3xl p-7 ring-1 ring-outline-variant/15">
+            <h3 class="text-xs font-label tracking-widest text-outline uppercase mb-5 flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-tertiary">auto_awesome</span>
+              Portfolio insights
+            </h3>
+            <ul class="space-y-4" id="insights-list"></ul>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 overflow-hidden">
+          <div class="px-7 py-5 border-b border-outline-variant/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold tracking-tight text-on-surface">Recent cases</h3>
+              <p class="text-xs text-on-surface-variant mt-1">Click a row to preview the raw output.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-json" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-on-surface bg-surface-container-low ring-1 ring-outline-variant/15 hover:bg-surface-container active:scale-[.98] transition-all inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                Copy JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-surface-container-low border-b border-outline-variant/10 text-xs uppercase tracking-widest font-bold text-outline">
+                <tr>
+                  <th class="px-7 py-4">Case ID</th>
+                  <th class="px-7 py-4">Title</th>
+                  <th class="px-7 py-4">Date</th>
+                  <th class="px-7 py-4">Risk</th>
+                  <th class="px-7 py-4">Score</th>
+                  <th class="px-7 py-4">Premium</th>
+                </tr>
+              </thead>
+              <tbody id="cases-tbody" class="divide-y divide-outline-variant/10 whitespace-nowrap"></tbody>
+            </table>
+          </div>
+
+          <div id="case-preview" class="hidden border-t border-outline-variant/10 bg-surface-container-low px-7 py-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="text-xs font-bold uppercase tracking-widest text-outline">Selected case</div>
+              <button id="btn-close-preview" type="button" class="w-9 h-9 rounded-xl bg-surface-container-lowest ring-1 ring-outline-variant/15 hover:bg-surface-container-highest active:scale-[.98] transition-all flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <pre id="case-json" class="mt-3 text-xs text-on-surface-variant font-mono whitespace-pre-wrap overflow-auto max-h-[320px] rounded-2xl bg-surface-container-lowest ring-1 ring-outline-variant/15 p-4"></pre>
+          </div>
+        </div>
+
+        <div id="fraud-report" class="hidden bg-surface-container-lowest rounded-3xl ring-1 ring-outline-variant/15 overflow-hidden">
+          <div class="px-7 py-5 border-b border-outline-variant/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold tracking-tight text-on-surface">High-risk fraudulent report</h3>
+              <p class="text-xs text-on-surface-variant mt-1">Automatically collects all High Risk cases for review.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="fraud-count" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[rgba(158,63,78,.10)] text-[#9e3f4e] ring-1 ring-[#9e3f4e]/20">—</span>
+              <button id="btn-clear-fraud" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-[#9e3f4e] bg-[rgba(158,63,78,.10)] ring-1 ring-[#9e3f4e]/20 hover:bg-[rgba(158,63,78,.14)] active:scale-[.98] transition-all inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                Clear report
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-surface-container-low border-b border-outline-variant/10 text-xs uppercase tracking-widest font-bold text-outline">
+                <tr>
+                  <th class="px-7 py-4">Case ID</th>
+                  <th class="px-7 py-4">Title</th>
+                  <th class="px-7 py-4">Date</th>
+                  <th class="px-7 py-4">Score</th>
+                  <th class="px-7 py-4">Premium</th>
+                </tr>
+              </thead>
+              <tbody id="fraud-tbody" class="divide-y divide-outline-variant/10 whitespace-nowrap"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const COLOR = {
+    low: '#22c55e',
+    lowText: '#15803d',
+    medium: '#f59e0b',
+    mediumText: '#b45309',
+    high: '#9e3f4e',
+    tertiary: '#4a4bd7',
+    outline: '#717c82',
+    grid: '#e8eff3',
+  };
+
+  function riskColor(level) {
+    if (level === 'High') return COLOR.high;
+    if (level === 'Medium') return COLOR.medium;
+    return COLOR.low;
+  }
+
+  function riskBg(level) {
+    if (level === 'High') return 'rgba(158,63,78,.12)';
+    if (level === 'Medium') return 'rgba(245,158,11,.12)';
+    return 'rgba(34,197,94,.12)';
+  }
+
+  function safeDate(x) {
+    const d = x ? new Date(x) : null;
+    if (!d || Number.isNaN(d.getTime())) return null;
+    return d;
+  }
+
+  function startOfDay(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  function parseIsoDay(str) {
+    // Avoid Date("YYYY-MM-DD") parsing inconsistencies across browsers/timezones.
+    if (!str || typeof str !== 'string') return null;
+    const m = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]) - 1;
+    const da = Number(m[3]);
+    const d = new Date(y, mo, da);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+
+  function isoDay(d) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function median(nums) {
+    if (!nums.length) return 0;
+    const a = [...nums].sort((x, y) => x - y);
+    const mid = Math.floor(a.length / 2);
+    if (a.length % 2) return a[mid];
+    return (a[mid - 1] + a[mid]) / 2;
+  }
+
+  function parsePremiumPct(str) {
+    if (!str || typeof str !== 'string') return null;
+    const m = str.match(/([+-]?\d+(\.\d+)?)\s*%/);
+    if (!m) return null;
+    return Number(m[1]);
+  }
+
+  function downloadText(filename, text) {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function toast(msg) {
+    const box = document.getElementById('toast');
+    const t = document.getElementById('toast-text');
+    t.textContent = msg;
+    box.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => box.classList.add('hidden'), 2300);
+  }
+
+  function makeCSV(rows) {
+    const esc = (v) => {
+      const s = String(v ?? '');
+      if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+      return s;
+    };
+    if (!rows.length) return '';
+    const keys = Object.keys(rows[0]);
+    const header = keys.map(esc).join(',');
+    const lines = rows.map(r => keys.map(k => esc(r[k])).join(','));
+    return [header, ...lines].join('\n');
+  }
+
+  let distChart = null;
+  let trendChart = null;
+  let volumeChart = null;
+
+  const state = {
+    range: '30',
+    risk: new Set(['Low', 'Medium', 'High']),
+    search: '',
+    selectedCase: null,
+  };
+
+  function setChipState() {
+    document.querySelectorAll('.risk-chip').forEach(btn => {
+      const r = btn.dataset.risk;
+      const active = state.risk.has(r);
+      btn.classList.toggle('ring-tertiary/40', active);
+      btn.classList.toggle('bg-tertiary/10', active);
+      btn.classList.toggle('text-tertiary', active);
+      btn.classList.toggle('bg-surface-container-low', !active);
+      btn.classList.toggle('text-on-surface', !active);
+    });
+  }
+
+  function normalizeCase(c) {
+    const created = safeDate(c.created_at);
+    const id = c['Case ID'] ?? c.case_id ?? '';
+    const title = c['Case Title'] ?? c.case_title ?? '';
+    const rl = c['Risk Level'] ?? c.risk_level ?? 'Unknown';
+    const score = Number(c['Final Risk Score'] ?? c.final_risk_score ?? 0) || 0;
+    const prem = c['Premium Adjustment'] ?? c.premium_adjustment ?? '';
+    return { raw: c, created_at: created, caseId: String(id), title: String(title), risk: rl, score, premium: String(prem) };
+  }
+
+  function withinRange(createdAt) {
+    if (state.range === 'all') return true;
+    const days = Number(state.range);
+    if (!createdAt || !days) return true;
+    const now = new Date();
+    const cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+    return createdAt >= cutoff;
+  }
+
+  function matchesSearch(nc) {
+    const q = state.search.trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      nc.caseId,
+      nc.risk,
+      String(nc.score),
+      nc.premium,
+      JSON.stringify(nc.raw),
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  }
+
+  function filterCases(all) {
+    return all
+      .map(normalizeCase)
+      .filter(nc => state.risk.has(nc.risk))
+      .filter(nc => withinRange(nc.created_at))
+      .filter(matchesSearch)
+      .sort((a, b) => (b.created_at?.getTime() || 0) - (a.created_at?.getTime() || 0));
+  }
+
+  function setSummary(totalAll, filteredCount) {
+    const r = state.range === 'all' ? 'all time' : `last ${state.range} days`;
+    const risks = [...state.risk].join(', ');
+    const q = state.search.trim();
+    const parts = [
+      `${filteredCount} of ${totalAll} cases`,
+      `range: ${r}`,
+      `risk: ${risks || 'none'}`,
+    ];
+    if (q) parts.push(`search: “${q}”`);
+    document.getElementById('filter-summary').textContent = parts.join(' · ');
+  }
+
+  function renderKPIs(cases) {
+    let low = 0, med = 0, high = 0;
+    const scores = [];
+    let premiumPcts = [];
+    let totalScore = 0;
+
+    cases.forEach(c => {
+      if (c.risk === 'High') high++;
+      else if (c.risk === 'Medium') med++;
+      else if (c.risk === 'Low') low++;
+
+      scores.push(c.score);
+      totalScore += c.score;
+      const p = parsePremiumPct(c.premium);
+      if (p !== null && !Number.isNaN(p)) premiumPcts.push(p);
+    });
+
+    const total = cases.length;
+    const avg = total ? totalScore / total : 0;
+    const medScore = total ? median(scores) : 0;
+    const avgPrem = premiumPcts.length ? (premiumPcts.reduce((a, b) => a + b, 0) / premiumPcts.length) : null;
+
+    document.getElementById('stat-total').textContent = total.toLocaleString();
+    document.getElementById('stat-avg').textContent = avg.toFixed(1);
+    document.getElementById('stat-high').textContent = high.toLocaleString();
+    document.getElementById('stat-median').textContent = medScore.toFixed(1);
+    document.getElementById('stat-volume').textContent = total.toLocaleString();
+
+    const totalSub = document.getElementById('stat-total-sub');
+    const avgSub = document.getElementById('stat-avg-sub');
+    const highSub = document.getElementById('stat-high-sub');
+    const medSub = document.getElementById('stat-median-sub');
+    const volSub = document.getElementById('stat-volume-sub');
+
+    const distText = total ? `${Math.round((low / total) * 100)}% low · ${Math.round((med / total) * 100)}% med · ${Math.round((high / total) * 100)}% high` : '—';
+    totalSub.textContent = total ? `Distribution: ${distText}` : 'No cases in this view yet.';
+    avgSub.textContent = total ? `Median: ${medScore.toFixed(1)} · ${avgPrem !== null ? `Avg premium: ${avgPrem.toFixed(1)}%` : 'Premium: —'}` : '—';
+    highSub.textContent = total ? `${((high / total) * 100).toFixed(1)}% of the filtered set` : '—';
+    medSub.textContent = total ? `IQR not shown · Sample size ${total}` : '—';
+    volSub.textContent = state.range === 'all' ? 'Across all saved cases' : `Across the last ${state.range} days`;
+
+    document.getElementById('dist-label').textContent = total ? `${total} cases` : 'No data';
+    document.getElementById('trend-label').textContent = total ? `Avg ${avg.toFixed(1)}` : 'No data';
+    document.getElementById('volume-label').textContent = total ? `${total} total` : 'No data';
+
+    return { low, med, high, avg, medScore, avgPrem };
+  }
+
+  function ensureDaySeries(cases, daysBack) {
+    const now = startOfDay(new Date());
+    const n = daysBack === null ? null : Math.max(1, daysBack);
+    const map = new Map();
+
+    cases.forEach(c => {
+      const d = c.created_at ? startOfDay(c.created_at) : null;
+      if (!d) return;
+      const k = isoDay(d);
+      if (!map.has(k)) map.set(k, { day: k, low: 0, med: 0, high: 0, scores: [] });
+      const row = map.get(k);
+      if (c.risk === 'High') row.high++;
+      else if (c.risk === 'Medium') row.med++;
+      else row.low++;
+      row.scores.push(c.score);
+    });
+
+    const keys = [];
+    if (n === null) {
+      const minKey = [...map.keys()].sort()[0];
+      const minParsed = minKey ? parseIsoDay(minKey) : null;
+      const minDay = minParsed || now;
+      for (let d = startOfDay(minDay); d <= now; d = new Date(d.getTime() + 86400000)) keys.push(isoDay(d));
+    } else {
+      for (let i = n - 1; i >= 0; i--) {
+        const d = new Date(now.getTime() - i * 86400000);
+        keys.push(isoDay(d));
+      }
+    }
+
+    return keys.map(k => {
+      const row = map.get(k) || { day: k, low: 0, med: 0, high: 0, scores: [] };
+      const avg = row.scores.length ? (row.scores.reduce((a, b) => a + b, 0) / row.scores.length) : null;
+      return { ...row, avg };
+    });
+  }
+
+  function renderCharts(cases, counts) {
+    const distEl = document.getElementById('distribution-chart');
+    const trendEl = document.getElementById('trend-chart');
+    const volEl = document.getElementById('volume-chart');
+    if (!distEl || !trendEl || !volEl) return;
+    const distCtx = distEl.getContext('2d');
+    const trendCtx = trendEl.getContext('2d');
+    const volCtx = volEl.getContext('2d');
+    if (!distCtx || !trendCtx || !volCtx) return;
+
+    if (distChart) distChart.destroy();
+    if (trendChart) trendChart.destroy();
+    if (volumeChart) volumeChart.destroy();
+
+    distChart = new Chart(distCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Low', 'Medium', 'High'],
+        datasets: [{
+          data: [counts.low, counts.med, counts.high],
+          backgroundColor: [COLOR.low, COLOR.medium, COLOR.high],
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        cutout: '74%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: COLOR.outline, font: { family: 'Inter', size: 12 } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.label}: ${ctx.parsed.toLocaleString()}`
+            }
+          }
+        }
+      }
+    });
+
+    const dayCount = state.range === 'all' ? null : Number(state.range);
+    const series = ensureDaySeries(cases, dayCount);
+    const labels = series.map(s => s.day.slice(5)); // MM-DD
+    const avgVals = series.map(s => s.avg);
+
+    trendChart = new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Avg risk score',
+          data: avgVals,
+          tension: .35,
+          borderColor: COLOR.tertiary,
+          backgroundColor: 'rgba(74,75,215,.12)',
+          pointRadius: 0,
+          borderWidth: 2,
+          fill: true,
+          spanGaps: true,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (ctx) => (ctx.parsed.y === null ? 'No data' : `Avg score: ${ctx.parsed.y.toFixed(1)}`) } }
+        },
+        scales: {
+          x: { ticks: { color: COLOR.outline, maxTicksLimit: 10 }, grid: { display: false } },
+          y: { ticks: { color: COLOR.outline }, grid: { color: COLOR.grid } }
+        }
+      }
+    });
+
+    volumeChart = new Chart(volCtx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Low', data: series.map(s => s.low), backgroundColor: 'rgba(34,197,94,.55)', borderWidth: 0, stack: 'stack' },
+          { label: 'Medium', data: series.map(s => s.med), backgroundColor: 'rgba(245,158,11,.60)', borderWidth: 0, stack: 'stack' },
+          { label: 'High', data: series.map(s => s.high), backgroundColor: 'rgba(158,63,78,.58)', borderWidth: 0, stack: 'stack' },
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: COLOR.outline, font: { family: 'Inter', size: 12 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}` } }
+        },
+        scales: {
+          x: { stacked: true, ticks: { color: COLOR.outline, maxTicksLimit: 10 }, grid: { display: false } },
+          y: { stacked: true, ticks: { color: COLOR.outline }, grid: { color: COLOR.grid } }
+        }
+      }
+    });
+  }
+
+  function insightRow(icon, title, desc, badgeText, badgeColor, badgeBg) {
+    const badge = badgeText
+      ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="color:${badgeColor};background:${badgeBg}">${badgeText}</span>`
+      : '';
+    return `
+      <li class="flex items-start gap-3.5 p-4 rounded-2xl bg-surface-container-low ring-1 ring-outline-variant/10">
+        <div class="w-10 h-10 rounded-2xl bg-surface-container-lowest ring-1 ring-outline-variant/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-tertiary">${icon}</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="text-sm font-bold text-on-surface">${title}</h4>
+            ${badge}
+          </div>
+          <p class="text-xs text-on-surface-variant leading-relaxed mt-1">${desc}</p>
+        </div>
+      </li>
+    `;
+  }
+
+  function renderInsights(cases, counts, kpis) {
+    const el = document.getElementById('insights-list');
+    if (!cases.length) {
+      el.innerHTML = `
+        <li class="p-4 rounded-2xl bg-surface-container-low ring-1 ring-outline-variant/10 text-xs text-on-surface-variant">
+          No insights for the current filter. Try widening the date range or toggling risk levels.
+        </li>
+      `;
+      return;
+    }
+
+    const total = cases.length;
+    const highRatio = (counts.high / total) * 100;
+    const concentration = Math.max(counts.low, counts.med, counts.high) / total;
+    const concentrationLabel = concentration >= 0.6 ? 'Concentrated' : concentration >= 0.45 ? 'Mixed' : 'Balanced';
+
+    const prem = cases
+      .map(c => parsePremiumPct(c.premium))
+      .filter(v => v !== null && !Number.isNaN(v));
+    const avgPrem = prem.length ? prem.reduce((a, b) => a + b, 0) / prem.length : null;
+
+    const latest = cases[0]?.created_at;
+    const latestStr = latest ? latest.toLocaleString() : '—';
+
+    const warn = highRatio >= 30 ? 'Watch exposure' : highRatio >= 15 ? 'Moderate exposure' : 'Healthy mix';
+    const warnColor = highRatio >= 30 ? COLOR.high : highRatio >= 15 ? COLOR.mediumText : COLOR.lowText;
+    const warnBg = highRatio >= 30 ? 'rgba(158,63,78,.12)' : highRatio >= 15 ? 'rgba(245,158,11,.12)' : 'rgba(34,197,94,.12)';
+
+    const cards = [];
+    cards.push(insightRow(
+      'shield',
+      'Exposure summary',
+      `${highRatio.toFixed(1)}% of this view is High risk. Use search to locate recurring drivers and escalate for manual review.`,
+      warn,
+      warnColor,
+      warnBg
+    ));
+
+    cards.push(insightRow(
+      'scatter_plot',
+      'Distribution shape',
+      `Your portfolio mix is ${concentrationLabel.toLowerCase()}. The largest bucket is ${counts.high >= counts.med && counts.high >= counts.low ? 'High' : counts.med >= counts.low ? 'Medium' : 'Low'} risk.`,
+      concentrationLabel,
+      COLOR.tertiary,
+      'rgba(74,75,215,.12)'
+    ));
+
+    cards.push(insightRow(
+      'request_quote',
+      'Premium signal',
+      avgPrem === null
+        ? 'Premium adjustments are missing or not in % format for this slice.'
+        : `Average premium adjustment is ${avgPrem.toFixed(1)}%. Track drift against your target loss ratio.`,
+      avgPrem === null ? '—' : `${avgPrem.toFixed(1)}%`,
+      avgPrem === null ? COLOR.outline : (avgPrem >= 20 ? COLOR.high : avgPrem >= 10 ? COLOR.mediumText : COLOR.lowText),
+      avgPrem === null ? 'rgba(113,124,130,.12)' : (avgPrem >= 20 ? 'rgba(158,63,78,.12)' : avgPrem >= 10 ? 'rgba(245,158,11,.12)' : 'rgba(34,197,94,.12)')
+    ));
+
+    cards.push(insightRow(
+      'history',
+      'Most recent activity',
+      `Latest saved case: ${latestStr}. Use the table below to inspect raw outputs quickly.`,
+      'Fresh',
+      COLOR.lowText,
+      'rgba(34,197,94,.12)'
+    ));
+
+    el.innerHTML = cards.join('');
+  }
+
+  function renderTable(cases) {
+    const tbody = document.getElementById('cases-tbody');
+    const preview = document.getElementById('case-preview');
+    const jsonBox = document.getElementById('case-json');
+
+    if (!cases.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td class="px-7 py-6 text-sm text-on-surface-variant" colspan="5">No cases match your current filters.</td>
+        </tr>
+      `;
+      preview.classList.add('hidden');
+      state.selectedCase = null;
+      return;
+    }
+
+    const rows = cases.slice(0, 20).map((c, i) => {
+      const rl = c.risk || 'Unknown';
+      const color = riskColor(rl);
+      const bg = riskBg(rl);
+      const date = c.created_at ? c.created_at.toLocaleString() : '—';
+      const prem = c.premium || '—';
+      const score = Number.isFinite(c.score) ? c.score : '—';
+      const title = (c.title && c.title.trim()) ? c.title : `${c.caseId || '—'} · ${rl} (${score})`;
+      const active = state.selectedCase && state.selectedCase.caseId === c.caseId && (state.selectedCase.created_at?.getTime() || 0) === (c.created_at?.getTime() || 0);
+      return `
+        <tr data-row="${i}" class="${active ? 'bg-tertiary/5' : ''} hover:bg-surface-container-low transition-colors cursor-pointer">
+          <td class="px-7 py-4 font-bold text-xs text-on-surface">${c.caseId || '—'}</td>
+          <td class="px-7 py-4 text-xs text-on-surface-variant max-w-[380px] truncate" title="${title.replace(/"/g,'&quot;')}">${title}</td>
+          <td class="px-7 py-4 text-xs text-on-surface-variant">${date}</td>
+          <td class="px-7 py-4">
+            <span class="px-3 py-1 text-[11px] font-bold rounded-full" style="background:${bg};color:${color}">${rl}</span>
+          </td>
+          <td class="px-7 py-4 font-bold">${score}</td>
+          <td class="px-7 py-4 text-xs text-on-surface-variant">${prem}</td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.innerHTML = rows;
+    tbody.querySelectorAll('tr[data-row]').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const idx = Number(tr.dataset.row);
+        const c = cases[idx];
+        state.selectedCase = c;
+        jsonBox.textContent = JSON.stringify(c.raw, null, 2);
+        preview.classList.remove('hidden');
+        renderTable(cases);
+      });
+    });
+  }
+
+  function render() {
+    const allRaw = JSON.parse(localStorage.getItem('insureai_cases') || '[]');
+    const totalAll = Array.isArray(allRaw) ? allRaw.length : 0;
+    const filtered = filterCases(Array.isArray(allRaw) ? allRaw : []);
+
+    setSummary(totalAll, filtered.length);
+    setChipState();
+
+    const empty = document.getElementById('empty-state');
+    const content = document.getElementById('content');
+
+    if (totalAll === 0) {
+      empty.classList.remove('hidden');
+      content.classList.add('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    content.classList.remove('hidden');
+
+    const counts = renderKPIs(filtered);
+    renderCharts(filtered, counts);
+    renderInsights(filtered, counts, counts);
+    renderTable(filtered);
+    renderFraudReport();
+  }
+
+  function renderFraudReport() {
+    const fraudBox = document.getElementById('fraud-report');
+    const fraudCount = document.getElementById('fraud-count');
+    const fraudTbody = document.getElementById('fraud-tbody');
+
+    const raw = JSON.parse(localStorage.getItem('insureai_fraud_cases') || '[]');
+    const arr = Array.isArray(raw) ? raw : [];
+    if (arr.length === 0) {
+      fraudBox.classList.add('hidden');
+      return;
+    }
+    fraudBox.classList.remove('hidden');
+    fraudCount.textContent = `${arr.length} cases`;
+
+    const normalized = arr.map(normalizeCase).sort((a, b) => (b.created_at?.getTime() || 0) - (a.created_at?.getTime() || 0));
+    fraudTbody.innerHTML = normalized.slice(0, 30).map(c => `
+      <tr class="hover:bg-surface-container-low transition-colors">
+        <td class="px-7 py-4 font-bold text-xs text-on-surface">${c.caseId || '—'}</td>
+        <td class="px-7 py-4 text-xs text-on-surface-variant max-w-[420px] truncate" title="${(c.title || '').replace(/"/g,'&quot;')}">${c.title || '—'}</td>
+        <td class="px-7 py-4 text-xs text-on-surface-variant">${c.created_at ? c.created_at.toLocaleString() : '—'}</td>
+        <td class="px-7 py-4 font-bold text-[#9e3f4e]">${Number.isFinite(c.score) ? c.score : '—'}</td>
+        <td class="px-7 py-4 text-xs text-on-surface-variant">${c.premium || '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const range = document.getElementById('filter-range');
+    const search = document.getElementById('filter-search');
+    const reset = document.getElementById('btn-reset');
+    const exportBtn = document.getElementById('btn-export');
+    const exportFraudBtn = document.getElementById('btn-export-fraud');
+    const clearBtn = document.getElementById('btn-clear');
+    const clearFraudBtn = document.getElementById('btn-clear-fraud');
+    const copyJsonBtn = document.getElementById('btn-copy-json');
+    const closePreviewBtn = document.getElementById('btn-close-preview');
+
+    range.addEventListener('change', () => { state.range = range.value; render(); });
+    search.addEventListener('input', () => { state.search = search.value; render(); });
+
+    document.querySelectorAll('.risk-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = btn.dataset.risk;
+        if (state.risk.has(r)) state.risk.delete(r);
+        else state.risk.add(r);
+        if (state.risk.size === 0) state.risk = new Set(['Low', 'Medium', 'High']);
+        render();
+      });
+    });
+
+    reset.addEventListener('click', () => {
+      state.range = '30';
+      state.risk = new Set(['Low', 'Medium', 'High']);
+      state.search = '';
+      state.selectedCase = null;
+      range.value = '30';
+      search.value = '';
+      document.getElementById('case-preview').classList.add('hidden');
+      toast('Filters reset');
+      render();
+    });
+
+    exportBtn.addEventListener('click', () => {
+      const allRaw = JSON.parse(localStorage.getItem('insureai_cases') || '[]');
+      const filtered = filterCases(Array.isArray(allRaw) ? allRaw : []);
+      const rows = filtered.map(c => ({
+        case_id: c.caseId,
+        case_title: c.title || '',
+        created_at: c.created_at ? c.created_at.toISOString() : '',
+        risk_level: c.risk,
+        final_risk_score: c.score,
+        premium_adjustment: c.premium,
+      }));
+      const csv = makeCSV(rows);
+      if (!csv) { toast('Nothing to export'); return; }
+      downloadText(`insureai-analytics-${new Date().toISOString().slice(0,10)}.csv`, csv);
+      toast('Exported CSV');
+    });
+
+    exportFraudBtn.addEventListener('click', () => {
+      const raw = JSON.parse(localStorage.getItem('insureai_fraud_cases') || '[]');
+      const arr = Array.isArray(raw) ? raw : [];
+      if (arr.length === 0) { toast('Fraud report is empty'); return; }
+      const normalized = arr.map(normalizeCase);
+      const rows = normalized.map(c => ({
+        case_id: c.caseId,
+        case_title: c.title || '',
+        created_at: c.created_at ? c.created_at.toISOString() : '',
+        risk_level: c.risk,
+        final_risk_score: c.score,
+        premium_adjustment: c.premium,
+        report_tag: (c.raw && c.raw.report_tag) ? c.raw.report_tag : 'HIGH_RISK_FRAUD',
+      }));
+      const csv = makeCSV(rows);
+      downloadText(`insureai-fraud-report-${new Date().toISOString().slice(0,10)}.csv`, csv);
+      toast('Exported fraud report');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      const ok = confirm('Clear locally saved demo cases? This cannot be undone.');
+      if (!ok) return;
+      localStorage.removeItem('insureai_cases');
+      state.selectedCase = null;
+      toast('Demo data cleared');
+      render();
+    });
+
+    if (clearFraudBtn) {
+      clearFraudBtn.addEventListener('click', () => {
+        const ok = confirm('Clear the High-risk fraudulent report? This cannot be undone.');
+        if (!ok) return;
+        localStorage.removeItem('insureai_fraud_cases');
+        toast('Fraud report cleared');
+        render();
+      });
+    }
+
+    copyJsonBtn.addEventListener('click', async () => {
+      if (!state.selectedCase) { toast('Select a case first'); return; }
+      const text = JSON.stringify(state.selectedCase.raw, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('Copied JSON');
+      } catch {
+        downloadText(`case-${state.selectedCase.caseId || 'selected'}.json`, text);
+        toast('Clipboard blocked — downloaded instead');
+      }
+    });
+
+    closePreviewBtn.addEventListener('click', () => {
+      document.getElementById('case-preview').classList.add('hidden');
+      state.selectedCase = null;
+      render();
+    });
+
+    render();
+  });
+</script>
+</body>
+</html>
